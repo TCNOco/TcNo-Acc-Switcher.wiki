@@ -17,6 +17,7 @@ Switching accounts:
 Steam does not "need" to be open or closed while switching accounts. Everything is automated.
 
 ### Your first launch:
+**You will need .NET Core Runtimes, from the next subheading**
 - Head to [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases) and download either the x32 or x64 zip.
 - Extract ALL files into a new folder. Location doesn't matter.
 - Start `TcNo Account Switcher.exe` as Administrator (Required for killing Steam processes properly)
@@ -25,3 +26,8 @@ Steam does not "need" to be open or closed while switching accounts. Everything 
 Clicking the settings button will let you reset settings or profile pictures, start Steam as Administrator (launches as a normal user by default) or check accounts' VAC status again.
 
 #### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
+
+### Required runtimes (Download and install):
+- Microsoft .NET Core 3.0 Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.0.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.0.1-windows-x64-installer)
+- Microsoft .NET Core 3.0 Desktop Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-desktop-3.0.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-desktop-3.0.1-windows-x64-installer)
+<br> Downloads are from dotnet.microsoft.com
