@@ -1,4 +1,3 @@
-# Building TcNo Account Switcher from source
 ### Note: Normal users download from [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases).
 #### Building a release is only intended for developers. The only official place to get official builds is from the link above.
 <hr>
