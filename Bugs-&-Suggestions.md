@@ -7,11 +7,11 @@ If you encounter ANY kind of issue with the program, let me know so I can work o
 
 Bugs can be reported in various ways:
 1. By creating an Issue, via [GitHub Issues](https://github.com/TcNobo/TcNo-Acc-Switcher/issues/new?labels=bug).
-2. By reporting the issue in #bug-report, on my [Discord](https://discord.gg/4jU6VUZ)
+2. By reporting the issue in #bug-report, on my [Discord](https://s.tcno.co/AccSwitcherDiscord)
 
 ## Suggestions
 Any and all suggestions are welcome, even though some may not fit in with the application. No matter how crazy your idea is, it may be included in some way or another.
 
 You can suggest ideas in various ways:
 1. By creating an Issue, via [GitHub Issues](https://github.com/TcNobo/TcNo-Acc-Switcher/issues/new?labels=enhancement).
-2. By reporting the issue in #feature-requests, on my [Discord](https://discord.gg/4jU6VUZ)
+2. By reporting the issue in #feature-requests, on my [Discord](https://s.tcno.co/AccSwitcherDiscord)
