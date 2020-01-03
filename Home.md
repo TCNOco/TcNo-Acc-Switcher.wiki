@@ -1,3 +1,4 @@
+
 ![TcNo Account Switcher Banner](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/docs/img/Banner.png)
 # Welcome to the TcNo Account Switcher Wiki!
 ### Before we get started:
@@ -26,6 +27,12 @@ Steam does not "need" to be open or closed while switching accounts. Everything 
 Clicking the settings button will let you reset settings or profile pictures, start Steam as Administrator (launches as a normal user by default) or check accounts' VAC status again.
 
 #### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
+
+#### Removing accounts from the list:
+To remove an account from the list: Right-click on an account and hit "Forget". This will remove it from `loginusers.vdf`, the removed account will also not "remember the password" in the Steam launcher.
+
+If you removed an account you didn't want to remove, you can 'restore' it and clear 'backups' from the settings window.
+
 
 ### Required runtimes (Download and install):
 - Microsoft .NET Core 3.0 Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.0.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.0.1-windows-x64-installer)
