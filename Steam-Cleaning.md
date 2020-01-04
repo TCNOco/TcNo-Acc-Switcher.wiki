@@ -14,6 +14,7 @@ Each button deletes the file(s) or registry keys written on it. The buttons and 
 #### Clear my login history
 - **..\Steam\config\loginusers.vdf**: Deletes `{Steam}\config\loginusers.vdf`
 - **..\Steam\config\config.vdf**: Deletes `{Steam}\config\config.vdf`
+- **..\Steam\ssfn***: Deletes any and all files that start with "ssfn" in Steam. IE: `{Steam}\ssfn1234567890`
 - **HKCU\..\AutoLoginUser**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\AutoLoginUser`
 - **HKCU\..\LastGameNameUsed**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\LastGameNameUsed`
 - **HKCU\..\PseudoUUID**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\PseudoUUID`
