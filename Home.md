@@ -33,6 +33,9 @@ To remove an account from the list: Right-click on an account and hit "Forget". 
 
 If you removed an account you didn't want to remove, you can 'restore' it and clear 'backups' from the settings window.
 
+### Tray icon
+You can add TcNo Account Switcher to the Windows Tray, meaning it'll always be there for you to start and close it whenever you need it. The Windows Tray is located at the bottom right of your Windows Start Bar. <br>
+This is where the program will start if you choose "Start with Windows".
 
 ### Required runtimes (Download and install):
 - Microsoft .NET Core 3.1 Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.1-windows-x64-installer)
