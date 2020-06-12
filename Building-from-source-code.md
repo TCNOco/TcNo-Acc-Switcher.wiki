@@ -19,7 +19,6 @@ You can Build, but for releases I use the Publish functionality.
   **Target Runtime:** <win-x32\win-x64><br>
   **Target Location:** (Anywhere, but I combine them into: Build\<Release\Debug>\<x86\x64>)
 <hr>
-<hr>
 
 ### (2.0 - .NET Core Branch) Building (Developers only):
 #### NuGet packages
