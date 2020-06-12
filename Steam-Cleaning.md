@@ -1,4 +1,3 @@
-
 ## Steam Cleaning
 This section covers the "Advanced Cleaning" section, via the settings window.
 This section of the program is for advanced users who want to delete their history for accounts they've logged into.
@@ -11,6 +10,11 @@ Each button deletes the file(s) or registry keys written on it. The buttons and 
 #### General
 - **..\Steam\Logs**: Recursively deletes files and subfolders in `{Steam}\logs\`
 - **..\Steam\Dumps**: Recursively deletes files and subfolders in `{Steam}\dumps\`
+- **%Local%\Steam\htmlcache**: Recursively deletes files and subfolders in `%USERPROFILE%\AppData\Local\Steam\htmlcache`
+- **..\Steam\GameOverlay*.log**: Deletes `*.log` and `*.last` files in`{Steam}\`
+- **..\Steam\appcache**: Deletes files `{Steam}\appcache\`
+- **..\Steam\appcache\httpcache**: Deletes files in `{Steam}\appcache\httpcache\`
+- **..\Steam\depotcache**: Deletes files in `{Steam}\depotcache\`
 #### Clear my login history
 - **..\Steam\config\loginusers.vdf**: Deletes `{Steam}\config\loginusers.vdf`
 - **..\Steam\config\config.vdf**: Deletes `{Steam}\config\config.vdf`
