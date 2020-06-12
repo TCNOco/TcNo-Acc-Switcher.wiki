@@ -1,4 +1,3 @@
-
 ![TcNo Account Switcher Banner](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/docs/img/Banner.png)
 # Welcome to the TcNo Account Switcher Wiki!
 ### Before we get started:
@@ -18,13 +17,14 @@ Switching accounts:
 Steam does not "need" to be open or closed while switching accounts. Everything is automated.
 
 ### Your first launch:
-**You will need .NET Core Runtimes, from the next subheading**
+**You will need .NET Framework 4.8 Runtime**<br>**Downloads:** Microsoft .NET Framework 4.8 Runtime: [Web Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-web-installer), [Offline Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-offline-installer), [Other languages](https://dotnet.microsoft.com/download/dotnet-framework/net48)
 - Head to [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases) and download either the x32 or x64 zip.
-- Extract ALL files into a new folder. Location doesn't matter.
-- Start `TcNo Account Switcher.exe` as Administrator (Required for killing Steam processes properly)
-<br> If your Steam is not in the default Program Files folder, you will be asked to locate and "Open" `Steam.exe`.
+- Extract ALL files into a new folder. Make sure it's in a place you won't delete it.
+	(Moving it is fine, but will break shortcuts on your Desktop and Start Menu, as well as starting with Windows)
+- Start `TcNo Account Switcher.exe` 
+If your Steam is not in the default Program Files folder, you will be asked to locate and "Open" `Steam.exe`.
 - Double-click an account, or select an account and click Login.
-Clicking the settings button will let you reset settings or profile pictures, start Steam as Administrator (launches as a normal user by default) or check accounts' VAC status again.
+Clicking the settings button will let you reset settings or profile pictures, start Steam as Administrator (launches as a normal user by default), refresh profile images, VAC status, turn on the Tray icon and more.
 
 #### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
 
@@ -34,10 +34,11 @@ To remove an account from the list: Right-click on an account and hit "Forget". 
 If you removed an account you didn't want to remove, you can 'restore' it and clear 'backups' from the settings window.
 
 ### Tray icon
-You can add TcNo Account Switcher to the Windows Tray, meaning it'll always be there for you to start and close it whenever you need it. The Windows Tray is located at the bottom right of your Windows Start Bar. <br>
+You can add TcNo Account Switcher to the Windows Tray, meaning it'll always be there for you to start and close it whenever you need it. The Windows Tray is located at the bottom right of your Windows Start Bar. 
+With 3.0, you can now switch to the last accounts you've switched to with TcNo Account Switcher (3 by default)
+
 This is where the program will start if you choose "Start with Windows".
 
-### Required runtimes (Download and install):
-- Microsoft .NET Core 3.1 Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-3.1.1-windows-x64-installer)
-- Microsoft .NET Core 3.1 Desktop Runtime: [x86](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-desktop-3.1.1-windows-x86-installer) [x64](https://dotnet.microsoft.com/download/dotnet-core/thank-you/runtime-desktop-3.1.1-windows-x64-installer)
-<br> Downloads are from dotnet.microsoft.com
+### Required runtime (Download and install):
+- Microsoft .NET Framework 4.8 Runtime: [Web Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-web-installer), [Offline Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-offline-installer), [Other languages](https://dotnet.microsoft.com/download/dotnet-framework/net48)
+<br> Downloads are from [dotnet.microsoft.com](dotnet.microsoft.com)
