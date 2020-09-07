@@ -28,6 +28,11 @@ Clicking the settings button will let you reset settings or profile pictures, st
 
 #### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
 
+#### Adding accounts to the list:
+1. Click the Add New button - Do not "sign out" via Steam, this will forget that accounts password.
+2. Steam will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked.
+After login completes, it should appear in TcNo Account Switcher's list on the next launch. You should be able to switch to and from this account.
+
 #### Removing accounts from the list:
 To remove an account from the list: Right-click on an account and hit "Forget". This will remove it from `loginusers.vdf`, the removed account will also not "remember the password" in the Steam launcher.
 
