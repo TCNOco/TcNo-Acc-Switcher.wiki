@@ -1,4 +1,4 @@
-![TcNo Account Switcher Banner](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/docs/img/Banner.png)
+![TcNo Account Switcher Banner](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/other/img/Banner.png)
 # Welcome to the TcNo Account Switcher Wiki!
 ### Before we get started:
 - **Your passwords are never collected**
