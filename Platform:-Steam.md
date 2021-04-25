@@ -3,11 +3,11 @@
 The TcNo Account Switcher was originally built to be a Steam account switcher, and has grown since.
 
 ### On this page:
-- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#how-does-the-program-work)
-- [Why does it ask me for a password?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#why-does-it-ask-me-for-a-password)
-- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#adding-accounts-to-the-steam-switcher-list)
-- [Managing accounts: Removing/Forgetting accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#removing-accounts-from-the-list)
-- [Other features: What the "Cleaning" options in Settings do](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#steam-cleaning)
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#how-does-the-program-work)
+- [Why does it ask me for a password?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#why-does-it-ask-me-for-a-password)
+- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#adding-accounts-to-the-steam-switcher-list)
+- [Managing accounts: Removing/Forgetting accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#removing-accounts-from-the-list)
+- [Other features: What the "Cleaning" options in Settings do](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#steam-cleaning)
 <hr>
 
 ### How does the program work?
