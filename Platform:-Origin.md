@@ -1,6 +1,6 @@
 # TcNo Account Switcher - Origin
 ### On this page:
-- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Origin#how-does-the-program-work)
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin#how-does-the-program-work)
 - [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin#adding-accounts-to-the-origin-switcher-list)
 - [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin#signing-into-new-accounts-in-the-origin-switcher)
 - [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin#removing-accounts-from-the-list)
