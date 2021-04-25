@@ -3,11 +3,12 @@
 The TcNo Account Switcher now includes a Battle.Net account switcher, largely thanks to contributor [iR3turnZ](https://github.com/HoeblingerDaniel).
 
 ### On this page:
-- [How does it work?]()
-- [Why does it ask me for a password?]()
-- [Adding accounts]()
-- [Removing/Forgetting accounts]()
-- [What the "Cleaning" options in Settings do]()
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#how-does-the-program-work)
+- [What does the Battle Tag do?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#what-does-setting-a-battle-tag-do)
+- [Overwatch SR](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#overwatch-sr)
+- [Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#adding-accounts-to-the-battlenet-switcher-list)
+- [Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#signing-into-new-accounts-in-the-battlenet-switcher)
+- [Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#removing-accounts-from-the-list)
 <hr>
 
 ### How does the program work?
