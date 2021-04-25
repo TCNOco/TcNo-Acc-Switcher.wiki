@@ -1,12 +1,21 @@
+
 # TcNo Account Switcher - Steam
-The TcNo Account Switcher was originally built to be a Steam account switcher and has grown since.
+The TcNo Account Switcher was originally built to be a Steam account switcher, and has grown since.
+
+### On this page:
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#how-does-the-program-work)
+- [Why does it ask me for a password?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#why-does-it-ask-me-for-a-password)
+- [Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#adding-accounts-to-the-steam-switcher-list)
+- [Removing/Forgetting accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#removing-accounts-from-the-list)
+- [What the "Cleaning" options in Settings do](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Steam#steam-cleaning)
+<hr>
 
 ### How does the program work?
 Collecting info (Locally only):
 - Account names are collected from `{SteamInstallLocation}\Steam\config\loginusers.vdf`
 - VAC info and profile pictures are collected from `https://steamcommunity.com/profiles/{steamID}?xml=1`
 Switching accounts:
-- `loginusers.vdf` Sets "RememberPassword" to "1" (true), "mostrecent" to "1" (true) of selected account. "mostrecent" to "0" for the rest. Other items are changed here for setting a "State", such as Invisible or Offline.
+- `loginusers.vdf` Sets "RememberPassword" to "1" (true), "mostrecent" to "1" (true) of selected account. "mostrecent" to "0" for the rest. Other items are changed in here for setting a "State", such as Invisible or Offline.
 - `HKEY_CURRENT_USER\Software\Valve\Steam\AutoLoginUser` set to selected account's username. RememberPassword is set to True.
 - Any process with "Steam" is killed (Closed). `{SteamInstallLocation}\Steam\Steam.exe` is started.
 Steam does not "need" to be open or closed while switching accounts. Everything is automated.
@@ -14,7 +23,7 @@ Steam does not "need" to be open or closed while switching accounts. Everything 
 #### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
 
 ### Why does it ask me for a password?
-When you log in to Steam with an account, it asks for a password. Click "**Remember password**", and then log in.
+When you log into Steam with an account, it asks for a password. Click "**Remember password**", and then log in.
 When you switch away, and back to that account using the TcNo Account Switcher, it shouldn't ask you for a password.
 
 As long as you check "Remember Password", and Steam remembers your password when you restart your PC, it will work.
