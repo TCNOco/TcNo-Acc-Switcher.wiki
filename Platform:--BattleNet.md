@@ -5,7 +5,7 @@ The TcNo Account Switcher now includes a Battle.Net account switcher, largely th
 ### On this page:
 - [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#how-does-the-program-work)
 - [What does the Battle Tag do?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#what-does-setting-a-battle-tag-do)
-- [Overwatch SR](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#overwatch-sr)
+- [Other features: Overwatch SR](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#overwatch-sr)
 - [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#adding-accounts-to-the-battlenet-switcher-list)
 - [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#signing-into-new-accounts-in-the-battlenet-switcher)
 - [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/BattleNet#removing-accounts-from-the-list)
