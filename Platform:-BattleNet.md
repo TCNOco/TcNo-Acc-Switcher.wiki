@@ -6,7 +6,6 @@ The TcNo Account Switcher now includes a Battle.Net account switcher, largely th
 - [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#how-does-the-program-work)
 - [What does the Battle Tag do?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#what-does-setting-a-battle-tag-do)
 - [Other features: Overwatch SR](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#overwatch-sr)
-- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#adding-accounts-to-the-battlenet-switcher-list)
 - [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#signing-into-new-accounts-in-the-battlenet-switcher)
 - [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#removing-accounts-from-the-list)
 <hr>
@@ -30,9 +29,6 @@ By default, your account's name in the account switcher will just be your accoun
 If you would like to use this feature, make sure that you have `Show Overwatch SR beneath an Account and use the Overwatch profile picture` Checked in the Settings section. As long as an account has a Battle Tag set (Shown above), it should display properly on the list.
 
 ## Managing accounts
-#### Adding accounts to the BattleNet Switcher list: 
-1. Click the `Save Current` button after logging into an account with BattleNet. **Do not "sign out" via BattleNet**, this will forget that accounts password.
-
 #### Signing into new accounts in the BattleNet Switcher:
 1. Click the `Add New` button.
 2. BattleNet will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked.
