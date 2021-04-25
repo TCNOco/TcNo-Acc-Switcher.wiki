@@ -1,5 +1,3 @@
-
-
 # TcNo Account Switcher - Origin
 ### On this page:
 - [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Origin#how-does-the-program-work)
@@ -10,8 +8,8 @@
 
 ### How does the program work?
 Collecting info (Locally only):
-- Unlike other account switchers in this program, this one can not collect usernames from your files, so you will be asked to add a username for the account when adding it tot he list.
-- Multiple files and folders from `%appdata%\Origin` are copied into your accounts `LoginCache` folder, and swapped on on account 'swap'. These are very finicky and need to be updated every time the account is switched, hence the "Saved" message for the last account yo were logged into.
+- Unlike other account switchers in this program, this one can not collect usernames from your files, so you will be asked to add a username for the account when adding it to the list.
+- Multiple files and folders from `%appdata%\Origin` are copied into your accounts `LoginCache` folder, and swapped on account 'swap'. These are very finicky and need to be updated every time the account is switched, hence the "Saved" message for the last account you were logged into.
 - The cached profile picture Origin creates can be found using "UserAvatarCacheURL" in the `local.xml` file, in your Roaming folder, mentioned above. This is copied into the program's folder as well.
 
 Switching accounts:
