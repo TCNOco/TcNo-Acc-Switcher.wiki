@@ -1,4 +1,3 @@
-
 # TcNo Account Switcher - Steam
 The TcNo Account Switcher was originally built to be a Steam account switcher and has grown since.
 
@@ -31,7 +30,7 @@ To remove an account from the list: Right-click on an account and hit "Forget". 
 
 If you removed an account you didn't want to remove, you can 'restore' it and clear 'backups' from the settings window.
 
-## Steam Cleaning
+# Steam Cleaning
 This section covers the "Advanced Cleaning" section, via the settings window.
 This section of the program is for advanced users who want to delete their history for accounts they've logged into.
 
