@@ -31,8 +31,7 @@ If you would like to use this feature, make sure that you have `Show Overwatch S
 ## Managing accounts
 #### Signing into new accounts in the BattleNet Switcher:
 1. Click the `Add New` button.
-2. BattleNet will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked.
-After login completes, make sure to click `Save Current` in the TcNo Account Switcher - BattleNet list, next to the launch. You should be able to switch to and from this account.
+2. BattleNet will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked. You should be able to switch to and from this account.
 
 #### Removing accounts from the list:
 To remove an account from the list: Right-click on an account and hit "Forget". This will add it to an "ignore" list in the account switcher, and will no longer show on the Account Switcher's list.
