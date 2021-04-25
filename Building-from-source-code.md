@@ -2,7 +2,33 @@
 #### Building a release is only intended for developers. The only official place to get official builds is from the link above.
 <hr>
 
-### (3.0 - Latest) Building (Developers only):
+### (4.0 - Latest) Building (Developers only):
+#### NuGet packages (Client):
+- [Microsoft.Web.WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.818.41?_src=template) used for displaying contents from the server.
+
+#### NuGet packages (Server):
+- [Gameloop.Vdf](https://www.nuget.org/packages/Gameloop.Vdf/0.6.1) used for working with Steam.
+- [Gameloop.Vdf.JsonConverter](https://www.nuget.org/packages/Gameloop.Vdf.JsonConverter/0.2.1) same as above.
+- [HtmlAgilityPack](https://www.nuget.org/packages/HtmlAgilityPack/1.11.33) used for collecting info from Overwatch for the BattleNet account switcher.
+- [Magick.NET-Q8-AnyCPU](https://www.nuget.org/packages/Magick.NET-Q8-AnyCPU/7.23.3) used for creating icons for Desktop Shortcuts.
+- [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
+- [Svg.Skia](https://www.nuget.org/packages/Svg.Skia/0.5.0) used for creating icons for Desktop Shortcuts.
+- [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/5.0.2) used in multiple places throughout the project.
+- [TaskScheduler](https://www.nuget.org/packages/TaskScheduler/2.9.1) used for creating auto-startup scheduled task on request.
+
+#### NuGet packages (Updater):
+- [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
+- [SevenZipExtractor](https://www.nuget.org/packages/SevenZipExtractor/1.0.15) for extracting update patches.
+- [VCDiff](https://www.nuget.org/packages/VCDiff/3.3.2) for applying and creating update patches.
+
+#### NuGet packages (Globals and Tray):
+- [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
+
+### Building
+You can Build using both Debug and Release. Just make sure x64 is selected.
+<hr>
+
+### (3.0 - .NET Core 3) Building (Developers only):
 #### NuGet packages
 - [7-Zip.CommandLine](https://www.nuget.org/packages/7-Zip.CommandLine/) (18.1.0) unzipping stored contents and updates. (This package only downloads `7za.exe` and `License.txt`. Those need to be added to Resources)
 - [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/) (12.0.3) for storing/loading persistent data.
