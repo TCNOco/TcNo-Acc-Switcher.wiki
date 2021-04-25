@@ -1,9 +1,9 @@
 # TcNo Account Switcher - Ubisoft Connect
 ### On this page:
-- [How does it work?]()
-- [Managing accounts: Adding accounts]()
-- [Managing accounts: Signing into new accounts]()
-- [Managing accounts: Removing accounts]()
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect#how-does-the-program-work)
+- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect#adding-accounts-to-the-ubisoft-connect-switcher-list)
+- [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect#signing-into-new-accounts-in-the-ubisoft-connect-switcher)
+- [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect#removing-accounts-from-the-list)
 <hr>
 
 ### How does the program work?
