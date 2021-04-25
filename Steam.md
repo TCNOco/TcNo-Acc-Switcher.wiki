@@ -29,6 +29,7 @@ When you switch away, and back to that account using the TcNo Account Switcher, 
 As long as you check "Remember Password", and Steam remembers your password when you restart your PC, it will work.
 TcNo Account Switcher does not directly interact with passwords, nor does it ask you for them.
 
+## Managing accounts
 #### Adding accounts to the Steam Switcher list: 
 1. Click the Add New button - Do not "sign out" via Steam, this will forget that accounts password.
 2. Steam will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked.
