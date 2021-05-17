@@ -1,4 +1,3 @@
-# Frequently Asked Questions
 - ###  Does "Microsoft Edge WebView2" install the Microsoft Edge browser?
 **No.**
 I've tested this myself on a Windows Sandbox (That has Edge preinstalled) by uninstalling it through the command `C:\Program Files (x86)\Microsoft\Edge\Application\90.0.818.51\Installer>setup --uninstall --force-uninstall --system-level`, then installing the 3 required runtimes, and I'm left with the following in my installed programs list (Note: [This is what it looked like before](https://i.imgur.com/Vk3SoUB.png)): 
