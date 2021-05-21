@@ -1,10 +1,10 @@
 
 # TcNo Account Switcher - Epic Games
 ### On this page:
-- [How does it work?]()
-- [Managing accounts: Adding accounts]()
-- [Managing accounts: Signing into new accounts]()
-- [Managing accounts: Removing accounts]()
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games#how-does-the-program-work)
+- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games#adding-accounts-to-the-epic-games-switcher-list)
+- [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games#signing-into-new-accounts-in-the-epic-games-switcher)
+- [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games#removing-accounts-from-the-list)
 <hr>
 
 ### How does the program work?
@@ -14,7 +14,7 @@ Collecting info (Locally only):
 
 Switching accounts:
 - Any process with `EpicGamesLauncher` will be killed/closed.
-- The file mentioned earlier is swapped out in int it's directory, just after saving the previous account login. The registry value is also swapped out. Small important changes are made each time an account is used.
+- The file mentioned earlier is swapped out into its directory, just after saving the previous account login. The registry value is also swapped out. Small important changes are made each time an account is used.
 - `{EpicInstallLocation}Launcher\Portal\Binaries\Win32\EpicGamesLauncher.exe` is started.
 The Epic Games Launcher does not "need" to be open or closed while switching accounts. Everything is automated.
 
