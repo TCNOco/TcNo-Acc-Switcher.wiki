@@ -6,6 +6,7 @@
   - [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet)
   - [Epic Games](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games)
   - [Origin](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin)
+  - [Riot Games](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games)
   - [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam)
   - [Ubisoft Connect](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect)
 * [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions)
