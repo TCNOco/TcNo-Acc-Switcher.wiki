@@ -1,10 +1,10 @@
 
 # TcNo Account Switcher - Riot Games
 ### On this page:
-- [How does it work?]()
-- [Managing accounts: Adding accounts]()
-- [Managing accounts: Signing into new accounts]()
-- [Managing accounts: Removing accounts]()
+- [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games#how-does-the-program-work)
+- [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games#adding-accounts-to-the-riot-games-switcher-list)
+- [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games#signing-into-new-accounts-in-the-riot-games-switcher)
+- [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games#removing-accounts-from-the-list)
 <hr>
 
 ### How does the program work?
