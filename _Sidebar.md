@@ -10,4 +10,5 @@
     -   [Riot Games](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games)
     -   [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam)
     -   [Ubisoft Connect](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect)
+-   [CLI & Protocol](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/CLI-&-Protocol)
 -   [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions)
