@@ -7,6 +7,7 @@ This section won't contain the answers to all your questions, unfortunately. Toa
 
 # General errors
 **ERROR:** Could not change username
+
 **What's wrong?** The file(s) within `Documents\TcNo Account Switcher\LoginCache\<platform>` are inaccessible.
 
 **ERROR:** Could not locate logged in user
