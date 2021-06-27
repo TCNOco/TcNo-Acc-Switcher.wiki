@@ -11,4 +11,5 @@
     -   [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam)
     -   [Ubisoft Connect](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Ubisoft-Connect)
 -   [CLI & Protocol](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/CLI-&-Protocol)
+-   [Common Errors/Fixes](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Common-errors)
 -   [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions)
