@@ -1,4 +1,5 @@
 
+
 This section won't contain the answers to all your questions, unfortunately. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
 
 **HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
@@ -20,17 +21,17 @@ This section won't contain the answers to all your questions, unfortunately. Toa
 **FIX:** You're trying to start the TcNo Account Switcher Tray application when there are no saved accounts to switch to. Switching to any account under any platform will add it to a list. That list is then used in the Tray for quickly switching accounts.
 
 # Platform specific errors
-### BattleNet
+## BattleNet
 **ERROR:** BattleTag did not match naming policy
 
 **FIX:** When entering a BattleTag for the TcNo Battle.Net Account Switcher, it needs to be a 'real' battle tag. It needs to follow this scheme: A name between (including) 4-7 characters in length, followed by a `#` and then numbers afterwards.
 
-### Riot Games 
+## Riot Games 
 **ERROR:** More than 1 <League/Runeterra/VALORANT> install found
 
 **FIX:** This occurs when there is more than 1 install path for a game is saved into Riot's config file, located here: `%ProgramData%\Riot Games\RiotClientInstalls.json`. The TcNo Account Switcher uses the first occurrence of each game on the list. Remove an entire line if you previously installed the game there and removed it since.
 
-### Steam
+## Steam
 **ERROR:** Failed to load steam/config/loginusers.vdf
 
 **FIX:** Your Steam files appear corrupt and can not be read correctly. Check this file on your computer to make sure it looks normal: `..\Steam\config\loginusers.vdf`. Often it will have extra `"`s inside a pair of `"`s, indicating a length of text. Extra quotation marks can cause issues and the `\` and `/` characters. You will likely have a `loginusers.vdf_last` file that is not corrupt. The TcNo Account Switcher attempts to read this if the former appears corrupt. If this attempt works, you will see an info message saying, "Was able to load from vdf_last. Some accounts may be missing."
