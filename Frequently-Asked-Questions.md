@@ -10,10 +10,10 @@ This is a portable program (assuming the 3 required runtimes are installed alrea
 
 ### Will this program steal my accounts?
 **No.**
-This project was created by someone who switched Steam accounts often. I run a YouTube channel among other business ventures and have 0 interest in collecting your accounts. This project is open source, and yes, open-source implies trust BUT you should not outright trust projects just because they are open source. You are more than welcome to read through the source code if you are able to code, otherwise keep in mind that anyone can access the entire codebase and build from it if they don't trust my builds (including you).
+This project was created by someone who switched Steam accounts often. I run a YouTube channel among other business ventures and have 0 interest in collecting your accounts. This project is open source, and yes, open-source implies trust BUT you should not outright trust projects just because they are open source. You are more than welcome to read through the source code if you can code; otherwise, keep in mind that anyone can access the entire codebase and build from it if they don't trust my builds (including you).
 
 ### My accounts aren't showing up?
-Some platforms need you to manually add them. Others, like Steam don't. Why? The list the program reads from/edits is managed by said software completely. When a platform like Steam is signed into, and "Remember Me" is checked, it is saved in it's (Steam's) own files. That's what this program reads from and edits.
+Some platforms need you to manually add them. Others, like Steam, don't. Why? The list the program reads from/edits is managed by said software completely. When a platform like Steam is signed into, and "Remember Me" is checked, it is saved in it's (Steam's) own files. That's what this program reads from and edits.
 
 If accounts are *not* being saved, then it's likely the platform of choice. Make sure that:
 - The platform of choice is not installed in another directory (leading the account switcher to look at the wrong files. Open the platform in the TcNo Account Switcher, and click "Pick <Steam...> folder" where <Steam...> is the platform of choice.
