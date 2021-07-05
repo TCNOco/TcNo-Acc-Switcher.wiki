@@ -14,7 +14,7 @@
 #### What is this `LoginCache` folder?
 
 The `LoginCache` folder is used for some platforms within the TcNo Account Switcher to store files that are swapped out on your computer, to swap accounts. These files can hold Tokens and other info telling the platform what account was "last logged in" when it is closed and reopened. The `LoginCache` folder also keeps a list of your accounts UserID's, Emails or whatever the platform of choice uses to differentiate your accounts. This is used for dragging & reordering your accounts.
-All easily user-customisable elements of the program are found in `%ProgramData%\TcNo Account Switcher` on your computer. You can change this by creating a `userdata_path.txt` file in the program's install directory, and simply enter a path for it to save user files.
+All easily user-customisable elements of the program are found in `%AppData%\TcNo Account Switcher` on your computer. You can change this by creating a `userdata_path.txt` file in the program's install directory, and simply enter a path for it to save user files.
 
 ## Your first launch
 ### 1. Installing required runtimes:
@@ -32,7 +32,7 @@ All easily user-customisable elements of the program are found in `%ProgramData%
 Head into the folder where you installed the program and run `_FIRST_RUN.exe` to make sure required runtimes are installed, and then run `TcNo-Acc-Switcher.exe` to run the main program. The second is what shortcuts to the program should point to.
 
 #### Portable (eg. for USB):
-1. Head to [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases) and download the `.7z` or `.zip` (They are the same, but 7-Zip is needed to unzip the `.7z` file). These are portable, assuming the computer you plug a USB with files on into has the required runtimes installed. User accounts are not "copied" between computers, as these are in your `Documents` folder.
+1. Head to [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases) and download the `.7z` or `.zip` (They are the same, but 7-Zip is needed to unzip the `.7z` file). These are portable, assuming the computer you plug a USB with files on into has the required runtimes installed. User accounts are not "copied" between computers, as these are in your `%AppData%` folder.
 2. Extract ALL files into a new folder. Make sure it's in a place you won't delete it. (Moving it is fine, but will break shortcuts on your Desktop and Start Menu, as well as starting with Windows)
 3. Run `_FIRST_RUN.exe` to make sure required runtimes are installed [Only once per computer. Running more does nothing]
 4. Start `TcNo-Acc-Switcher.exe` 
