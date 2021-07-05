@@ -14,7 +14,7 @@
 #### What is this `LoginCache` folder?
 
 The `LoginCache` folder is used for some platforms within the TcNo Account Switcher to store files that are swapped out on your computer, to swap accounts. These files can hold Tokens and other info telling the platform what account was "last logged in" when it is closed and reopened. The `LoginCache` folder also keeps a list of your accounts UserID's, Emails or whatever the platform of choice uses to differentiate your accounts. This is used for dragging & reordering your accounts.
-All easily user-customisable elements of the program are found in `Documents\TcNo Account Switcher` on your computer.
+All easily user-customisable elements of the program are found in `%ProgramData%\TcNo Account Switcher` on your computer. You can change this by creating a `userdata_path.txt` file in the program's install directory, and simply enter a path for it to save user files.
 
 ## Your first launch
 ### 1. Installing required runtimes:
