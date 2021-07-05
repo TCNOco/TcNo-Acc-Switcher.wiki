@@ -1,17 +1,17 @@
 # TcNo Account Switcher - Discord
 
 ### On this page:
-
--   [How does it work?]()
--   [Managing accounts: Adding accounts]()
--   [Managing accounts: Signing into new accounts]()
--   []()
+-   [Why a password?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#why-a-password)
+-   [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#how-does-the-program-work)
+-   [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#adding-accounts-to-the-discord-switcher-list) - **IMPORTANT**
+-   [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#signing-into-new-accounts-in-the-discord-switcher)
+-   [Managing accounts: Removing accounts from the list](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#removing-accounts-from-the-list)
     <hr>
 ### Why a password?
-You may have noticed that this account switcher works differently to the others. The most obvious is that it asks you to set and use a password for the account switcher. Why?
+You may have noticed that this account switcher works differently from the others. The most obvious is that it asks you to set and use a password for the account switcher. Why?
 
 Well, to put it simply:
-Discord runs on Electron, a Chromium web browser - with some extra back-end and features. Your login, or 'session' is stored as cookies, among other items, through means of a "Token". This token is something 'Discord Stealers' and malicious parties go after - granting them access to your account. It's basically a Username/Password combo that authenticates your device. It is stored in plain text in the  `%AppData%\Discord\...` folder.
+Discord runs on Electron, a Chromium web browser - with some extra back-end and features. Your login or 'session' is stored as cookies, among other items, through means of a "Token". This token is something 'Discord Stealers' and malicious parties go after - granting them access to your account. It's basically a Username/Password combo that authenticates your device. It is stored in plain text in the  `%AppData%\Discord\...` folder.
 
 This program works by swapping out usernames, and other indicators telling a program what account to use, and programs usually take care of remembering the tokens... but not with Discord, as it's just a browser and a website. To swap out this type of account, the TcNo Account Switcher copies files out and swaps them - including ones that have your token in them.
 
@@ -54,7 +54,7 @@ or
 #### Signing into new accounts in the Discord Switcher
 
 1.  Click the `Add New` button.
-2.  Discord will restart, and ask you to input the user/pass. Enter the new details. After login completes, make sure quit Discord normally by Right-clicking the task tray icon and selecting `Quit`. Then click `Save Current`  in the TcNo Account Switcher - Discord list, next to the login button. You should be able to switch to and from this account.
+2.  Discord will restart, and ask you to input the user/pass. Enter the new details. After login completes, make sure to quit Discord normally by Right-clicking the task tray icon and selecting `Quit`. Then click `Save Current`  in the TcNo Account Switcher - Discord list, next to the login button. You should be able to switch to and from this account.
 
 #### Removing accounts from the list:
 
