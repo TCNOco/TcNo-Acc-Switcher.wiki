@@ -34,7 +34,7 @@ Switching accounts:
 
 ## Managing accounts
 
-#### Adding accounts to the Discord Switcher list:
+### Adding accounts to the Discord Switcher list:
 This is important as it's different to other platforms in the TcNo Account Switcher. **Discord saves data after closing normally.** Take note and follow these steps closely.
 1.  Be logged into a discord account. If you just logged in, quit discord fully - not through the task manager. Right-click the task tray icon and select `Quit`.
 2. Click the `Save Current`.
@@ -51,11 +51,19 @@ or
 **Do not "sign out" via Discord**, this will "forget that accounts password".
 
 
-#### Signing into new accounts in the Discord Switcher
+### Signing into new accounts in the Discord Switcher
 
 1.  Click the `Add New` button.
 2.  Discord will restart, and ask you to input the user/pass. Enter the new details. After login completes, make sure to quit Discord normally by Right-clicking the task tray icon and selecting `Quit`. Then click `Save Current`  in the TcNo Account Switcher - Discord list, next to the login button. You should be able to switch to and from this account.
 
-#### Removing accounts from the list:
+### Removing accounts from the list:
 
 To remove an account from the list: Right-click on an account and hit "Forget". This will remove the saved, or 'cached' local files and the account will no longer show on the Account Switcher's list.
+
+### Removing accounts manually (forgot password/errors)
+Head to `%AppData%\TcNo Account Switcher\LoginCache\Discord` (Just paste that into the Run box - `Start+R` or as the path in Windows explorer. You can now remove entire folders for accounts you want to manually remove.
+
+### Reset Discord Account Switcher password
+Because the files are encrypted, and the password is not saved anywhere: You can not reset your password.
+
+You can however remove all of your accounts and reset the password. To do so go to: `%AppData%\TcNo Account Switcher\LoginCache\Discord` , and remove everything in that folder. Including account folders and the "pass" file. Accounts left behind will be 'corrupt' and won't work without the original password set.
