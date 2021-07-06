@@ -5,7 +5,7 @@
 -   [Building from source code](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Building-from-source-code)
 -   Platforms
     -   [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet)
-    -   [Discord](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord) [Coming soon]
+    -   [Discord](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord)
     -   [Epic Games](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Epic-Games)
     -   [Origin](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Origin)
     -   [Riot Games](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Riot-Games)
