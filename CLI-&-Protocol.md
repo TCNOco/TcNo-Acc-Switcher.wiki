@@ -1,4 +1,3 @@
-
 ## Put simply:
 The program can be operated without a GUI at all. Running the program from the command line or Protocol is also possible.
 **For the simplest idea of what the CLI does**, use: `TcNo-Acc-Switcher.exe --help` in the command line. See a further breakdown below.
@@ -20,6 +19,9 @@ The CLI is simple. Use `TcNo-Acc-Switcher.exe` followed by a `+`, a platform ide
 Some platforms have an optional argument. Steam has a `PersonaState`.  To login to Steam as Away, a user would use `TcNo-Acc-Switcher.exe +s:76561198064588130:3` for example.
 
 The easiest way to demo this is to Right-Click any account, and click "Create a Shortcut", which places a shortcut onto the desktop. Viewing the shortcut's properties will give you the required arguments if you need a better example.
+
+##### Optional arguments:
+You can also use arguments after a switch accounts command, such as `+s:76561198064588130 -silent` to launch Steam in silent mode. Simply adding a space and `-silent` to a shortcut will get Steam to open to the Tray, instead of a full window. You can add as many of these as you want.
 
 #### Logging out of accounts using the CLI
 Switing accounts is all good... But what about logging into new accounts? Most of the time using the "Log out" button on a platform stops that account from working in the TcNo Account Switcher. There's an "Add new" button for most platforms, but to do this from the CLI use the following argument:
