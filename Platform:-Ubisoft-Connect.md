@@ -14,7 +14,7 @@ Collecting info (Locally only):
 
 -   Your Ubisoft Connect UserID is collected from `{UbiInstallLocation}\logs\launcher_log.txt`. This file logs a bunch of info from the program, as well as userIDs. The last one will be the last account logged into, your one.
 -   `Settings.yml` and `users.dat` are copied from `%appdata%\Ubisoft Game Launcher\users.dat` into your accounts' `LoginCache` folder, and swapped on account 'swap'. These are very finicky and need to be updated every time the account is switched, hence the "Saved" message for the last account you were logged into.
--   Your username can be found in the `users.dat` file, right next to your UserID - Although they're split oddly, and sometimes this doesn't work properly.
+-   Your username used to be foudn in `users.dat`, but since 2021-07-24, this is no longer possible. You will be aksed for a username the first time you save your account.
 -   The cached profile picture Ubisoft Connect creates can be found in the `{UbiInsallLocation}\cache\avatars` folder, as the UserID mentioned earlier. This is also copied in.
 
 Switching accounts:
