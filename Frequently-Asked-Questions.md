@@ -22,3 +22,4 @@ If accounts are *not* being saved, then it's likely the platform of choice. Make
 
 ### How can I help?
 It's simple. Whether you understand code or not, you can help by providing as much information on issues you may be experiencing, provide well-explained ideas in the Discord (even MSPaint images help) and even help by collecting info on a broken or new platform you would like to assist in adding ([See Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform))
+- Speak another language? Help translate the project on [CrowdIn](https://crowdin.com/project/tcno-account-switcher).
