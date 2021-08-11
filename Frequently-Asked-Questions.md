@@ -19,3 +19,6 @@ If accounts are *not* being saved, then it's likely the platform of choice. Make
 - The platform of choice is not installed in another directory (leading the account switcher to look at the wrong files. Open the platform in the TcNo Account Switcher, and click "Pick <Steam...> folder" where <Steam...> is the platform of choice.
 - The platform has **Remember me** or the equivalent checked when signing in. If not sure, sign out using the platform, sign in again with Remember Me checked.
 - The platform doesn't have proper access to the folder it's installed in. This is an unlikely issue, but could be possible. This could lead to it not saving new accounts, such as making the files "Read-only", removing a portable drive, etc.
+
+### How can I help?
+It's simple. Whether you understand code or not, you can help by providing as much information on issues you may be experiencing, provide well-explained ideas in the Discord (even MSPaint images help) and even help by collecting info on a broken or new platform you would like to assist in adding ([See Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform))
