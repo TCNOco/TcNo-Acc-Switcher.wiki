@@ -14,3 +14,4 @@
 -   [CLI & Protocol](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/CLI-&-Protocol)
 -   [Common Errors](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Common-errors)
 -   [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions)
+-   [Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform)
