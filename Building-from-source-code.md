@@ -6,6 +6,8 @@
 
 ### (4.0 - Latest) Building (Developers only):
 
+Do note that all of the project's NuGet packages will be downloaded upon the first build or when the project is opened (Depending on your IDE). This list will likely not be updated with the project, until the odd time that I remember. So do keep in mind that this list is likely out-of-date.
+
 #### NuGet packages (Client):
 
 -   [Microsoft.Web.WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.818.41?_src=template) used for displaying contents from the server.
