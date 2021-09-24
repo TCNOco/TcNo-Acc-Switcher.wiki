@@ -22,8 +22,9 @@ All easily user-customisable elements of the program are found in `%AppData%\TcN
 **If you are NOT using the installer:** Run `_FIRST_RUN.exe` on a computer to bring up the same window as in the installer, where runtimes are downloaded and installed.
 **Manual runtime install:**
 -   **WebView2 Runtime**:  Click [HERE](https://go.microsoft.com/fwlink/p/?LinkId=2124703) and install.
--   **Microsoft .NET 5 Desktop Runtime AND: ASP.NET Core 5.0 Runtime:** Click [HERE](https://dotnet.microsoft.com/download/dotnet/5.0/runtime) and click `x64`, as well as `Download Hosting Bundle`. **See below:**
-    ![Buttons to click for .NET Desktop & ASP.NET runtime](https://i.imgur.com/f4e14Mr.png)
+-   **x64 Desktop and x64 Server Runtimes (2 downloads & installs):** Click [HERE](https://dotnet.microsoft.com/download/dotnet/5.0/runtime) and click `x64`, as well as `Download Hosting Bundle`. **See below:**
+    ![Buttons to click for .NET Desktop & ASP.NET runtime](https://i.imgur.com/zWSsfJk.png)
+    "These are Microsoft .NET 5 Desktop Runtime and ASP.NET Core 5.0 Runtime. **You NEED to have BOTH of these downloaded and installed! As well as WebView 2 from above**"
 
 ### 2. Running the TcNo Account Switcher
 #### Installer (Recommended):
