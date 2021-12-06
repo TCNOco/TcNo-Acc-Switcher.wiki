@@ -22,8 +22,8 @@ All easily user-customisable elements of the program are found in `%AppData%\TcN
 **If you are NOT using the installer:** Run `_FIRST_RUN.exe` on a computer to bring up the same window as in the installer, where runtimes are downloaded and installed.
 **Manual runtime install:**
 -   **WebView2 Runtime:**  [Install](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
--   **Microsoft .NET 5 Desktop Runtime:** [Download x64, under Run Desktop Apps](https://dotnet.microsoft.com/download/dotnet/5.0/runtime).
--   **ASP.NET Core 5 Runtime:** [Download Hosting Bundle, under Run Server Apps](https://dotnet.microsoft.com/download/dotnet/5.0/runtime).
+-   **Microsoft .NET 6 Desktop Runtime:** [Download x64, under Run Desktop Apps](https://dotnet.microsoft.com/download/dotnet/6.0/runtime).
+-   **ASP.NET Core 6 Runtime:** [Download Hosting Bundle, under Run Server Apps](https://dotnet.microsoft.com/download/dotnet/6.0/runtime).
 
     For the last 2 downloads, **See the 2 (two) buttons to click below:**
     ![Buttons to click for .NET Desktop & ASP.NET runtime](https://i.imgur.com/zWSsfJk.png)
