@@ -4,7 +4,7 @@
 
 <hr>
 
-### (4.0 - Latest) Building (Developers only):
+### (4.0+ - Latest) Building (Developers only):
 
 Do note that all of the project's NuGet packages will be downloaded upon the first build or when the project is opened (Depending on your IDE). This list will likely not be updated with the project, until the odd time that I remember. So do keep in mind that this list is likely out-of-date.
 
@@ -21,7 +21,6 @@ Do note that all of the project's NuGet packages will be downloaded upon the fir
 -   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
 -   [Svg.Skia](https://www.nuget.org/packages/Svg.Skia/0.5.0) used for creating icons for Desktop Shortcuts.
 -   [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/5.0.2) used in multiple places throughout the project.
--   [TaskScheduler](https://www.nuget.org/packages/TaskScheduler/2.9.1) used for creating auto-startup scheduled task on request.
 
 #### NuGet packages (Updater):
 
@@ -36,6 +35,13 @@ Do note that all of the project's NuGet packages will be downloaded upon the fir
 ### Building
 
 You can Build using both Debug and Release. Just make sure x64 is selected.
+
+Building `TcNo-Acc-Switcher-Client` should build everything.
+
+If you're not sure, or it's not working as expected: Build the C++ binaries first (`_First_Run_Installer`, `_Wrapper`) then `Globals`, `Tray` & `Updater`, `Server` then finally `Client`.
+
+The compiled files will be found in: `TcNo-Acc-Switcher-Client\bin\x64\Debug` or `TcNo-Acc-Switcher-Client\bin\x64\Release`
+
 
 <hr>
 
