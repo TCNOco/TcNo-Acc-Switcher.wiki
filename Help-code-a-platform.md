@@ -1,26 +1,61 @@
+
 Want to help with the account switcher and have some tech knowledge? Great! Even if you have little experience coding, but a good hold understanding of Windows and filesystems, you can help!
 
-### What is required?
+# What is required?
 
 The account switcher works by swapping registry keys and files out for files it has previously saved. The ability to add a new platform is finding what files/registry keys are edited, and then building the "swapper". Finding out what files are edited is half the battle. This is where most people can help, especially when a platform is acting up or unreliable is being switched.
 
 After collecting info, create an issue with your info so I or another contributor can begin work.
 
-## Collecting info on a platform
-Think you can help collect file names and locations for a switcher? Awesome! I suggest you use [Process Monitor from SysInternals (Microsoft)](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) to collect file names/registry keys that processes interact with. You will need to look up a guide for this, but to put it simply: Filter captured file changes by adding the following rules:
+# Collecting info on a platform
+Think you can help collect file names and locations for a switcher? Awesome! There are multiple methods I've used:
+
+## 1. Compare snapshots
+This is a simpler method, but you need to be somewhat tech-savvy to understand where the program is hiding files. Effectively you make a 'snapshot' by copying a folder, then after logging in with another account: You compare the snapshot to the live folder.
+
+### Compare copies of folders
+Most of the time, tokens and login usernames/info are stored in files. Where do you find these files? Usually in `%AppData%`, `%LocalAppData%` or `Documents`. Most programs are installed into `%ProgramFiles%`, but are usually not modified there due to permission levels. For this, I suggest you use [WinMerge](https://winmerge.org/?lang=en).
+1. Sign in with an account.
+2. Copy all of the program's folders you've found either by intuition or a search to a folder. For example I'll copy: `%LocalAppData%\Spotify` to a folder called `Spotify\Local` and `%AppData%\Spotify` to `Spotify\AppData`.
+3. Sign out of the platform, and then sign in with a different/new account.
+4. Open WinMerge and drag the live folder in (This sets the path in the `1st File or Folder` spot). Example: `%AppData%\Spotify`.
+5. Drag and drop the snapshot folder into the `2nd File or Folder` textbox. Example: `Spotify\AppData`.
+6. Click `Compare` and wait for it to complete. Files that are different are highlighted. Missing files on either side are shown as `Left only` or `Right only` - See the top of the screen for which folder is in what direction.
+
+You can now delete the backups/copies of your folders to save disk space.
+
+### Compare registry snapshots
+Some programs store tokens and required info in the Registry. This is easier to comb through, but not always required. The program I use for this is [RegistryChangesView by Nirsoft](https://www.nirsoft.net/utils/registry_changes_view.html) ([Download](https://www.nirsoft.net/utils/registrychangesview-x64.zip))
+1. Sign in with an account.
+2. Open RegistryChangesView and select `Saved Registry Snapshot` under `Registry Data Source 1`. 
+3. Click `Create Registry Snapshot` to backup the current registry. Tick everything but `...\SAM` and `...\Security`, then click `Create Snapshot`.
+4. Sign out of the platform, and then sign in with a different/new account.
+5. Select `Current Registry` under `Registry Data Source 2`.
+6. Click `OK`
+7. You can now comb through the list of changed registry files by looking at the `Registry Key` column, and looking for the name of the program/developer/code-name for the program. You're looking for anything that points to an account, token or username - these are important. Anything else may likely not have anything to do with swapping accounts.
+
+You can now delete the backups/copies of your registry to save disk space.
+
+## 2. Monitor file changes live
+This method has a ton of extra info to dig through, as it logs EVERYTHING going on in your computer. Every file and registry change appears on a list. You can filter, but there's a ton going on. For this, I suggest you use [Process Monitor from SysInternals (Microsoft)](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) to collect file names/registry keys that processes interact with. You will need to look up a guide for this, but to put it simply: Filter captured file changes by adding the following rules:
 1. `Process Name` `is` `steam.exe` then `Include`  <  This makes sure that only changes made by certain processes are monitored, for example; Steam.
 2. If it has multiple processes, add them all, so add say: `Process Name` `is` `steamservice.exe` then `Include`
 3. If you see a lot of other info we don't need, then don't be afraid to exclude it. For example: `Operation` `is` `TCP Recieve` then `Exclude`  <  to hide all incoming TCP network traffic. Exclude `TCP Send` and `TCPCopy` as well, for example.
 
-You will be looking for files such as configuration/storage files like `.cfg`, `.json`, `.yaml`, `.yml`. `.vdf` and any changes in Steam's `config` directory for example. For the registry, look out for anything in the platform's 'subfolder', include the platform's name or odd keys it interacts with.
+You will be looking for files such as configuration/storage files like `.cfg`, `.json`, `.yaml`, `.yml`. `.vdf` and any changes in Steam's `config` directory for example. For the registry, look out for anything in the platform's 'subfolder', including the platform's name or odd keys it interacts with.
 You will need to log in and out 2-3 times to collect reliable info on what files it edits. When you're certain a file is or is not related, don't be afraid to exclude it to make searching easier using the filters.
 
-### Testing your file list
-Once you have a list of files, you can take an extra step: Testing whether a switcher would work. Odds are, it would. As long as you don't click "Log out" those 'saved tokens' should be active until they expire. Swapping them in allows you to 'switch accounts'. You can copy all of these files you have collected into a new folder, and make a simple text file for all the registry keys (if any) and their values. Once you have a backup, deleting the files is usually enough to "log out" (without actually clicking log out). After logging into another account, backup these new files again. Kill (end the process) through Task Manager completely, swap the files and registry keys, then start it again to see if you have successfully switched accounts. Oftentimes platforms will modify the files on each new start and need to be backed up again. Without these small changes being saved again, the 'backup' won't work.
+# Testing your file list
+
+Once you have a list of files, you can take an extra step: Testing whether a switcher would work. Odds are, it would. As long as you don't click "Log out" those 'saved tokens' should be active until they expire. Swapping them in allows you to 'switch accounts'. You can copy all of these files you have collected into a new folder, and make a simple text file for all the registry keys (if any) and their values.
+
+Once you have a backup, deleting the files is usually enough to "log out" (without actually clicking log out). After logging into another account, backup these new files again. Kill (end the process) through Task Manager completely, swap the files and registry keys, then start it again to see if you have successfully switched accounts. Oftentimes platforms will modify the files on each new start and need to be backed up again. Without these small changes being saved again, the 'backup' won't work.
 
 If you can, take the extra step and see which files are REQUIRED to be changed, and which are optional (or just "storing info" rather than "storing info for immediate use" - such as a cache vs a database, for example).
 
-### Taking the extra step
+To test registry changes, you'll need to use `Regedit` (Type that into the Start Menu) to manually edit values. This is safe, as long as you're not messing with Windows registry keys. It's not as scary as some believe.
+
+### Taking the extra step - Finding a username in files
 If files need to be saved each time an account is switched, a unique ID or username found in one of the files is important to save the file without the user needing to save it manually while swapping accounts. Usually, a unique ID or username is stored in a file and can be read. Look in each of the modified files for a "last logged into", "unique ID", or something of the sort. Good software to use would be [Notepad++](https://notepad-plus-plus.org/downloads/) for text files and [HxD](https://mh-nexus.de/en/hxd/) for binary files. The latter is usually much more difficult to use, but if you notice a username in a bunch of 'nonsense' then do make sure to take note of it and its location. Absolutely do include this info in your issue.
 
 ## Help updating a broken platform
