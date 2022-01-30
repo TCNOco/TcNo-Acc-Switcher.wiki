@@ -1,5 +1,6 @@
-
 Want to help with the account switcher and have some tech knowledge? Great! Even if you have little experience coding, but a good hold understanding of Windows and filesystems, you can help!
+
+And, good news! With version 5.0 (2022-01-30_00) adding platforms has become a LOT easier!
 
 # What is required?
 
@@ -71,5 +72,20 @@ After you have a solid list of what needs to be done to swap an account on X pla
 - Make sure to list files and registry entries you swapped to successfully swap accounts, and which are REQUIRED.
 - If you dug a little deeper and found a username saved, or other identifiable data using something like [Notepad++](https://notepad-plus-plus.org/downloads/) or [HxD](https://mh-nexus.de/en/hxd/), include it here.
 - Include any other information you feel important to make swapping accounts on this platform possible.
+
+# Take an extra step and add it yourself
+Since version 5.0 (2022-01-30_00) adding platforms has become a LOT easier! You can simply edit a text file and add the info yourself. See the program's install directory for [BasicPlatforms.json](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/TcNo-Acc-Switcher-Server/BasicPlatforms.json). If you have basic knowledge of JSON you should be able to add a platform very easily. Simply copy/paste an existing platform and edit the files and names to match your new platform. If you're looking for more advanced features, or would like to learn things work, see the incredibly descriptive [Templated platform guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Templated-platform-guide)
+
+Once you add to `BasicPlatforms.json`, please for this repo, apply your changes and submit a pull request. It's super simple to add platforms and merge in new ones with this new system, so please do take advantage! If you find ways to improve this Wiki, please do let me know, or make changes yourself.
+
+Icons are a little more difficult. They must:
+- Be placed in the [icons directory](https://github.com/TcNobo/TcNo-Acc-Switcher/tree/master/TcNo-Acc-Switcher-Server/wwwroot/img/platform) with the same name as the platform's full name, in SVG format. 
+- Must consist of 1 path. No outlines are currently supported. Use the "Expand stroke" option to expand outlines that you work with into solid objects, then combine them all into one path.
+- The single object must have `id="FG"`.
+- Remove the `fill="..."` and any other objects in the `<path>`
+- Try and keep the `viewBox` to `0 0 500 500`. In other words: Create a transparant image with `500x500px` size.
+- Optional, but recommended: Run the file through a SVG minifier.
+
+Why no outlines? Simply put: less effort. CSS only needs to define a color for a fill, making life SO much easier when it's applied evenly across multiple platform icons.
 
 Finally, if you do go through with this much effort and information collection take a personal thank you from me, as this is something that takes time to complete and understand.
