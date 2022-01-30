@@ -7,18 +7,6 @@
 -   [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#signing-into-new-accounts-in-the-discord-switcher)
 -   [Managing accounts: Removing accounts from the list](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord#removing-accounts-from-the-list)
     <hr>
-### Why a password?
-You may have noticed that this account switcher works differently from the others. The most obvious is that it asks you to set and use a password for the account switcher. Why?
-
-Well, to put it simply:
-Discord runs on Electron, a Chromium web browser - with some extra back-end and features. Your login or 'session' is stored as cookies, among other items, through means of a "Token". This token is something 'Discord Stealers' and malicious parties go after - granting them access to your account. It's basically a Username/Password combo that authenticates your device. It is stored in plain text in the  `%AppData%\Discord\...` folder.
-
-This program works by swapping out usernames, and other indicators telling a program what account to use, and programs usually take care of remembering the tokens... but not with Discord, as it's just a browser and a website. To swap out this type of account, the TcNo Account Switcher copies files out and swaps them - including ones that have your token in them.
-
-That's what the password is for. The files containing your tokens are encrypted and stored in the `Login Cache` folder. This program cares about not having your sensitive info needlessly in plain text.
-
-**But why don't Discord encrypt it?** Account stealers exist for most, if not all platforms. Everything has to store your details somewhere, and lots of platforms check against your computer details. Discord may have updated to be one of them now since stealing tokens is very common. If your files are encrypted, you either need to enter a password each time, or store it elsewhere... Breaking the chain of security. Don't forget: if someone has full access to your files already, there's likely a lot more they could do.
-
 
 ### How does the program work?
 
@@ -60,10 +48,5 @@ or
 
 To remove an account from the list: Right-click on an account and hit "Forget". This will remove the saved, or 'cached' local files and the account will no longer show on the Account Switcher's list.
 
-### Removing accounts manually (forgot password/errors)
+### Removing accounts manually (errors)
 Head to `%AppData%\TcNo Account Switcher\LoginCache\Discord` (Just paste that into the Run box - `Start+R` or as the path in Windows explorer. You can now remove entire folders for accounts you want to manually remove.
-
-### Reset Discord Account Switcher password
-Because the files are encrypted, and the password is not saved anywhere: You can not reset your password.
-
-You can however remove all of your accounts and reset the password. To do so go to: `%AppData%\TcNo Account Switcher\LoginCache\Discord` , and remove everything in that folder. Including account folders and the "pass" file. Accounts left behind will be 'corrupt' and won't work without the original password set.
