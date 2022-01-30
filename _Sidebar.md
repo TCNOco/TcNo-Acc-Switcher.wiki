@@ -3,6 +3,7 @@
 -   [Home](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki)
 -   [Bugs & Suggetsions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Bugs-&-Suggestions)
 -   [Building from source code](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Building-from-source-code)
+-   [Templated platform guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Templated-platform-guide)
 -   Platforms
     -   [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet)
     -   [Discord](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord)
