@@ -1,6 +1,6 @@
 # How the template system works
 
-Since ((UPDATE NUMBER)) there have been huge changes to the way the program works, including a massive update to the platforms supported. A templated platform system was added for easier management of platforms supported, and a lot of the existing account switchers were moved from hard code into this new format.
+Since 2022-01-30_00 (Version 5.0) there have been huge changes to the way the program works, including a massive update to the platforms supported. A templated platform system was added for easier management of platforms supported, and a lot of the existing account switchers were moved from hard code into this new format.
 
 You can help improve and add platforms by editing the `BasicPlatforms.json` file and pushing a commit. If you need to add extra functions and the rest, obviously include those changes as well. More details on editing the JSON file can be found in this Wiki article.
 
