@@ -1,7 +1,7 @@
 # TcNo Account Switcher - Steam
 
 The TcNo Account Switcher was originally built to be a Steam account switcher and has grown since.
-**Looking for the legacy Steam only version?** See this Wiki page: Platform: Steam Legacy.
+**Looking for the legacy Steam only version?** See this Wiki page: [Platform: Steam Legacy](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam-Legacy).
 
 ### On this page:
 
