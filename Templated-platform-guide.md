@@ -2,9 +2,9 @@
 
 Since 2022-01-30_00 (Version 5.0) there have been huge changes to the way the program works, including a massive update to the platforms supported. A templated platform system was added for easier management of platforms supported, and a lot of the existing account switchers were moved from hard code into this new format.
 
-You can help improve and add platforms by editing the `BasicPlatforms.json` file and pushing a commit. If you need to add extra functions and the rest, obviously include those changes as well. More details on editing the JSON file can be found in this Wiki article.
+You can help improve and add platforms by editing the `Platforms.json` file and pushing a commit. If you need to add extra functions and the rest, obviously include those changes as well. More details on editing the JSON file can be found in this Wiki article.
 
-In the future, there should be some kind of plugin system. Developers can create .dlls to drop into a plugins folder. These are loaded, and referenced in the `BasicPlatforms.json` file. Methods can be called before, during and after specific functions, such as swapping an account.
+In the future, there should be some kind of plugin system. Developers can create .dlls to drop into a plugins folder. These are loaded, and referenced in the `Platforms.json` file. Methods can be called before, during and after specific functions, such as swapping an account.
 
 ## Main layout
 In the `Platforms` object, there are multiple platform objects. The platform object's key is the program's name. For example "Escape from Tarkov".
@@ -18,7 +18,7 @@ Inside the Platform object, there are required keys and optional keys.
 - **PathListToClear** (Array of Strings): A full list of files, folders and folders with wildcards to clear. The same format as the Key in the `LoginFiles` object below.
 	- This can be empty to not delete/remove anything when switching, or adding a new account.
 	- Use "SAME_AS_LOGIN_FILES" as the only string to use the keys from `LoginFiles` below.
-- **LoginFiles** (Object): Each key is the full path of a file, folder or path with a wildcard to swap when switching, or saving account. Each value is the same location for the file/s in the `LoginCache\Username` folder (unless it has a variable, in which case it's absolute). Here are some examples of keys in `LoginFiles`
+- **LoginFiles** (Object): Each key is the full path of a file, folder or path with a wildcard to swap when switching, or saving an account. Each value is the same location for the file/s in the `LoginCache\Username` folder (unless it has a variable, in which case it's absolute). Here are some examples of keys in `LoginFiles`
 	- File: `%AppData%\obs-studio\global.ini`
 	- Folder: `%AppData%\\obs-studio\\basic` or `%AppData%\\obs-studio\\basic\\*`
 		- Ending with a `*` indicates a recursive copy -> All files and folders with their contents are included.
