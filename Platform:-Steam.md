@@ -1,6 +1,7 @@
 # TcNo Account Switcher - Steam
 
-The TcNo Account Switcher was originally built to be a Steam account switcher, and has grown since.
+The TcNo Account Switcher was originally built to be a Steam account switcher and has grown since.
+**Looking for the legacy Steam only version?** See this Wiki page: Platform: Steam Legacy.
 
 ### On this page:
 
@@ -18,7 +19,7 @@ Collecting info (Locally only):
 -   Account names are collected from `{SteamInstallLocation}\Steam\config\loginusers.vdf`
 -   VAC info and profile pictures are collected from `https://steamcommunity.com/profiles/{steamID}?xml=1`
     Switching accounts:
--   `loginusers.vdf` Sets "RememberPassword" to "1" (true), "mostrecent" to "1" (true) of selected account. "mostrecent" to "0" for the rest. Other items are changed in here for setting a "State", such as Invisible or Offline.
+-   `loginusers.vdf` Sets "RememberPassword" to "1" (true), "mostrecent" to "1" (true) of selected account. "mostrecent" to "0" for the rest. Other items are changed here for setting a "State", such as Invisible or Offline.
 -   `HKEY_CURRENT_USER\Software\Valve\Steam\AutoLoginUser` set to selected account's username. RememberPassword is set to True.
 -   Any process with "Steam" is killed (Closed). `{SteamInstallLocation}\Steam\Steam.exe` is started.
     Steam does not "need" to be open or closed while switching accounts. Everything is automated.
@@ -27,7 +28,7 @@ Collecting info (Locally only):
 
 ### Why does it ask me for a password?
 
-When you log into Steam with an account, it asks for a password. Click "**Remember password**", and then log in.
+When you log in to Steam with an account, it asks for a password. Click "**Remember password**", and then log in.
 When you switch away, and back to that account using the TcNo Account Switcher, it shouldn't ask you for a password.
 
 As long as you check "Remember Password", and Steam remembers your password when you restart your PC, it will work.
