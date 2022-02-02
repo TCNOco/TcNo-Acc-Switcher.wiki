@@ -2,6 +2,15 @@ Want to help with the account switcher and have some tech knowledge? Great! Even
 
 And, good news! With version 5.0 (2022-01-30_00) adding platforms has become a LOT easier!
 
+**See this in video form:**
+Below is a guide that covers the basics of adding a platform, as well as diving DEEP into extra features and possibilities. This will be missing features and more as it won't be updated as often as the Wiki page.
+<p align="center">
+	<a href="https://youtu.be/xS7v-O5bmZw">
+	    <img alt="Website" src="https://i.imgur.com/JCxZrCu.png" target="_blank" height=300">
+	</a>
+</p>
+
+
 # What is required?
 
 The account switcher works by swapping registry keys and files out for files it has previously saved. The ability to add a new platform is finding what files/registry keys are edited, and then building the "swapper". Finding out what files are edited is half the battle. This is where most people can help, especially when a platform is acting up or unreliable is being switched.
