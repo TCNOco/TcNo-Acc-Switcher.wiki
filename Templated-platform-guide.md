@@ -73,7 +73,8 @@ While some of the options above are optional, depending on other keys existence,
 	- **ProfilePicRegex** (String): When used with the option above, this regex string (or regex string placeholder) will be used to search the file/s from ProfilePicFromFile. The first path to match fill be used.
 	- **BackupPaths** (Object): Dictionary of folders or files, and destination folders (or file paths) to include in the backup - Example: `"%Platform_Folder%\\config": "config"`. Files are copied if they are listed, and will not be affected by options. There are 2 backup options. The first is backup, the second is backup everything. If you don't set the filters, there will only be 1 button (Backup everything). The second option ignores the next 2 optional filters:
 	- **BackupFileTypesInclude** (List of String): A list of filetypes ('.' included) to INCLUDE in the first backup option. Use either this OR the next option (not both).
-	- **BackupFIleTypesIgnore** (List of String): A list of filetypes ('.' included) to IGNORE in the first backup option. Use either this OR the previous option (not both).
+	- **BackupFileTypesIgnore** (List of String): A list of filetypes ('.' included) to IGNORE in the first backup option. Use either this OR the previous option (not both).
+	- **ClosingMethod** (String): The method used to close the platform. Can be: Combined, Close or TaskKill. TaskKill doesn't work well with services and was previously the default. This requires service EXE's to be defined with "SERVICE:" before their name! Othwise if they are running as admin, it will force the user to use the account switcher in admin (Steam and steamservice.exe for example - It doesn't NEED to close to switch). Using Close will be more thorough (usually), but does require admin to end services. Combined is the best choice (and the default). It first tries to TaskKill, and then continues to try closing each ofthe remaining processes manually.
 
 
 ### Special Arguments
