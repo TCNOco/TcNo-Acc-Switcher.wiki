@@ -33,6 +33,7 @@ There are multiple reasons for this. Steam and Battle.net are the only platforms
 - Sign in to an account (Some platforms need you to restart them, eg. Discord). **Remember to have "Remember Password" ticked!**
 - Click `Save`, enter a name and save.
 - Now repeat steps 1-3 to add another account, and switch.
+- **IMPORTANT NOTE:** The `Add New` button is your new "Sign out" or "Switch" button for platforms. As soon as you sign out using a platform, your computer is de-authenticated on that account, and you can't switch to it. Use the TcNo Account Switcher and stick to it. This program swaps the "Last logged in user" or a token, and relies on platforms to authenticate computers and ownership of accounts.
 
 ### My accounts aren't switching
 This can be due to many reasons. Run through these in order:
