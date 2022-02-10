@@ -1,7 +1,8 @@
+
 # FAQ - More info
 This page expands the FAQ page with more information, to keep that short while including all necessary information. You will find the same questions here, with longer answers.
 
-## TcNo Account Switcher
+# TcNo Account Switcher
 
 ### Will this program steal my accounts?
 No. This project was created by someone who switched Steam accounts often. I run a YouTube channel among other business ventures and have 0 interest in collecting your accounts. This project is open source, and yes, open-source implies trust BUT you should not outright trust projects just because they are open source. You are more than welcome to read through the source code if you can code; otherwise, keep in mind that anyone can access the entire codebase and build from it if they don't trust my builds (including you). You don't even need to enter your password. The platform authorizes your computer on an account, and this program just swaps out the name of the account (or a token), and the platform does the rest.
@@ -25,7 +26,7 @@ Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Delet
 ### How do I clean reinstall the TcNo Account Switcher?
 If you used the installer, uninstall from the Settings app or the Control Panel. Then delete any remaining app files (Default install location: `C:\Program Files\TcNo Account Switcher`), as well as any user data files (Default location: `%AppData%\TcNo Account Switcher`).
 
-## Platforms
+# Platforms
 
 ### I need to enter a password every time I switch
 There are multiple reasons for this. Steam and Battle.net are the only platforms where accounts are automatically detected. Every other platform, including ones you add need to have the following steps done:
@@ -42,3 +43,15 @@ This can be due to many reasons. Run through these in order:
 
 ### How do I manually remove accounts from the TcNo Account Switcher?
 Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Open `LoginCache\(platform)` and you will find folders for each account (Assuming it's not Steam or Battle.Net - These lists are managed by the platform, not the switcher). You can manually delete saved accounts here -- **Note:** This won't log you out, or touch your account on the platform at all, this is only the reference in the switcher.
+
+
+# Specific Platforms
+## Steam
+### Failed to load loginusers.vdf**
+This error occurs when the `loginusers.vdf` file is corrupt, or for another reason not working properly.
+Check `TcNo Account Switcher > Steam > Settings` and see where "Current install location:" is set. If the Steam install you use is NOT located in that folder, then click `Pick Steam Folder` and set it to the right place.
+If it is correct, you can try deleting the `loginusers.vdf` file and signing into accounts again to get it working again. Find it in `<Program Files>\Steam\config\loginusers.vdf`. Alternatively, you can try and replace the file with `loginusers.vdf_last` if it exists in that directory.
+
+This file is where the TcNo Account Switcher collects all the account usernames, and SteamIDs (used to get user images, etc). When this file is deleted you will need to log into each of your accounts again. **REMEMBER** to use the `Add New` button in the TcNo Account Switcher when doing so to keep all of your accounts authed.
+
+The Steam account switcher is the reason this project was originally created, and is by far the most reliable of all the account switchers.
