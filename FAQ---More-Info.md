@@ -34,6 +34,7 @@ There are multiple reasons for this. Steam and Battle.net are the only platforms
 - Click `Save`, enter a name and save.
 - Now repeat steps 1-3 to add another account, and switch.
 - **IMPORTANT NOTE:** The `Add New` button is your new "Sign out" or "Switch" button for platforms. As soon as you sign out using a platform, your computer is de-authenticated on that account, and you can't switch to it. Use the TcNo Account Switcher and stick to it. This program swaps the "Last logged in user" or a token, and relies on platforms to authenticate computers and ownership of accounts.
+- **ALSO NOTE:** Using VPNs or Hardware ID changers can often lead to a platform de-authenticating your computer for an account, and you need to log in again.
 
 ### My accounts aren't switching
 This can be due to many reasons. Run through these in order:
