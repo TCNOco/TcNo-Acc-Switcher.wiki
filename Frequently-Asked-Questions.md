@@ -15,8 +15,11 @@ Everything you need to know about is here. Search this article before posting an
 -  **My accounts aren't switching** [Info & Solutions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#my-accounts-arent-switching)
 -  **How do I manually remove accounts from the TcNo Account Switcher?** [Info](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#how-do-i-manually-remove-accounts-from-the-tcno-account-switcher)
 
+## Specific Platforms
+### Steam
+-  **Failed to load loginusers.vdf** [Why & Solutions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#failed-to-load-loginusersvdf)
 
 
 ## How can I help?
-It's simple. Whether you understand code or not, you can help by providing as much information on issues you may be experiencing, provide well-explained ideas in Discord (even MSPaint images help) and even helping by collecting info on a broken or new platform you would like to assist in adding ([See Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform))
+It's simple. Whether you understand code or not, you can help by providing as much information on issues you may be experiencing, providing well-explained ideas in Discord (even MSPaint images help) and even helping by collecting info on a broken or new platform you would like to assist in adding ([See Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform))
 - Speak another language? Help translate the project on [CrowdIn](https://crowdin.com/project/tcno-account-switcher).
