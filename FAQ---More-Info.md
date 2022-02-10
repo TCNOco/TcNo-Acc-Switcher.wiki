@@ -47,7 +47,7 @@ Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Open 
 
 # Specific Platforms
 ## Steam
-### Failed to load loginusers.vdf**
+### Failed to load loginusers.vdf
 This error occurs when the `loginusers.vdf` file is corrupt, or for another reason not working properly.
 Check `TcNo Account Switcher > Steam > Settings` and see where "Current install location:" is set. If the Steam install you use is NOT located in that folder, then click `Pick Steam Folder` and set it to the right place.
 If it is correct, you can try deleting the `loginusers.vdf` file and signing into accounts again to get it working again. Find it in `<Program Files>\Steam\config\loginusers.vdf`. Alternatively, you can try and replace the file with `loginusers.vdf_last` if it exists in that directory.
