@@ -3,6 +3,8 @@
 
 # Welcome to the TcNo Account Switcher Wiki!
 
+### Looking for the [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions) for more info?
+
 ### Before we get started
 
 -   **Your passwords are never collected**
