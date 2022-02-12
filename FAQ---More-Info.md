@@ -29,7 +29,7 @@ If you used the installer, uninstall from the Settings app or the Control Panel.
 # Platforms
 
 ### I need to enter a password every time I switch
-There are multiple reasons for this. Steam and Battle.net are the only platforms where accounts are automatically detected. Every other platform, including ones you add need to have the following steps done:
+There are multiple reasons for this. Steam and Battle.net are the only platforms where accounts are automatically detected. The important note and note apply to ALL PLATFORMS including Steam and Battle.net. Every other platform, including ones you add need to have the following steps done:
 - Click `Add New`
 - Sign in to an account (Some platforms need you to restart them, eg. Discord). **Remember to have "Remember Password" ticked!**
 - Click `Save`, enter a name and save.
