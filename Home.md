@@ -9,7 +9,7 @@
 
 -   **Your passwords are never collected**
 -   **No account information is sent from this application** Everything that is collected is stored locally unless shared by you, the user.
--   **Your account information is safe** (Assuming your `LoginCache` folder isn't accessed from third-party software - More)
+-   **Your account information is safe** ([More info](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki#your-account-is-safe))
 -   This application is completely open-source. You can compile it yourself if you don't trust the official [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases).
 -   You can switch accounts regardless of your platform of choice running, or being closed at the time. Everything is automated.
 
@@ -17,6 +17,9 @@
 
 The `LoginCache` folder is used for some platforms within the TcNo Account Switcher to store files that are swapped out on your computer, to swap accounts. These files can hold Tokens and other info telling the platform what account was "last logged in" when it is closed and reopened. The `LoginCache` folder also keeps a list of your accounts UserID's, Emails or whatever the platform of choice uses to differentiate your accounts. This is used for dragging & reordering your accounts.
 All easily user-customisable elements of the program are found in `%AppData%\TcNo Account Switcher` on your computer. You can change this by creating a `userdata_path.txt` file in the program's install directory, and simply enter a path for it to save user files.
+
+#### Your account is safe
+This program works by swapping files, registry keys, both, or sometimes just a single word in a file. It assumes platforms like Steam will remember who you are based on the "Last logged in the username" in a file, registry key or combination of the two. It works really well for the most part! Some platforms that use login tokens require these token files to be swapped with others to "swap accounts". While these files are sometimes copied to the TcNo Account Switcher's user data folder, they are never uploaded or shared by this software and remain entirely yours. Assuming your `<UserData>\LoginCache` folder isn't accessed from third-party software, you are safe. Would I want your accounts? [No](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#will-this-program-steal-my-accounts).
 
 ## Your first launch
 ### 1. Installing required runtimes:
