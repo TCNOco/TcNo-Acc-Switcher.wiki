@@ -18,6 +18,7 @@ Everything you need to know about is here. Search this article before posting an
 ## Specific Platforms
 ### Steam
 -  **Failed to load loginusers.vdf** [Why & Solutions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#failed-to-load-loginusersvdf)
+-  **Steam - I need to enter a password every time I switch** [Why & Solutions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam)
 
 
 ## How can I help?
