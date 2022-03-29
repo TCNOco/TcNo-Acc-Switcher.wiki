@@ -1,5 +1,6 @@
 
 
+
 This section won't contain the answers to all your questions, unfortunately. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
 
 **HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
@@ -51,3 +52,7 @@ Your `loginusers.vdf` file should look something like this:
 	...
 }
 ```
+
+**ERROR:** Could not swap. User ID is missing. Check Wiki 'Common Errors'.
+
+**FIX:** The account you're trying to switch to has not been logged into in Steam before, and can not be found in loginusers.vdf.  Simply log into the account once using the `Add New` button. If this does not help, please contact TechNobo with more info.
