@@ -1,11 +1,12 @@
 
+
 # FAQ - More info
 This page expands the FAQ page with more information, to keep that short while including all necessary information. You will find the same questions here, with longer answers.
 
 # TcNo Account Switcher
 
 ## Will this program steal my accounts?
-No. This project was created by someone who switched Steam accounts often. I run a YouTube channel among other business ventures and have 0 interest in collecting your accounts. This project is open source, and yes, open-source implies trust BUT you should not outright trust projects just because they are open source. You are more than welcome to read through the source code if you can code; otherwise, keep in mind that anyone can access the entire codebase and build from it if they don't trust my builds (including you). You don't even need to enter your password. The platform authorizes your computer on an account, and this program just swaps out the name of the account (or a token), and the platform does the rest.
+No (Assuming you download it from the official source. Being open source, anyone can edit and share modified copies). This project was created by someone who switched Steam accounts often. I run a YouTube channel among other business ventures and have 0 interest in collecting your accounts. This project is open source, and yes, open-source implies trust BUT you should not outright trust projects just because they are open source. You are more than welcome to read through the source code if you can code; otherwise, keep in mind that anyone can access the entire codebase and build from it if they don't trust my builds (including you). You don't even need to enter your password. The platform authorizes your computer on an account, and this program just swaps out the name of the account (or a token), and the platform does the rest.
 
 This program works by swapping files, registry keys, both, or sometimes just a single word in a file. It assumes platforms like Steam will remember who you are based on the "Last logged in the username" in a file, registry key or combination of the two. It works really well for the most part! Some platforms that use login tokens require these token files to be swapped with others to "swap accounts". While these files are sometimes copied to the TcNo Account Switcher's user data folder, they are never uploaded or shared by this software and remain entirely yours. Assuming your `<UserData>\LoginCache` folder isn't accessed from third-party software, you are safe.
 
@@ -27,6 +28,13 @@ Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Delet
 
 ## How do I clean reinstall the TcNo Account Switcher?
 If you used the installer, uninstall from the Settings app or the Control Panel. Then delete any remaining app files (Default install location: `C:\Program Files\TcNo Account Switcher`), as well as any user data files (Default location: `%AppData%\TcNo Account Switcher`).
+
+## How can I use CEF instead of WebView?
+Switching is simple, and mostly automated. Open the user data folder (Default location: `%AppData%\TcNo Account Switcher`) , then `WindowSettings.json` with any text editor. Change `"ActiveBrowser": "WebView",` to `"ActiveBrowser": "CEF",`. Save, and close the file. If prompted to download CEF files on next launch, click `Yes`, The updater will open and roughly 60MB will be downloaded, then extracted to the install directory. Assuming it fails, launch the account switcher as Admin intead, and try again.
+
+You know CEF is active when right-clicking in open spaces doesn't open a menu. F12 stil opens developer tools. WebView allows you to right-click and inspect element for easier development.
+
+You can still revert back to WebView, or switch to CEF at any time from in-app (assuming you can reach it) in Settings, under `(Advanced) Set rendering engine:`.
 
 # Platforms
 
