@@ -1,5 +1,6 @@
 
 
+
 # FAQ - More info
 This page expands the FAQ page with more information, to keep that short while including all necessary information. You will find the same questions here, with longer answers.
 
@@ -21,13 +22,7 @@ Yes. This is a portable program (assuming the required runtimes are installed al
 This is happening because either WebView2 isn't installed, or isn't working. Fixes:
 - Download and install [WebView2 (Evergreen)](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
 or
-- Open the TcNo Account Switcher user data directory (Default: `%AppData%\TcNo Account Switcher`). Open the `WindowSettings.json` file with Notepad. Change the line `"ActiveBrowser": "WebView",` so it shows as `"ActiveBrowser": "CEF",` and save it. On the next launch you will download CEF (Chrome Embedded Framework), an alternate plugin to interact with the program.
-
-## How do I completely reset/wipe/clear cache for the switcher?
-Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Delete any files or folders you like to reset each bit of functionality. `LoginCache` holds saved accounts. `Settings` holds settings for each platform on the switcher. `wwwroot` holds images for saved accounts (See `wwwroot\img\profiles\(platform)`), as well as everything front-end for the program. Clearing this 'resets' the program's data in case something is funky. `EBWebView` is the WebView2 cache. Loose files are settings for Steam, BattleNet and the account switcher `WindowSettings.json` - **This is a good file to reset to get the switcher back to default**. `Tray_Users.json` stores accounts quick-switching via the Windows Tray. `Backups`, `CrashLogs`, `IconCache`, `themes` and the rest should all be self-explanatory.
-
-## How do I clean reinstall the TcNo Account Switcher?
-If you used the installer, uninstall from the Settings app or the Control Panel. Then delete any remaining app files (Default install location: `C:\Program Files\TcNo Account Switcher`), as well as any user data files (Default location: `%AppData%\TcNo Account Switcher`).
+- Switch to CEF (Chrome Embedded Framework), an alternate plugin to interact with the program. See [How can I use CEF instead of WebView?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#how-can-i-use-cef-instead-of-webview) below.
 
 ## How can I use CEF instead of WebView?
 Switching is simple, and mostly automated. Open the user data folder (Default location: `%AppData%\TcNo Account Switcher`) , then `WindowSettings.json` with any text editor. Change `"ActiveBrowser": "WebView",` to `"ActiveBrowser": "CEF",`. Save, and close the file. If prompted to download CEF files on next launch, click `Yes`, The updater will open and roughly 60MB will be downloaded, then extracted to the install directory. Assuming it fails, launch the account switcher as Admin intead, and try again.
@@ -35,6 +30,12 @@ Switching is simple, and mostly automated. Open the user data folder (Default lo
 You know CEF is active when right-clicking in open spaces doesn't open a menu. F12 stil opens developer tools. WebView allows you to right-click and inspect element for easier development.
 
 You can still revert back to WebView, or switch to CEF at any time from in-app (assuming you can reach it) in Settings, under `(Advanced) Set rendering engine:`.
+
+## How do I completely reset/wipe/clear cache for the switcher?
+Go to the user data location (Default: `%AppData%\TcNo Account Switcher`). Delete any files or folders you like to reset each bit of functionality. `LoginCache` holds saved accounts. `Settings` holds settings for each platform on the switcher. `wwwroot` holds images for saved accounts (See `wwwroot\img\profiles\(platform)`), as well as everything front-end for the program. Clearing this 'resets' the program's data in case something is funky. `EBWebView` is the WebView2 cache. Loose files are settings for Steam, BattleNet and the account switcher `WindowSettings.json` - **This is a good file to reset to get the switcher back to default**. `Tray_Users.json` stores accounts quick-switching via the Windows Tray. `Backups`, `CrashLogs`, `IconCache`, `themes` and the rest should all be self-explanatory.
+
+## How do I clean reinstall the TcNo Account Switcher?
+If you used the installer, uninstall from the Settings app or the Control Panel. Then delete any remaining app files (Default install location: `C:\Program Files\TcNo Account Switcher`), as well as any user data files (Default location: `%AppData%\TcNo Account Switcher`).
 
 # Platforms
 
