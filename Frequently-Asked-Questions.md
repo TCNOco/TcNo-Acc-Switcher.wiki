@@ -1,3 +1,4 @@
+
 # FAQ - Index
 Everything you need to know about is here. Search this article before posting an issue, as your question may have been answered already.
 
@@ -6,6 +7,7 @@ Everything you need to know about is here. Search this article before posting an
 -  **Does "Microsoft Edge WebView2" install the Microsoft Edge browser?** No. [Info](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#does-microsoft-edge-webview2-install-the-microsoft-edge-browser)
 -  **Can I put this program on a USB (Portable)?** Yes. [Follow these steps & Info](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#can-i-put-this-program-on-a-usb-portable).
 -  **The TcNo Account Switcher is blue on launch. Can't interact.** [How to fix](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#the-tcno-account-switcher-is-blue-on-launch-cant-interact).
+- **How can I use CEF instead of WebView?** [Switch between CEF & WebView](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#how-can-i-use-cef-instead-of-webview)
 -  **How do I completely reset/wipe/clear cache for the switcher?** [Info](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#how-do-i-completely-resetwipeclear-cache-for-the-switcher)
 -  **How do I clean reinstall the TcNo Account Switcher?** [Guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/FAQ---More-Info#how-do-i-clean-reinstall-the-tcno-account-switcher)
 
