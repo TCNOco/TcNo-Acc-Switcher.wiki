@@ -1,6 +1,7 @@
 
 
 
+
 This section won't contain the answers to all your questions, unfortunately. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
 
 **HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
@@ -26,6 +27,15 @@ This section won't contain the answers to all your questions, unfortunately. Toa
 **ERROR:** BattleTag did not match naming policy
 
 **FIX:** When entering a BattleTag for the TcNo Battle.Net Account Switcher, it needs to be a 'real' battle tag. It needs to follow this scheme: A name between (including) 4-7 characters in length, followed by a `#` and then numbers afterwards.
+
+## Epic Games
+**ERROR:** SU-MD-HSH: Failed to asynchronously deserialize a manifest
+
+**FIX:** As per the official [Epic Games Help](https://www.epicgames.com/help/en-US/epic-games-store-c73/error-codes-c100/sumdhsh-failed-to-asynchronously-deserialize-a-manifest-a3813); Open `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini` and add the following lines:
+`[Launcher]`
+`ForceNonSslCdn=false`
+Save, and relaunch Epic Games.
+
 
 ## Riot Games 
 **ERROR:** More than 1 <League/Runeterra/VALORANT> install found
