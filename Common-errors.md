@@ -26,7 +26,7 @@ This section won't contain the answers to all your questions, unfortunately. Toa
 ## Epic Games
 
 ### SU-MD-HSH: Failed to asynchronously deserialize a manifest
-**FIX:** As per the official [Epic Games Help](https://www.epicgames.com/help/en-US/epic-games-store-c73/error-codes-c100/sumdhsh-failed-to-asynchronously-deserialize-a-manifest-a3813); Open `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini` and add the following lines:
+**FIX:** As per the official [Epic Games Help](https://www.epicgames.com/help/en-US/epic-games-store-c73/error-codes-c100/sumdhsh-failed-to-asynchronously-deserialize-a-manifest-a3813). Open `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini` and add the following lines:
 `[Launcher]`
 `ForceNonSslCdn=false`
 Save, and relaunch Epic Games.
