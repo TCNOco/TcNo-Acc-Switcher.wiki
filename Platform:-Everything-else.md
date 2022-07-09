@@ -28,6 +28,7 @@ When Switching accounts:
 
 1.  Click the `Add New` button.
 2.  The platform will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked. You should be able to switch to and from this account.
+3. Click Save Current in the account switcher to save the account you just logged into.
 
 #### Removing accounts from the list:
 
