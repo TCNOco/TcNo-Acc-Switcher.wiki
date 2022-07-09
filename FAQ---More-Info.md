@@ -16,7 +16,11 @@ No. I've tested this myself on a Windows Sandbox (That has Edge preinstalled) by
 ![Image of Control Panel showing required runtimes, but not Microsoft Edge Browser](https://i.imgur.com/dy5WqAJ.png)
 
 ## Can I put this program on a USB (Portable)?
-Yes. This is a portable program (assuming the required runtimes are installed already). The files can be unzipped/installed to a USB and taken anywhere. Note that this also means you can move the files after unzipping them, although this will break shortcuts to the program (Remember to create new shortcuts after moving the program). In `TcNo Account Switcher > Settings` you will find "Current user data location:". Click `[Set custom user data location]` to move user data from AppData to any other location. Keep in mind you need to log into accounts again on other computers, even though they may show on the list still.
+Yes. This is a portable program (assuming the required runtimes are installed already). The files can be unzipped/installed to a USB and taken anywhere. Note that this also means you can move the files after unzipping them, although this will break shortcuts to the program (Remember to create new shortcuts after moving the program).
+
+In `TcNo Account Switcher > Settings` you will find "Current user data location:". Click `[Set custom user data location]` to move user data from AppData to any other location. Keep in mind you need to log into accounts again on other computers, even though they may show on the list still.
+
+If you move the program, and user data using the method above to a USB drive: Please make sure the drive letter stays the same; changes may cause issues.
 
 ## The TcNo Account Switcher is blue on launch. Can't interact.
 This is happening because either WebView2 isn't installed, or isn't working. Fixes:
