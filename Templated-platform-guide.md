@@ -44,7 +44,10 @@ Each platform needs some way of verifying what user is currently logged in. This
 	- If a file (or folder of files to search - If a wildcard is used) it **MUST** be in the `LoginFiles` list. This way the program knows where to get this unique key, and where to store it. If this needs a wildcard, for example, "`*.olc`", you can simply make sure it appears as such: "`%ProgramData%\\*.olc`: `ProgramData\\*.olc`" - The first file found matching this will be used.
 	- If a JSON value, set `UniqueIDMethod` to "JSON_SELECT" to select an entire string. "JSON_SELECT_FIRST" to select the first element or "JSON_SELECT_LAST" for the last element. If either of the more specific latter, enter a delimiter immediately after, for example; "JSON_SELECT," to use a comma as a delimiter.
 		- This should be added to `LoginFiles` as well, as: "JSON:FILEPATH::QUERYSTRING". 
-			- "JSON:" indicated this file is a JSON file, and a value is about to be found and returned.
+			- "JSON:" indicated this file is a JSON file, and a value is about to be found and returned. This can be either replaced with a  few options in `LoginFiles` [Using `"emails": "email@A.com,email2@B.com"` as an example]:
+				- `JSON:` to just get a single value and clear it on account switch. Example result: `email@A.com,email2@B.com`.
+				-  `JSON_SELECT_FIRST<delim>:` - `<delim>` is the seperator to be used with the string value. For example, this is used with:  - This is the delimiter. Example result: `email@A.com`
+				- `JSON_SELECT_LAST<delim>:` - `<delim>` is the seperator to be used with the string value. For example, this is used with:  - This is the delimiter. Example result: `email2@B.com`
 			- "FILEPATH" is self-explanatory
 			- "QUERYSTRING" (notice the `::` before this) is used to find a specific element and value. Details about the query string can be found on [Newtonsoft's website](https://www.newtonsoft.com/json/help/html/SelectToken.htm) under `SelectToken` and `SelectToken with JSONPath`. The LINQ is not used with this parameter.
 - **UniqueIdRegex** (String): This is optional. If set, this is what will be used to get the unique ID from the `UniqueIdFile` mentioned above. This is a simple REGEX string. It will be used as `Regex.Match(path, UniqueIdRegex)`. This supports 'variables' as well.
