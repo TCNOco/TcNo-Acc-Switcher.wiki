@@ -35,13 +35,18 @@ Inside the Platform object, there are required keys and optional keys.
 
 ### A unique ID
 Each platform needs some way of verifying what user is currently logged in. This can be a username or email in a file (Use the REGEX option below), Hash of a file (FILE_MD5), a registry key (REGKEY) or the TcNo Account Switcher can randomly generate an ID and store it in a unique file (CREATE_ID_FILE). This last option has some extra steps below.
-- **UniqueIdFile** (String): The path of the file/registry key that stores the current logged in account's unique identifier.
+- **UniqueIdFile** (String): The path of the file/registry key that stores the current logged-in account's unique identifier.
 	- If a registry key, set `UniqueIdMethod` to "REGKEY". Does not need to start with "REG:"
 		- This should be added to `LoginFiles` as well, as: "REG:HKXX\\\\path:SubKeyName"
 			- "REG:" indicates this "file" is a registry key.
 			- HKXX can be HKCR, HKCU, HKLM, HKCC (CurrentConfig), or HKPD (Performance Data).
 			- SubKeyName is used to read and write, and for now, its value is only treated as a string.
 	- If a file (or folder of files to search - If a wildcard is used) it **MUST** be in the `LoginFiles` list. This way the program knows where to get this unique key, and where to store it. If this needs a wildcard, for example, "`*.olc`", you can simply make sure it appears as such: "`%ProgramData%\\*.olc`: `ProgramData\\*.olc`" - The first file found matching this will be used.
+	- If a JSON value, set `UniqueIDMethod` to "JSON_SELECT" to select an entire string. "JSON_SELECT_FIRST" to select the first element or "JSON_SELECT_LAST" for the last element. If either of the more specific latter, enter a delimiter immediately after, for example; "JSON_SELECT," to use a comma as a delimiter.
+		- This should be added to `LoginFiles` as well, as: "JSON:FILEPATH::QUERYSTRING". 
+			- "JSON:" indicated this file is a JSON file, and a value is about to be found and returned.
+			- "FILEPATH" is self-explanatory
+			- "QUERYSTRING" (notice the `::` before this) is used to find a specific element and value. Details about the query string can be found on [Newtonsoft's website](https://www.newtonsoft.com/json/help/html/SelectToken.htm) under `SelectToken` and `SelectToken with JSONPath`. The LINQ is not used with this parameter.
 - **UniqueIdRegex** (String): This is optional. If set, this is what will be used to get the unique ID from the `UniqueIdFile` mentioned above. This is a simple REGEX string. It will be used as `Regex.Match(path, UniqueIdRegex)`. This supports 'variables' as well.
 	- "EMAIL_REGEX" expands to regex to grab an email address from a file.
 	- For more details, see [Globals.cs](https://github.com/TcNobo/TcNo-Acc-Switcher/blob/master/TcNo-Acc-Switcher-Globals/Globals.cs) and search for "ExpandRegex".
@@ -49,26 +54,26 @@ Each platform needs some way of verifying what user is currently logged in. This
 	- **CREATE_ID_FILE**: Creates a unique ID file. Usually `UniqueIdFile` is set to "TcNoAccSwitcher-ID.instance".
 	- **REGKEY**: If the unique ID is stored in the Windows Registry - See `UniqueIdFile` above.
 	- **FILE_MD5**: Creates and uses a hash of the `UniqueIdFile`.
-- **ClearLoginCache** (Bool): This is true by default. If this is set to false, when saving an account the existing account that is about to be moved in will simply add files to the folder, instead of replacing everything. With Discord, for example, the blob_storage folder has 1 file to start. Switch 1 time and you have 2, a second time and you have 3, so on. This results in bloat, extra files.
+- **ClearLoginCache** (Bool): This is true by default. If this is set to false, when saving an account the existing account that is about to be moved in will simply add files to the folder, instead of replacing everything. With Discord, for example, the blob_storage folder has 1 file to start. Switch 1 time and you have 2, a second time and you have 3, and so on. This results in bloat, and extra files.
 
 ### Environment variables
 For file paths you can use environment variables you can set in PATH, or use default ones such as `%AppData%`, `%LocalAppData%`, or you can use custom ones that are enabled by the program such as:
 - `%Platform_Folder%`: The folder that contains the main exe for the platform. This is either `ExeLocationDefault` or a path the user set when they were asked to locate the main exe.
 - `%TCNO_UserData`: The TcNo Account Switcher's main folder contains all the settings files, the LoginCache folder and more. Default is `%AppData%\TcNo Account Switcher`
-- `%TCNO_AppData%`: The TcNo Account Switcher's install folder. I don't see any uses to this, but it is here if necessary.
+- `%TCNO_AppData%`: The TcNo Account Switcher's install folder. I don't see any uses for this, but it is here if necessary.
 	- If any LoginFiles file contains this, the program will check whether you can edit files in this folder when opening the platform, and restart as admin if required.
 - These custom, self-explanatory ones have also been added: `%Documents%`, `%Music%`, `%Pictures%`, `%Videos%`, `%StartMenu%`. In C# as: `Environment.SpecialFolder...`
 - `%StartMenuProgramData%` expands to `C:\ProgramData\Microsoft\Windows\Start Menu\programs`, and `%StartMenuAppData%` expands to `C:\Users\user\AppData\Roaming\Microsoft\Windows\Start Menu\Programs` just to make life simpler for those looking here.
 
 ## Optional
-While some of the options above are optional, depending on other keys existence, these are completely optional.
+While some of the options above are optional, depending on other keys' existence, these are completely optional.
 - **ExitBeforeInteract** (Bool): Used when the program should be closed/killed before saving data files, etc.
 - **PeacefulExit** (Bool): Closes the process's main window, instead of killing the process. Use when a program needs to save data after the first login, and only does so after being gracefully closed.
 - **Extras** (Object): Contains extra keys, listed below:
 	- **CachePaths** (Array of strings): If included, create a "Clear Cache" button in the platform's settings. When clicked the TcNo Account Switcher will clear these folders/delete these files. This follows the same rules as `LoginFiles`.
 	- **UsernameModalCopyText** (String): If set this file's text will be read and copied to the users' clipboard when a newly created Copy button is clicked -> This appears in the username modal for saving or renaming accounts.
 		- This is, for example, used to copy JS to be pasted into the Discord console to grab not only the username but also the profile picture of the account. See Special Arguments below.
-	- **UserModalHintText** (String): The language variable to be grabbed. This should be localised in the `Resources\*.yml` files. The text grabbed from language files is displayed as a toast description that pops up into the users' view when they click the Copy button.
+	- **UserModalHintText** (String): The language variable to be grabbed. This should be localised in the `Resources\*.yml` files. The text grabbed from language files is displayed as a toast description that pops up into the user's view when they click the Copy button.
 	- **ShortcutFolders** (Array of strings): A list of folders to search for .lnk, .url and other shortcut files to include in the new Shortcut section and dropdown for launching games or other programs from the account switcher screen.
 	- **ShortcutIgnore** (String): If any files from ShortcutFolders above contains this string, then it is ignored. Useful for platforms that you would usually never launch the main program for.
 	- **ShortcutIncludeMainExe** (Bool): This is true if excluded. When this is set to false, there will NOT be a button to launch the platform's main EXE. Similar to ShortcutIgnore above.
@@ -81,9 +86,9 @@ While some of the options above are optional, depending on other keys existence,
 	- **BackupPaths** (Object): Dictionary of folders or files, and destination folders (or file paths) to include in the backup - Example: `"%Platform_Folder%\\config": "config"`. Files are copied if they are listed, and will not be affected by options. There are 2 backup options. The first is backup, the second is backup everything. If you don't set the filters, there will only be 1 button (Backup everything). The second option ignores the next 2 optional filters:
 	- **BackupFileTypesInclude** (List of String): A list of filetypes ('.' included) to INCLUDE in the first backup option. Use either this OR the next option (not both).
 	- **BackupFileTypesIgnore** (List of String): A list of filetypes ('.' included) to IGNORE in the first backup option. Use either this OR the previous option (not both).
-	- **ClosingMethod** (String): The method used to close the platform. Can be: Combined, Close or TaskKill. TaskKill doesn't work well with services and was previously the default. This requires service EXE's to be defined with "SERVICE:" before their name! Othwise if they are running as admin, it will force the user to use the account switcher in admin (Steam and steamservice.exe for example - It doesn't NEED to close to switch). Using Close will be more thorough (usually), but does require admin to end services. Combined is the best choice (and the default). It first tries to TaskKill, and then continues to try closing each ofthe remaining processes manually.
-	- **StartingMethod** (String): The method used to start the platform. Can be: Default or Direct. Default uses the `runas.exe` program in the TcNo Account Switcher's install directory to start another process. This helps deal with UAC and other permission-related issues in Windows. This helps more reliably start processes in the right place, with the right permission levels.
-	- **RegDeleteOnClear** (Bool): When set to True registry entries listed as to be cleared on account switch will instead be deleted. This way when programs react unexepectedly to empty registry keys, they may react better to non-existant ones and are recreated instead of causing a blankscreen or outright crash.
+	- **ClosingMethod** (String): The method used to close the platform. Can be: Combined, Close or TaskKill. TaskKill doesn't work well with services and was previously the default. This requires service EXE's to be defined with "SERVICE:" before their name! Othwise if they are running as admin, it will force the user to use the account switcher in admin (Steam and steamservice.exe for example - It doesn't NEED to close to switch). Using Close will be more thorough (usually), but does require admin to end services. Combined is the best choice (and the default). It first tries to TaskKill, and then continues to try closing each of the remaining processes manually.
+	- **StartingMethod** (String): The method used to start the platform. Can be: Default or Direct. The default uses the `runas.exe` program in the TcNo Account Switcher's install directory to start another process. This helps deal with UAC and other permission-related issues in Windows. This helps more reliably start processes in the right place, with the right permission levels.
+	- **RegDeleteOnClear** (Bool): When set to True registry entries listed as to be cleared on account switch will instead be deleted. This way when programs react unexpectedly to empty registry keys, they may react better to non-existent ones and are recreated instead of causing a blank screen or outright crash.
 
 
 ### Special Arguments
