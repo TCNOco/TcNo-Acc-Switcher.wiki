@@ -7,6 +7,7 @@
 -   [Templated platform guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Templated-platform-guide)
 -   [Platforms](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-info)
     -   [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet)
+    -   [Discord](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Discord)
     -   [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam)
     -   [Everything else](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Everything-else)
 -   [CLI & Protocol](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/CLI-&-Protocol)
