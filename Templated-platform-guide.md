@@ -1,3 +1,4 @@
+
 # How the template system works
 
 #### Video Guide
@@ -32,6 +33,7 @@ Inside the Platform object, there are required keys and optional keys.
 		- If this ends with a * it also means recursive delete. Every file, folder and folder specified will be deleted.
 	- Wildcard: "Search terms" like: `%AppData%\discord\data_*` or `%AppData%\discord\*.log`.
 		- This is not recursive. Instead manually include `%AppData%\discord\*.dat` and `%AppData%\discord\folder 1\*.dat` for example.
+	- If files, registry entries or JSON keys don't appear on the users system, they will be stepped over and ignored. If EVERY file is absolutely required for a successful switch, set `AllFilesRequired` to `true`.
 
 ### A unique ID
 Each platform needs some way of verifying what user is currently logged in. This can be a username or email in a file (Use the REGEX option below), Hash of a file (FILE_MD5), a registry key (REGKEY) or the TcNo Account Switcher can randomly generate an ID and store it in a unique file (CREATE_ID_FILE). This last option has some extra steps below.
@@ -92,6 +94,7 @@ While some of the options above are optional, depending on other keys' existence
 	- **ClosingMethod** (String): The method used to close the platform. Can be: Combined, Close or TaskKill. TaskKill doesn't work well with services and was previously the default. This requires service EXE's to be defined with "SERVICE:" before their name! Othwise if they are running as admin, it will force the user to use the account switcher in admin (Steam and steamservice.exe for example - It doesn't NEED to close to switch). Using Close will be more thorough (usually), but does require admin to end services. Combined is the best choice (and the default). It first tries to TaskKill, and then continues to try closing each of the remaining processes manually.
 	- **StartingMethod** (String): The method used to start the platform. Can be: Default or Direct. The default uses the `runas.exe` program in the TcNo Account Switcher's install directory to start another process. This helps deal with UAC and other permission-related issues in Windows. This helps more reliably start processes in the right place, with the right permission levels.
 	- **RegDeleteOnClear** (Bool): When set to True registry entries listed as to be cleared on account switch will instead be deleted. This way when programs react unexpectedly to empty registry keys, they may react better to non-existent ones and are recreated instead of causing a blank screen or outright crash.
+	- **AllFilesRequired** (Bool): When set to `true`, all files, JSON keys and registry keys in `LoginFiles` are required to be found and copied for a successful account switch. By default this value is `false`, to account for minor platform changes like a launcher not requiring a specific file, or for certain versions for different games like the Rockstar Launcher where specific files are missing for specific games, but the rest are present. This just hides the Toast that pops up, and continues switching accounts. Missed files are logged. 
 
 
 ### Special Arguments
