@@ -1,3 +1,4 @@
+
 ## Put simply:
 The program can be operated without a GUI at all. Running the program from the command line or Protocol is also possible.
 **For the simplest idea of what the CLI does**, use: `TcNo-Acc-Switcher.exe --help` in the command line. See a further breakdown below.
@@ -10,7 +11,7 @@ Confused about how to get to the CLI? Open a new file browser and navigate to th
 
 #### Opening to specific platform switchers
 You can skip picking a platform. Use a platform's name as an argument to open the account switcher to that page immediately. For example: `TcNo-Acc-Switcher.exe battlenet` to open the account switcher to the Battle.Net platform.
-Recognised platforms are: `steam`, `origin`, `ubisoft`, `battlenet`, `epic`, `riot`.
+Recognised platforms are: `steam`, `origin`, `ubisoft`, `battlenet`, `epic`, `riot`, and so on (see below)
 The first letter (at least for now) is what is used as a platform's identifier. You will see examples below.
 (At the time of writing, this does not support abbreviations)
 
@@ -29,12 +30,29 @@ Switing accounts is all good... But what about logging into new accounts? Most o
 
 #### Abbreviations
 Accepted abbreviations (where applicable) are as follows:
- -   **BattleNet:** b, bnet, battlenet, blizzard
- -   **Epic Games:** e, epic, epicgames
- -   **Origin:** o, origin, ea
- -   **Riot Games:** r, riot, riotgames
- -   **Steam:** s, steam
- -   **Ubisoft Connect:** u, ubi, ubisoft, ubisoftconnect, uplay
+ - **Albion Online**: ao, albion, albiononline
+ - **BattleNet:** b, bnet, battlenet, blizzard
+ - **Discord**: d, discord
+	 - Discord Canary: dc, discordcanary, canary
+	 - Discord PTB: dp, discordptb, ptb
+ - **EA Desktop**: ea, eadesktop
+ - **Escape from Tarkov**: eft, bsg, tarkov
+ - **Epic Games:** e, epg, epic, epicgames
+ - **GeForce Now**: gn, geforce, geforcenow
+ - **Genshin Impact**: gi, genshin, genshinimpact
+ - **GOG Galaxy**: g, gog, gog2
+ - **Honkai StarRail**: hsr, starrail, honkaistarrail
+ - **Magic Arena**: mtga,  magicarena
+ - **Oculus**: oc, oculus
+ - **Origin:** o, origin
+ - **OBS Studio**: obs
+ - **Riot Games:** r, riot, riotgames
+ - **Rockstar**: rs, rockstar, socialclub
+ - **PS Remote Play**: psr, psrp, psremote
+ - **Steam:** s, steam
+ - **Ubisoft Connect:** u, ubi, ubisoft, uplay
+
+Some may be missing. See [Platforms.json](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/TcNo-Acc-Switcher-Server/Platforms.json) for the most up-to-date list. Under each platform there is a `Identifiers` key. Each item next to it in the array is usable, as above.
 
 #### Other
 Some other things to note are below:
