@@ -1,4 +1,5 @@
 
+
 # How the template system works
 
 #### Video Guide
@@ -84,9 +85,10 @@ While some of the options above are optional, depending on other keys' existence
 	- **ShortcutIncludeMainExe** (Bool): This is true if excluded. When this is set to false, there will NOT be a button to launch the platform's main EXE. Similar to ShortcutIgnore above.
 	- **SearchStartMenuForIcon** (Bool): When set to true, both AppData and ProgramData start menu folders will be searched for this platform's file safe name. If a matching file is found, its icon will be used for the start platform button, mentioned in ShortcutIncludeMainExe above. This is a recursive search, and can support the wildcards that [Directory.GetFiles()](https://docs.microsoft.com/en-us/dotnet/api/system.io.directory.getfiles?view=net-6.0) supports. Useful for programs like Discord where an updater is called with arguments to start the platform - And said updater has no icon, or the wrong one. Common with Electron apps.
 	- **ProfilePicFromFile** (String): File, directory or filepath with wildcards. "REG:" also supported. This file/these files will be searched for a profile picture filepath or URL. If it's a filepath: It will be used to copy an image. If it's a URL: It will be downloaded, and used as the profile image.
-	- **ProfilePicPath** (String): If this is set, the ProfilePicFromFile will be considered a File name (Reference this in this string as %FileName%). For example: `%Platform_Folder%\\cache\\avatars\\%FileName%.png`.
-		- You can also use %UniqueId% to reference the account's unique ID.
+	- **ProfilePicPath** (String): If this is set, the ProfilePicFromFile will be considered a File name (Reference this in this string as `%FileName%`). For example: `%Platform_Folder%\\cache\\avatars\\%FileName%.png`.
+		- You can also use `%UniqueId%` to reference the account's unique ID.
 		- While this can be used with other ProfilePicFromFile or ProfilePicRegex, you don't need to set them as well. Maybe you just need a folder path, where the uniqueId is used.
+		- You can use `%LARGEST%` to pick the largest file in a folder, or `%LARGEST%.ext` to pick the largest file with `.ext` type. This is currently only for ProfilePic. Example: `imagefolder\\%UniqueId%\\%LARGEST%.png`.
 	- **ProfilePicRegex** (String): When used with the option above, this regex string (or regex string placeholder) will be used to search the file/s from ProfilePicFromFile. The first path to match fill be used.
 	- **BackupPaths** (Object): Dictionary of folders or files, and destination folders (or file paths) to include in the backup - Example: `"%Platform_Folder%\\config": "config"`. Files are copied if they are listed, and will not be affected by options. There are 2 backup options. The first is backup, the second is backup everything. If you don't set the filters, there will only be 1 button (Backup everything). The second option ignores the next 2 optional filters:
 	- **BackupFileTypesInclude** (List of String): A list of filetypes ('.' included) to INCLUDE in the first backup option. Use either this OR the next option (not both).
