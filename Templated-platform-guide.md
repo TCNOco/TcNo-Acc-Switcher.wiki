@@ -1,5 +1,6 @@
 
 
+
 # How the template system works
 
 #### Video Guide
@@ -84,6 +85,7 @@ While some of the options above are optional, depending on other keys' existence
 	- **ShortcutIgnore** (String): If any files from ShortcutFolders above contains this string, then it is ignored. Useful for platforms that you would usually never launch the main program for.
 	- **ShortcutIncludeMainExe** (Bool): This is true if excluded. When this is set to false, there will NOT be a button to launch the platform's main EXE. Similar to ShortcutIgnore above.
 	- **SearchStartMenuForIcon** (Bool): When set to true, both AppData and ProgramData start menu folders will be searched for this platform's file safe name. If a matching file is found, its icon will be used for the start platform button, mentioned in ShortcutIncludeMainExe above. This is a recursive search, and can support the wildcards that [Directory.GetFiles()](https://docs.microsoft.com/en-us/dotnet/api/system.io.directory.getfiles?view=net-6.0) supports. Useful for programs like Discord where an updater is called with arguments to start the platform - And said updater has no icon, or the wrong one. Common with Electron apps.
+	- **GetPathFromShortcutNamed** (String): Enter the exact name of the shortcut in the Start Menu to get installed path from this if not in default path. Only uses `.lnk` (so don't include that), can not get path from Steam's `.url` shortcuts, for example. Doesn't have to point to the EXACT exe we're looking for, just the same folder as it's located in. String can contain a `|` to have multiple possible shortcut names, such as `"OBS Studio (64bit)|OBS Studio"`. Both AppData and ProgramData start menu folders will be searched for this, as well as the top level of the Desktop (not folders on the desktop).
 	- **ProfilePicFromFile** (String): File, directory or filepath with wildcards. "REG:" also supported. This file/these files will be searched for a profile picture filepath or URL. If it's a filepath: It will be used to copy an image. If it's a URL: It will be downloaded, and used as the profile image.
 	- **ProfilePicPath** (String): If this is set, the ProfilePicFromFile will be considered a File name (Reference this in this string as `%FileName%`). For example: `%Platform_Folder%\\cache\\avatars\\%FileName%.png`.
 		- You can also use `%UniqueId%` to reference the account's unique ID.
