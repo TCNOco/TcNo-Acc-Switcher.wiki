@@ -1,3 +1,4 @@
+
 This section won't contain the answers to all your questions, unfortunately. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
 
 **HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
@@ -11,6 +12,12 @@ This section won't contain the answers to all your questions, unfortunately. Toa
 
 ### Could not locate logged in user
 **What's wrong?:** The platform you're trying to save an account for has not saved certain files the program looks for to swap accounts. These can be located in many different areas. See the [Wiki](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki) pages specific to your platform (See under `Platforms` on the sidebar of this page) to see what files/data could be missing.
+
+### CEF issues
+Chrome Embedded Framework is the alternative to Microsoft's WebView 2 in this program. More compatability, less speed. If you're getting errors relating to CEF while starting the TcNo Account Switcher: The simplest solution is:
+1. Download the latest TcNo Account Switcher version with CEF included from [GitHub](https://github.com/TCNOco/TcNo-Acc-Switcher/releases/latest). You're looking for `TcNo-Acc-Switcher_and_CEF...7z`.
+2. Extract the files within to where your TcNo Account Switcher is currently installed. You're replacing all of the program files, manually updating the program.
+	- Can't open `.7z`? Download [7-Zip](https://7-zip.org/download.html), and install it. Open 7-zip (`C:\Program Files\7-Zip\7zFM.exe`), and open the `.7z` file you downlaoded with it.
 
 # Specific errors
 
