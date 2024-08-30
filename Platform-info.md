@@ -22,7 +22,13 @@
     <img alt="Patreon" src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white"></a>
   <a href="https://ko-fi.com/art?=redirect">
     <img alt="Ko-Fi" src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
-</p> 
+</p>
+
+<p align="center"><a target="_blank" href="https://github.com/TCNOco/TcNo-Acc-Switcher/releases/latest">
+  <img alt="Download latest" src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/DownloadLatestNEW.png" height=70"></a>
+  <a target="_blank" href="https://github.com/TCNOco/TcNo-Acc-Switcher/wiki">
+  <img alt="More info" src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/WikiButton.png" height=70"></a>
+</p>
 
 # TcNo Account Switcher - Supported Platforms
 
