@@ -1,5 +1,6 @@
 
-This section won't contain the answers to all your questions, unfortunately. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
+
+Unfortunately, this section won't contain the answers to all your questions. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
 
 **HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
 
@@ -23,6 +24,9 @@ Chrome Embedded Framework is the alternative to Microsoft's WebView 2 in this pr
 
 ### No tray users saved
 **FIX:** You're trying to start the TcNo Account Switcher Tray application when there are no saved accounts to switch to. Switching to any account under any platform will add it to a list. That list is then used in the Tray for quickly switching accounts.
+
+### WebView browser process has crashed!
+This issue is most commonly caused by Microsoft Edge not being happy. Open Settings > Apps > Installed Apps > Microsoft Edge (Click the 3 dots) > Modify > Repair.
 
 # Platform specific errors
 ## BattleNet
