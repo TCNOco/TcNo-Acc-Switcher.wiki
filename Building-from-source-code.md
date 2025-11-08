@@ -32,6 +32,9 @@ Do note that all of the project's NuGet packages will be downloaded upon the fir
 
 -   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
 
+### For the C++ installer/wrapper:
+Use vcpkg, and install curl: `vcpkg install curl:x64-windows-static curl:x64-windows curl:x86-windows-static curl:x86-windows`.
+
 ### Building
 
 You can Build using both Debug and Release. Just make sure x64 is selected.
