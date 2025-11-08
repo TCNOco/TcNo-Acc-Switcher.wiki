@@ -90,7 +90,7 @@ You can Build, but for releases I use the Publish functionality.
 
 ### (1.0 - C++ Branch) Required libraries for building (Developers only):
 
--   Curl (release uses 7.67.0) - [Download](https://curl.haxx.se/download.html), Build guide: <https://youtu.be/q_mXVZ6VJs4>
+-   Curl (release uses 7.67.0) - Use vcpkg. `vcpkg install curl:x64-windows-static curl:x64-windows curl:x86-windows-static curl:x86-windows`. Old method: [Download](https://curl.haxx.se/download.html), Build guide: <https://youtu.be/q_mXVZ6VJs4>
 -   Visual Studio, with .NET Core. Visual Studio will need admin to debug, as TcNo Account Switcher needs admin to run.
 
 The solution `TCNO-Acc-Switcher-CSharp-WPF.sln` is located in ".\\TCNO-Acc-Switcher-CSharp-WPF".<br>
