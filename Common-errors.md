@@ -1,73 +1,119 @@
+# Common errors
 
+Toast notifications explain many failures before a crash. Use `Ctrl+F` to find your message.
 
-Unfortunately, this section won't contain the answers to all your questions. Toast notifications (popups) that you see are intentional, however. They are there to tell you the program stopped itself for X reason before crashing out completely. That is what this section covers.
+Placeholders: `<platform>` = platform name, `<account>` = account id.
 
-**HINT:** Use `Ctrl+F` to search this page to find the specific toast error you've encountered.
+---
 
-**NOTE:** This is how one or more options are displayed throughout this document [`<abc/xyz>`], or a placeholder such as `<platform>` where 'platform' is something like Steam or Epic Games.
-
-# General errors
+# General
 
 ### Could not change username
-**What's wrong?** The file(s) within `Documents\TcNo Account Switcher\LoginCache\<platform>` are inaccessible.
+
+**Cause:** Files under `{UserData}\LoginCache\<platform>` are locked or permissions deny write.
+
+**Fix:** Close the target platform, run as admin if data is in a protected path, check antivirus locks.
 
 ### Could not locate logged in user
-**What's wrong?:** The platform you're trying to save an account for has not saved certain files the program looks for to swap accounts. These can be located in many different areas. See the [Wiki](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki) pages specific to your platform (See under `Platforms` on the sidebar of this page) to see what files/data could be missing.
 
-### CEF issues
-Chrome Embedded Framework is the alternative to Microsoft's WebView 2 in this program. More compatability, less speed. If you're getting errors relating to CEF while starting the TcNo Account Switcher: The simplest solution is:
-1. Download the latest TcNo Account Switcher version with CEF included from [GitHub](https://github.com/TCNOco/TcNo-Acc-Switcher/releases/latest). You're looking for `TcNo-Acc-Switcher_and_CEF...7z`.
-2. Extract the files within to where your TcNo Account Switcher is currently installed. You're replacing all of the program files, manually updating the program.
-	- Can't open `.7z`? Download [7-Zip](https://7-zip.org/download.html), and install it. Open 7-zip (`C:\Program Files\7-Zip\7zFM.exe`), and open the `.7z` file you downlaoded with it.
+**Cause:** Required login files from `Platforms.json` are missing on disk.
 
-# Specific errors
+**Fix:** Log into the platform normally, quit cleanly, **Save Current**. Compare live paths to `{UserData}/Platforms.json`. See [Help code a platform](Help-code-a-platform) if the launcher updated.
 
-### No tray users saved
-**FIX:** You're trying to start the TcNo Account Switcher Tray application when there are no saved accounts to switch to. Switching to any account under any platform will add it to a list. That list is then used in the Tray for quickly switching accounts.
+### WebView browser process has crashed
 
-### WebView browser process has crashed!
-This issue is most commonly caused by Microsoft Edge not being happy. Open Settings > Apps > Installed Apps > Microsoft Edge (Click the 3 dots) > Modify > Repair.
+**Cause:** WebView2 runtime issue.
 
-# Platform specific errors
-## BattleNet
+**Fix:** Repair Microsoft Edge / WebView2 (Settings → Apps → Edge → Modify → Repair) or reinstall [WebView2](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+
+### Another instance is running; IPC forward failed
+
+**Cause:** Second launch could not pass arguments to the running app (Windows named pipe).
+
+**Fix:** Close the existing instance from tray, or swap from the open window. Restart if the process is stuck.
+
+---
+
+# Tray
+
+### No tray users saved / empty tray menu
+
+**Cause:** No account has been swapped since install, or tray MRU was cleared.
+
+**Fix:** Swap to any account once. Configure per-platform tray count in platform Settings.
+
+**Note:** There is no separate tray app — tray is built into `TcNo-Acc-Switcher.exe`.
+
+---
+
+# Platform specific
+
+## Battle.net
 
 ### BattleTag did not match naming policy
-**FIX:** When entering a BattleTag for the TcNo Battle.Net Account Switcher, it needs to be a 'real' battle tag. It needs to follow this scheme: A name between (including) 4-7 characters in length, followed by a `#` and then numbers afterwards.
+
+**Cause:** Legacy validation when setting BattleTag for Overwatch stats.
+
+**Fix:** Use format `Name#1234` (4–7 char name, `#`, digits). Overwatch stats now use [Game statistics](Game-statistics-guide) with username transforms.
 
 ## Epic Games
 
 ### SU-MD-HSH: Failed to asynchronously deserialize a manifest
-**FIX:** As per the official [Epic Games Help](https://www.epicgames.com/help/en-US/epic-games-store-c73/error-codes-c100/sumdhsh-failed-to-asynchronously-deserialize-a-manifest-a3813). Open `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini` and add the following lines:
-`[Launcher]`
-`ForceNonSslCdn=false`
-Save, and relaunch Epic Games.
 
+**Fix:** Per Epic support, add to `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini`:
+
+```ini
+[Launcher]
+ForceNonSslCdn=false
+```
 
 ## Riot Games
 
-### More than 1 <League/Runeterra/VALORANT> install found
-**FIX:** This occurs when there is more than 1 install path for a game is saved into Riot's config file, located here: `%ProgramData%\Riot Games\RiotClientInstalls.json`. The TcNo Account Switcher uses the first occurrence of each game on the list. Remove an entire line if you previously installed the game there and removed it since.
+### More than one install found
+
+**Cause:** Multiple paths in `%ProgramData%\Riot Games\RiotClientInstalls.json`.
+
+**Fix:** Remove stale install lines for games you uninstalled.
 
 ## Steam
 
 ### Failed to load steam/config/loginusers.vdf
-**FIX:** Your Steam files appear corrupt and can not be read correctly. Check this file on your computer to make sure it looks normal: `..\Steam\config\loginusers.vdf`. Often it will have extra `"`s inside a pair of `"`s, indicating a length of text. Extra quotation marks can cause issues and the `\` and `/` characters. You will likely have a `loginusers.vdf_last` file that is not corrupt. The TcNo Account Switcher attempts to read this if the former appears corrupt. If this attempt works, you will see an info message saying, "Was able to load from vdf_last. Some accounts may be missing."
-Your `loginusers.vdf` file should look something like this:
-```
-"users"
-{
-  "76561198064588130"
-  {
-    "AccountName"    "login_username_here"
-    "PersonaName"    "TechNobo"
-    "RememberPassword"    "1"
-    "mostrecent"    "1"
-    "Timestamp"    "1624700000"
-    "WantsOfflineMode"    "0"
-	}
-	...
-}
-```
 
-### Could not swap. User ID is missing. Check Wiki 'Common Errors'.
-**FIX:** The account you're trying to switch to has not been logged into in Steam before, and can not be found in loginusers.vdf.  Simply log into the account once using the `Add New` button. If this does not help, please contact TechNobo with more info.
+**Fix:** See [FAQ — loginusers.vdf](FAQ---More-Info#failed-to-load-loginusersvdf).
+
+### Could not swap. User ID is missing.
+
+**Cause:** SteamID not in `loginusers.vdf` — account never logged in on this PC.
+
+**Fix:** **Add New** → sign in with Remember Password.
+
+## Discord
+
+### Swap fails / wrong account
+
+**Cause:** Saved while Discord was force-killed, or logout was used in Discord.
+
+**Fix:** Quit Discord from tray → **Save Current** again. See [Platform Discord](Platform-Discord).
+
+---
+
+# Removed error topics
+
+### CEF issues
+
+CEF builds are discontinued. Install WebView2 instead. [Removed features](Removed-Features)
+
+### Paths under `Documents\TcNo Account Switcher`
+
+Default user data is `%AppData%\TcNo Account Switcher` (or portable folder next to exe). Update old guides accordingly.
+
+---
+
+# Still stuck?
+
+1. Run with `--log-level=debug` or `-v` from CLI.
+2. Note exact toast text and platform version.
+3. Use the in-app feedback form with **Send log** enabled, or open a [GitHub issue](https://github.com/TCNOco/TcNo-Acc-Switcher/issues) with steps to reproduce.
+4. Include the action log, whether you were running as administrator, and `CrashDump.json` if one was created.
+
+Never paste raw tokens, cookies, account IDs, or private paths into a public issue.

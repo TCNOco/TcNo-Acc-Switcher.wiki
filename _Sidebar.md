@@ -1,1 +1,20 @@
-# Information:  -   [Home](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki) -   [Bugs & Suggestions](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Bugs-&-Suggestions) -   [Building from source code](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Building-from-source-code) -   [Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform) -   [Templated platform guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Templated-platform-guide) -   [Templated game stats guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Game-statistics-guide) -   [Platforms](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-info)     -   [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-BattleNet)     -   [Discord](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-Discord)     -   [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-Steam)     -   [Everything else](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform-Everything-else) -   [CLI & Protocol](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/CLI-&-Protocol) -   [Common Errors](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Common-errors) -   [FAQ](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Frequently-Asked-Questions)
+**Information**
+- [Home](Home)
+- [Removed features](Removed-Features)
+- [Bugs & Suggestions](Bugs-&-Suggestions)
+- [Building from source](Building-from-source-code)
+- [Help code a platform](Help-code-a-platform)
+- [Templated platform guide](Templated-platform-guide)
+- [Game statistics guide](Game-statistics-guide)
+
+**Platforms**
+- [Platform overview](Platform-info)
+- [Battle.net](Platform-BattleNet)
+- [Discord](Platform-Discord)
+- [Steam](Platform-Steam)
+- [Everything else](Platform-Everything-else)
+
+**Usage**
+- [CLI & Protocol](CLI-&-Protocol)
+- [Common errors](Common-errors)
+- [FAQ](Frequently-Asked-Questions)

@@ -1,100 +1,146 @@
-### Note: Normal users download from [Releases](https://github.com/TcNobo/TcNo-Acc-Switcher/releases).
+### Note: Normal users should download from [Releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases).
 
-#### Building a release is only intended for developers. The only official place to get official builds is from the link above.
+Building from source is for developers. Official signed builds come from GitHub Releases only.
 
-<hr>
+---
 
-### (4.0+ - Latest) Building (Developers only):
+## Stack
 
-Do note that all of the project's NuGet packages will be downloaded upon the first build or when the project is opened (Depending on your IDE). This list will likely not be updated with the project, until the odd time that I remember. So do keep in mind that this list is likely out-of-date.
+| Component | Technology |
+|-----------|------------|
+| Backend | Go (match `go.mod`; currently 1.26.4) |
+| Desktop shell | [Wails v3](https://v3.wails.io/) |
+| Frontend | Svelte + Vite + TypeScript |
+| Task runner | [Task](https://taskfile.dev/) (`Taskfile.yml`) |
 
-#### NuGet packages (Client):
+The app embeds `frontend/dist` and ships as a single executable (plus installer assets on Windows).
 
--   [Microsoft.Web.WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.818.41?_src=template) used for displaying contents from the server.
+---
 
-#### NuGet packages (Server):
+## Prerequisites
 
--   [Gameloop.Vdf](https://www.nuget.org/packages/Gameloop.Vdf/0.6.1) used for working with Steam.
--   [Gameloop.Vdf.JsonConverter](https://www.nuget.org/packages/Gameloop.Vdf.JsonConverter/0.2.1) same as above.
--   [HtmlAgilityPack](https://www.nuget.org/packages/HtmlAgilityPack/1.11.33) used for collecting info from Overwatch for the BattleNet account switcher.
--   [Magick.NET-Q8-AnyCPU](https://www.nuget.org/packages/Magick.NET-Q8-AnyCPU/7.23.3) used for creating icons for Desktop Shortcuts.
--   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
--   [Svg.Skia](https://www.nuget.org/packages/Svg.Skia/0.5.0) used for creating icons for Desktop Shortcuts.
--   [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/5.0.2) used in multiple places throughout the project.
+### All platforms (dev)
 
-#### NuGet packages (Updater):
+- [Go](https://go.dev/dl/) (match `go.mod`; currently 1.26.4)
+- [Node.js](https://nodejs.org/) LTS
+- [pnpm](https://pnpm.io/) — `corepack enable` or `npm i -g pnpm`
+- [Task](https://taskfile.dev/installation/) — `go install github.com/go-task/task/v3/cmd/task@latest`
+- Wails v3 CLI — `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 
--   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
--   [SevenZipExtractor](https://www.nuget.org/packages/SevenZipExtractor/1.0.15) for extracting update patches.
--   [VCDiff](https://www.nuget.org/packages/VCDiff/3.3.2) for applying and creating update patches.
+### Windows (native build)
 
-#### NuGet packages (Globals and Tray):
+- WebView2 Runtime (for running the built app)
+- Optional: Visual Studio Build Tools (if using CGO features)
 
--   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/13.0.1) used for LOTS throughout the project.
+### Cross-compile Windows from Linux/macOS
 
-### For the C++ installer/wrapper:
-Use vcpkg, and install curl: `vcpkg install curl:x64-windows-static curl:x64-windows curl:x86-windows-static curl:x86-windows`.
+```bash
+task setup:docker    # once — Docker image for CGO cross-builds
+task windows:build
+```
 
-### Building
+---
 
-You can Build using both Debug and Release. Just make sure x64 is selected.
+## Quick start (development)
 
-Building `TcNo-Acc-Switcher-Client` should build everything.
+From the repository root:
 
-If you're not sure, or it's not working as expected: Build the C++ binaries first (`_First_Run_Installer`, `_Wrapper`) then `Globals`, `Tray` & `Updater`, `Server` then finally `Client`.
+```bash
+# Install frontend dependencies
+cd frontend && pnpm install && cd ..
 
-The compiled files will be found in: `TcNo-Acc-Switcher-Client\bin\x64\Debug` or `TcNo-Acc-Switcher-Client\bin\x64\Release`
+# Live reload dev mode
+task dev
+```
 
+`task dev` runs `wails3 dev` with the Vite dev server on port `9245` by default. Override `WAILS_VITE_PORT` if you need a different port.
 
-<hr>
+---
 
-### (3.0 - .NET Core 3) Building (Developers only):
+## Build commands
 
-#### NuGet packages
+| Command | Description |
+|---------|-------------|
+| `task build` | Production build for current OS |
+| `task windows:build` | Windows `.exe` |
+| `task linux:build` | Linux binary |
+| `task darwin:build` | macOS binary |
+| `task package` | Platform installer/package (see `build/windows`, `build/linux`, `build/darwin`) |
+| `task test` | Go tests + frontend tests |
 
--   [7-Zip.CommandLine](https://www.nuget.org/packages/7-Zip.CommandLine/) (18.1.0) unzipping stored contents and updates. (This package only downloads `7za.exe` and `License.txt`. Those need to be added to Resources)
--   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/) (12.0.3) for storing/loading persistent data.
--   [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/4.7.0) (4.7.0) Validating profile images are not corrupt (IsValidGdiPlusImage)
--   [TaskScheduler](https://www.nuget.org/packages/TaskScheduler/2.8.19) (2.8.19) Creating/Removing Tray autostart. Using Tasks allows it to start as Admin without UAC.
+Output binary: `bin/TcNo-Acc-Switcher.exe` (Windows) or `bin/TcNo-Acc-Switcher` (Unix).
 
-### Building
+### Production flags
 
-You can Build, but for releases I use the Publish functionality.
-1\. Right-click Solution TCNO-Acc-Switcher-CSharp-WPF and hit "Build Solution".
-2\. Create a new profile for x32 or x64 with the following settings:<br>
-  **Configuration:** Release | &lt;x32\\x64><br>
-  **Target Framework:** Framework 4.8<br>
-  **Deployment Mode:** Framework Dependent<br>
-  **Target Runtime:** &lt;win-x32\\win-x64><br>
-  **Target Location:** (Anywhere, but I combine them into: Build\\&lt;Release\\Debug>\\&lt;x86\\x64>)
+Release builds use `-tags production -trimpath` and embed the compiled frontend. The Windows taskfile adds `-H windowsgui` to hide the console.
 
-<hr>
+---
 
-### (2.0 - .NET Core Branch) Building (Developers only):
+## Project layout (developer)
 
-#### NuGet packages
+```
+main.go                 Entry point, Wails app wiring
+Platforms.json          Platform catalog (embedded + user copy)
+GameStats.json          Game statistics definitions (embedded)
+internal/
+  platform/             Settings, Platforms.json, updates, user data
+  steam/                Steam-specific switcher
+  basic/                Templated platform switcher
+  cli/                  Command-line parsing
+  shortcuts/            Game/platform shortcut scanning
+  tray/                 System tray
+frontend/
+  src/pages/            Svelte UI pages
+  src/styles/themes/    Built-in themes
+build/                  Per-OS Wails build config, NSIS, nfpm, etc.
+```
 
--   [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/) (12.0.3) for storing/loading persistent data.
--   [7-Zip.CommandLine](https://www.nuget.org/packages/7-Zip.CommandLine/) (18.1.0) unzipping stored contents and updates. (This package only downloads `7za.exe` and `License.txt`. Those need to be added to Resources)
+---
 
-### Building
+## Embedded data files
 
-You can Build, but for releases I use the Publish functionality.
-1\. Right-click TCNO-Acc-Switcher-CSharp-WPF and hit "Publish".
-2\. Create a new profile for x32 or x64 with the following settings:<br>
-  **Configuration:** Release | &lt;x32\\x64><br>
-  **Target Framework:** netcoreapp3.0<br>
-  **Deployment Mode:** Framework Dependent<br>
-  **Target Runtime:** &lt;win-x32\\win-x64><br>
-  **Target Location:** (Anywhere, but I leave it default: bin\\&lt;x32\\x64>\\Release\\netcoreapp3.0\\publish)
-3\. I usually delete `TcNo Account Switcher.runtimeconfig.dev.json` as it seems to not be required.
+At build time, Go embeds:
 
-<hr>
+- `frontend/dist` — compiled UI
+- `Platforms.json` — copied/merged into user data on first run
+- `GameStats.json` — game stat templates
+- `build/appicon.png` — tray icon
+- `updater-key.pub` — update signature verification
 
-### (1.0 - C++ Branch) Required libraries for building (Developers only):
+Edit `Platforms.json` or `GameStats.json` in the repo root, rebuild, or test live via `{UserData}/Platforms.custom.json` without rebuilding.
 
--   Curl (release uses 7.67.0) - Use vcpkg. `vcpkg install curl:x64-windows-static curl:x64-windows curl:x86-windows-static curl:x86-windows`. Old method: [Download](https://curl.haxx.se/download.html), Build guide: <https://youtu.be/q_mXVZ6VJs4>
--   Visual Studio, with .NET Core. Visual Studio will need admin to debug, as TcNo Account Switcher needs admin to run.
+---
 
-The solution `TCNO-Acc-Switcher-CSharp-WPF.sln` is located in ".\\TCNO-Acc-Switcher-CSharp-WPF".<br>
-"TcNo-Acc-Switcher-Updater" is the auto-updater. Once built, it is 7-Zip'd and a new build replaces the `update32.7z` or `update64.7z` file in Resources.
+## Tests
+
+```bash
+task test
+# or separately:
+go test -race -count=1 ./internal/... ./cmd/...
+cd frontend && pnpm run test
+```
+
+The frontend type check is separate:
+
+```bash
+cd frontend && pnpm run check
+```
+
+---
+
+## Obsolete instructions
+
+Previous wiki versions described:
+
+- Visual Studio multi-project solutions (`TcNo-Acc-Switcher-Client`, `Server`, `Tray`, `Updater`)
+- NuGet packages (Gameloop.Vdf, Magick.NET, Newtonsoft.Json, WebView2 NuGet, etc.)
+- `_FIRST_RUN.exe` and C++ wrapper builds
+- .NET 3.0 / 4.8 / 8.0 publish profiles
+
+**None of that applies to the current codebase.** If you see those references in old issues or videos, use this page instead.
+
+---
+
+## Code signing (releases)
+
+Official Windows builds are signed via [SignPath](https://signpath.io/) (see README). Local dev builds are unsigned.

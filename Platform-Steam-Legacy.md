@@ -1,4 +1,6 @@
-This page is for the legacy version of the TcNo Account Switcher that was exclusively Steam, before other platforms and future updates. This is not supported in any way but still works more than well for what it is. If you're interested in downloading it again, this is what you're looking for.
+> **Historical only.** This page describes the **Steam-only .NET Framework 4.8** release (v3.0.02). The current app is a [Go + Wails rewrite](Home) with many platforms. For modern Steam switching, see [Platform Steam](Platform-Steam).
+
+This page is for the legacy version of the TcNo Account Switcher that was exclusively Steam, before other platforms and future updates. It is not supported but still works for basic Steam switching. If you're interested in downloading it again, this is what you're looking for.
 
 [This](https://github.com/TcNobo/TcNo-Acc-Switcher/releases/tag/3.0.02) is the final release of the Steam only legacy version. You'll also need the .NET Framework 4.8 Runtime, below. Microsoft .NET Framework 4.8 Runtime: [Web Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-web-installer), [Offline Installer](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-offline-installer), [Other languages](https://dotnet.microsoft.com/download/dotnet-framework/net48)
 

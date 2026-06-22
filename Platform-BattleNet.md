@@ -1,47 +1,72 @@
-# TcNo Account Switcher - BattleNet
+# TcNo Account Switcher — Battle.net
 
-The TcNo Account Switcher now includes a Battle.Net account switcher, largely thanks to contributor [iR3turnZ](https://github.com/HoeblingerDaniel).
+Battle.net support was originally contributed by [iR3turnZ](https://github.com/HoeblingerDaniel). In the current app it uses the **templated platform system** (`Platforms.json`) with a built-in SQLite username helper — not a separate hardcoded switcher.
 
-### On this page:
+### On this page
 
--   [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#how-does-the-program-work)
--   [What does the Battle Tag do?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#what-does-setting-a-battle-tag-do)
--   [Other features: Overwatch SR](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#overwatch-sr)
--   [Managing accounts: Signing into new accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#signing-into-new-accounts-in-the-battlenet-switcher)
--   [Managing accounts: Removing accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet#removing-accounts-from-the-list)
-    <hr>
+- [How it works](#how-it-works)
+- [Overwatch stats](#overwatch-stats)
+- [Adding accounts](#adding-accounts)
+- [Removing accounts](#removing-accounts)
 
-### How does the program work?
+---
 
-Collecting info (Locally only):
+## How it works
 
--   Account emails are collected from `%appdata%\Battle.net\Battle.net.config`
--   Overwatch info (if BattleNet Tag is set via the Right-Click context menu) is collected from `https://playoverwatch.com/en-us/career/pc/{BattleTag, Eg: Steve-1424}`
+### Collecting info (local)
 
-Switching accounts:
+- Account emails from `%AppData%\Battle.net\Battle.net.config` (first saved account name in JSON).
+- Usernames can be resolved from Battle.net's local SQLite storage (see `Extras` in `Platforms.json`).
 
--   Any process with `Battle.net` will be killed/closed.
--   The account that is logged into automatically, is the first email on the list of emails you've logged in with through: `%appdata%\Battle.net\Battle.net.config`. Simply moving an email from later to the first spot, and opening BattleNet will log you into that account - provided you had Remember Password checked when starting it.
--   `{BattleNetInstallLocation}\Battle.net.exe` is started.
-    BattleNet does not "need" to be open or closed while switching accounts. Everything is automated.
+### Switching accounts
 
-### What does setting a Battle Tag do?
+1. Close Battle.net processes (`Battle.net.exe`, agents, helpers).
+2. Swap cached config files and clear session data per `Platforms.json`.
+3. Reorder or replace `Battle.net.config` so the target email is first (remember-password flow).
+4. Launch `Battle.net.exe`.
 
-When you Right-Click an account, you can Set a Battle Tag. By doing this, it will enable the Overwatch checker for that account. If your profile information is public and accessible, your SR, as well as other info, will be displayed in the account switcher. 
-By default, your account's name in the account switcher will just be your account's email, as collected earlier.
+Battle.net does not need to be open beforehand.
 
-### Overwatch SR
+---
 
-If you would like to use this feature, make sure that you have `Show Overwatch SR beneath an Account and use the Overwatch profile picture` Checked in the Settings section. As long as an account has a Battle Tag set (Shown above), it should display properly on the list.
+## Overwatch stats
 
-## Managing accounts
+The old dedicated **BattleTag + Overwatch SR** UI was removed. Overwatch career data is now a **[game statistic](Game-statistics-guide)** entry in `GameStats.json`:
 
-#### Signing into new accounts in the BattleNet Switcher:
+- Game: **Overwatch**
+- Platform compatibility: **Battle.net**
+- Variable: `BattleTag` (can autofill from account username with `ReplaceLast` transform)
 
-1.  Click the `Add New` button.
-2.  BattleNet will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked. You should be able to switch to and from this account.
+Enable stats on an account via the stats modal on the account row. Requires public career profile on PlayOverwatch.
 
-#### Removing accounts from the list:
+---
 
-To remove an account from the list: Right-click on an account and hit "Forget". This will add it to an "ignore" list in the account switcher, and will no longer show on the Account Switcher's list.
-If you "forgot" an account you didn't want to remove, you can 'restore' it in the settings window.
+## Adding accounts
+
+1. Click **Add New** (not Battle.net sign-out).
+2. Battle.net restarts; sign in with **Remember password**.
+3. Account should appear automatically from config detection.
+
+If it does not appear, use **Save Current** after login.
+
+---
+
+## Removing accounts
+
+Right-click → **Forget** — hides from the list and adds to ignore metadata. Does not delete your Battle.net account.
+
+Restore forgotten accounts from platform Settings → Tools when backups exist.
+
+---
+
+## Files reference
+
+See the **BattleNet** block in `{UserData}/Platforms.json` for the live list. Commonly involved:
+
+| Item | Path |
+|------|------|
+| Saved account names | `%AppData%\Battle.net\Battle.net.config` |
+| Local data | `%AppData%\Battle.net\` |
+| Switcher cache | `{UserData}\LoginCache\BattleNet\` |
+
+CLI: `TcNo-Acc-Switcher.exe +b:<uniqueId>` — unique ID is typically the account email or internal ID from `ids.json`.

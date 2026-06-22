@@ -1,70 +1,82 @@
+# TcNo Account Switcher — Supported Platforms
 
+The switcher supports **24 platform entries** defined in [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json). New platforms can be added by editing that file — see [Help code a platform](Help-code-a-platform) and [Templated platform guide](Templated-platform-guide).
 
+The names below follow the platform catalog in `Platforms.json`. Some user-facing names use familiar punctuation, for example Battle.net, while the catalog key is `BattleNet`.
 
-<p align="center">
-  <a href="https://tcno.co/">
-    <img src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/Banner.png"></a>
-</p>
-<p align="center">
-  <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/TCNOco/TcNo-Acc-Switcher/total?logo=GitHub&style=flat-square">
-  <a href="https://tcno.co/">
-    <img alt="Website" src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/web.svg" height=20"></a>
-  <a href="https://s.tcno.co/AccSwitcherDiscord">
-    <img alt="Discord server" src="https://img.shields.io/discord/217649733915770880?label=Discord&logo=discord&style=flat-square"></a>
-  <a href="https://twitter.com/TCNOco">
-    <img alt="Twitter" src="https://img.shields.io/twitter/follow/TCNOco?label=Follow%20%40TcNobo&logo=Twitter&style=flat-square"></a>
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/TCNOco/TcNo-Acc-Switcher?logo=GitHub&style=flat-square">
-  <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/TCNOco/TcNo-Acc-Switcher?logo=GitHub&style=flat-square">
-																     <a title="Crowdin" target="_blank" href="https://crowdin.com/project/tcno-account-switcher"><img src="https://img.shields.io/badge/Seeking-localisers-blue.svg?style=flat-square"></a>
-</p>
-<p align="center">
-  <a href="https://patreon.com/TroubleChute">
-    <img alt="Patreon" src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white"></a>
-  <a href="https://ko-fi.com/art?=redirect">
-    <img alt="Ko-Fi" src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
-</p>
+**Steam** is the only platform with a fully dedicated code path and UI. **All others**, including Battle.net, use the shared templated engine driven by `Platforms.json`.
 
-<p align="center"><a target="_blank" href="https://github.com/TCNOco/TcNo-Acc-Switcher/releases/latest">
-  <img alt="Download latest" src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/DownloadLatestNEW.png" height=70"></a>
-  <a target="_blank" href="https://github.com/TCNOco/TcNo-Acc-Switcher/wiki">
-  <img alt="More info" src="https://raw.githubusercontent.com/TCNOco/TcNo-Acc-Switcher/master/other/img/WikiButton.png" height=70"></a>
-</p>
+---
 
-# TcNo Account Switcher - Supported Platforms
+## Platform list
 
-The TcNo Account Switcher allows you to quickly switch accounts/logins for many platforms. There are so many we ran out of tags on GitHub! This Super-fast account switcher supports many platforms (and can have more added [very easily](https://github.com/TCNOco/TcNo-Acc-Switcher/wiki/Help-code-a-platform)! Just by modifying [some text](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/ad1a0907f09d6a625b11e06bbb4947566e6be6b2/TcNo-Acc-Switcher-Server/Platforms.json)! This also lets you see, and trust what this program does)
+| Platform | CLI identifier (primary) | Notes |
+|----------|-------------------------|--------|
+| Steam | `s` | Dedicated switcher; see [Platform Steam](Platform-Steam) |
+| Battle.net | `b` | Templated + SQLite username helper |
+| Discord | `d` | Stable client |
+| Discord Canary | `dc` | Canary client |
+| Discord PTB | `dp` | PTB client |
+| Epic Games | `e` | |
+| EA Desktop | `ea` | Replaces legacy Origin workflow for new EA installs |
+| Origin | `o` | Legacy EA launcher |
+| Ubisoft Connect | `u` | |
+| Riot Games | `r` | Valorant, League, etc. |
+| GOG Galaxy | `g` | |
+| Rockstar Games Launcher | `rs` | Built-in email resolver |
+| GeForce NOW | `gn` | |
+| Escape from Tarkov | `eft` | |
+| OBS Studio | `obs` | |
+| Albion Online | `ao` | |
+| Arena Breakout: Infinite | `abi` | |
+| Delta Force | `dfho` | |
+| Magic: The Gathering Arena | `mtga` | |
+| Meta Horizon Link | `mhl` | |
+| Oculus | `oc` | |
+| PS Remote Play | `psr` | |
+| Roblox | `rb` | |
+| Jagex Launcher | `jagex` | OSRS / RuneScape |
 
-The TcNo Account Switcher has an account switcher for:
- - Albion Online
- - Arena Breakout: Infinite
- - [Battle.net](https://youtu.be/cvbo_VY05bo?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
- - Delta Force: Hawk Ops
- - Discord (including Discord Canary and Discord PTB)
- - [EA Desktop](https://youtu.be/BxUL27qVgaU?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
- - [Epic Games](https://www.youtube.com/watch?v=gd9oS6wiKmU&list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6&index=7&t=26s)
- - Escape from Tarkov
- - GOG Galaxy
- - GeForce Now
- - [Genshin Impact](https://youtu.be/WFt5DvKQ7pc?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
- - Honkai StarRail
- - Magic Arena
- - OBS Studio
- - Oculus
- - [Origin](https://youtu.be/qRYra_fQt0I?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
- - PS Remote Play
- - Riot Games ([Valorant](https://youtu.be/QyRwR7DbjQs?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6), League of Legends, etc.)
- - Rockstar
- - [Steam](https://youtu.be/rLXGs1Yr3m8?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
- - Ubisoft (Uplay/[Ubisoft Connect](https://youtu.be/XKBkIQaJzOA?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6))
+Full identifier arrays are in each platform block under `"Identifiers"` in `Platforms.json`. The **first** entry is the primary CLI short name.
 
+---
 
-## More detailed platform information
+## How platforms are implemented
 
-Previously there were tons of pages talking about the specific files the Discord, Epic Games, Ubisoft and other switchers work with, but since 5.0 this was no longer required. Everything is written in `Platforms.json`. Every process that's killed, every action that is taken by the account switcher is detailed and user-maintainable.
+### Templated (`internal/basic/`)
 
-There are still [BattleNet](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-BattleNet) and [Steam](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam) information pages as these are the only remaining hard-coded platforms - Not user-editable.
+For each platform, `Platforms.json` defines:
 
-If you would like to know which files, registry entries, processes and methods are used or interacted with to swap accounts for a platform; refer to the `Platforms.json` file in the UserData folder (`%AppData%\TcNo Account Switcher`). The other copy of the file in the AppData folder (install folder) is the default and will be restored upon the UserData copy going missing. Playing with adding or editing platforms and need to reset? Either manually copy and replace the file, or delete it and start the TcNo Account Switcher to replace it with a fresh copy.
+- Processes to close (`ExesToEnd`)
+- Files/registry/JSON/LevelDB entries to swap (`LoginFiles`)
+- Paths to clear when adding a new account (`PathListToClear`)
+- How to detect the logged-in user (`UniqueIdFile`, `UniqueIdMethod`)
+- Optional extras: cache paths, backups, shortcuts, profile images
 
-If you would like to help by learning how to add a platform, see [Help code a platform](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Help-code-a-platform).
-If you would like to learn more about the options in `Platforms.json`, see [Templated platform guide](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Templated-platform-guide)
+The running app reads **`{UserData}/Platforms.json`**, which is seeded from the embedded catalog and can be updated automatically. Override or extend with **`Platforms.custom.json`**.
+
+### Steam (`internal/steam/`)
+
+Steam uses `loginusers.vdf`, registry `AutoLoginUser`, persona state in `localconfig.vdf`, VAC/limited borders, game shortcuts, and advanced cleaning. The Steam block in `Platforms.json` mainly documents backup folders.
+
+---
+
+## Where to see what files are touched
+
+Open `{UserData}/Platforms.json` (default: `%AppData%\TcNo Account Switcher\Platforms.json`) and find the platform by name. Every path, registry key, and process is listed there.
+
+To reset to defaults: delete `Platforms.json` and restart the app, or use the in-app restore option on the home screen.
+
+---
+
+## Video guides
+
+YouTube playlist: [TcNo Account Switcher guides](https://www.youtube.com/playlist?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
+
+Individual platform videos are linked from the [README](https://github.com/TCNOco/TcNo-Acc-Switcher#list-of-all-platforms-click-for-video-guides).
+
+---
+
+## Removed platforms
+
+Genshin Impact and Honkai: Star Rail were in older releases but are **not** in the current catalog. See [Removed features](Removed-Features).

@@ -1,83 +1,123 @@
-# TcNo Account Switcher - Steam
+# TcNo Account Switcher — Steam
 
-The TcNo Account Switcher was originally built to be a Steam account switcher and has grown since.
-**Looking for the legacy Steam only version?** See this Wiki page: [Platform: Steam Legacy](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam-Legacy).
+The project started as a Steam account switcher. Steam still has the richest feature set and a dedicated UI (`PlatformSteam`).
 
-### On this page:
+**Legacy Steam-only builds:** [Platform Steam Legacy](Platform-Steam-Legacy) (historical).
 
--   [How does it work?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#how-does-the-program-work)
--   [Why does it ask me for a password?](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#why-does-it-ask-me-for-a-password)
--   [Managing accounts: Adding accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#adding-accounts-to-the-steam-switcher-list)
--   [Managing accounts: Removing/Forgetting accounts](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#removing-accounts-from-the-list)
--   [Other features: What the "Cleaning" options in Settings do](https://github.com/TcNobo/TcNo-Acc-Switcher/wiki/Platform:-Steam#steam-cleaning)
-    <hr>
+### On this page
 
-### How does the program work?
+- [How it works](#how-it-works)
+- [Why passwords?](#why-passwords)
+- [Adding accounts](#adding-accounts)
+- [Removing accounts](#removing-accounts)
+- [Extra features](#extra-features)
+- [Advanced cleaning](#advanced-cleaning)
 
-Collecting info (Locally only):
+---
 
--   Account names are collected from `{SteamInstallLocation}\Steam\config\loginusers.vdf`
--   VAC info and profile pictures are collected from `https://steamcommunity.com/profiles/{steamID}?xml=1`
-    Switching accounts:
--   `loginusers.vdf` Sets "RememberPassword" to "1" (true), "mostrecent" to "1" (true) of selected account. "mostrecent" to "0" for the rest. Other items are changed here for setting a "State", such as Invisible or Offline.
--   `HKEY_CURRENT_USER\Software\Valve\Steam\AutoLoginUser` set to selected account's username. RememberPassword is set to True.
--   Any process with "Steam" is killed (Closed). `{SteamInstallLocation}\Steam\Steam.exe` is started.
-    Steam does not "need" to be open or closed while switching accounts. Everything is automated.
+## How it works
 
-#### VAC Status is shown with a red border around the profile's image. A red border is shown for limited, game banned or VAC banned accounts.
+### Collecting info (local only)
 
-### Why does it ask me for a password?
+| Data | Source |
+|------|--------|
+| Account list | `{Steam}\config\loginusers.vdf` |
+| Avatars, VAC, limited status | Steam Web API / community XML (optional; disable with offline mode) |
+| Mini profile decorations | Steam community pages (optional) |
 
-When you log in to Steam with an account, it asks for a password. Click "**Remember password**", and then log in.
-When you switch away, and back to that account using the TcNo Account Switcher, it shouldn't ask you for a password.
+### Switching accounts
 
-As long as you check "Remember Password", and Steam remembers your password when you restart your PC, it will work.
-TcNo Account Switcher does not directly interact with passwords, nor does it ask you for them.
+1. Kill Steam-related processes.
+2. Patch `loginusers.vdf` — set `mostrecent` and `RememberPassword` on the target account.
+3. Set registry `HKCU\Software\Valve\Steam\AutoLoginUser` to the account username.
+4. Apply persona state to `localconfig.vdf` if requested (Invisible, Offline, etc.).
+5. Relaunch `Steam.exe`.
 
-## Managing accounts
+Steam does not need to be open beforehand.
 
-#### Adding accounts to the Steam Switcher list:
+### Visual indicators
 
-1.  Click the Add New button - Do not "sign out" via Steam, this will forget that accounts password.
-2.  Steam will restart, and ask you to input the user/pass. Enter the new details and make sure "Remember password" is checked.
-    After login completes, it should appear in TcNo Account Switcher's list on the next launch. You should be able to switch to and from this account.
+- **Red border** on avatar: VAC banned, game banned, or limited account.
+- **SteamID**, **last login**, **VAC info**, and **mini profile** elements are toggled in Steam → Settings.
 
-#### Removing accounts from the list:
+---
 
-To remove an account from the list: Right-click on an account and hit "Forget". This will remove it from `loginusers.vdf`, the removed account will also not "remember the password" in the Steam launcher.
+## Why passwords?
 
-If you removed an account you didn't want to remove, you can 'restore' it and clear 'backups' from the settings window.
+Steam asks for a password on first login. Check **Remember password**. The switcher never stores passwords — only Steam's own remembered-login data.
 
-# Steam Cleaning
+If switching asks for a password every time, see [FAQ — Steam password](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
 
-This section covers the "Advanced Cleaning" section, via the settings window.
-This section of the program is for advanced users who want to delete their history for accounts they've logged into.
+---
 
-**Only use these buttons if you understand what they do. There is no undo button.**
-Keep a backup of these files if you're unsure.
+## Adding accounts
 
-### What does each button do?
+1. Click **Add New** — do **not** use Steam's sign-out.
+2. Steam restarts to the login screen. Sign in with **Remember password** enabled.
+3. The account appears in the list on next refresh (usually immediate).
 
-Each button deletes the file(s) or registry keys written on it. The buttons and what they delete/clear are listed below. Note: {Steam} is the Steam directory automatically detected, or manually defined by the user.
+Repeat for each account you want on the list.
 
-#### General
+---
 
--   **..\\Steam\\Logs**: Recursively deletes files and subfolders in `{Steam}\logs\`
--   **..\\Steam\\Dumps**: Recursively deletes files and subfolders in `{Steam}\dumps\`
--   **%Local%\\Steam\\htmlcache**: Recursively deletes files and subfolders in `%USERPROFILE%\AppData\Local\Steam\htmlcache`
--   **..\\Steam\\GameOverlay\*.log**: Deletes `*.log` and `*.last` files in`{Steam}\`
--   **..\\Steam\\appcache**: Deletes files `{Steam}\appcache\`
--   **..\\Steam\\appcache\\httpcache**: Deletes files in `{Steam}\appcache\httpcache\`
--   **..\\Steam\\depotcache**: Deletes files in `{Steam}\depotcache\`
+## Removing accounts
 
-#### Clear my login history
+Right-click → **Forget**:
 
--   **..\\Steam\\config\\loginusers.vdf**: Deletes `{Steam}\config\loginusers.vdf`
--   **..\\Steam\\config\\config.vdf**: Deletes `{Steam}\config\config.vdf`
--   **..\\Steam\\ssfn\***: Deletes any and all files that start with "ssfn" in Steam. IE: `{Steam}\ssfn1234567890`
--   **HKCU..\\AutoLoginUser**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\AutoLoginUser`
--   **HKCU..\\LastGameNameUsed**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\LastGameNameUsed`
--   **HKCU..\\PseudoUUID**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\PseudoUUID`
--   **HKCU..\\RememberPassword**: Deletes the following registry value from Steam's registry key: `HKEY_CURRENT_USER\Software\Valve\Steam\RememberPassword`
+- Removes from the switcher UI.
+- Removes from `loginusers.vdf` (may affect Big Picture until you sign in again).
 
-These files and registry keys will be generated by Steam when it's started. Make sure Steam is closed before clicking any of these buttons!
+**Restore:** Steam → Settings → Tools → restore from backup if you forgot the wrong account.
+
+---
+
+## Extra features
+
+| Feature | How |
+|---------|-----|
+| Persona (Invisible, Offline, Away, …) | Right-click account, or CLI `+s:steamId:state` |
+| Copy SteamID / profile link | Right-click account |
+| Desktop shortcut | Right-click → Create Desktop Shortcut |
+| Launch game after swap | Shortcut with `--run-appid=` |
+| Game shortcuts bar | Pin shortcuts from scanned Start Menu / library |
+| Per-game settings backup | Back up / restore game configs from Settings |
+| Account notes & tags | Right-click / action bar |
+| `-silent` / `-vgui` launch | Platform settings launch arguments |
+| Tray quick-switch | Recent Steam accounts in tray menu |
+
+---
+
+## Advanced cleaning
+
+**Steam → Settings → Advanced Cleaning**
+
+Destructive actions — no undo. Close Steam first (**Kill Steam process**).
+
+### General cleaning
+
+Deletes logs, dumps, `htmlcache`, overlay logs, `appcache`, `httpcache`, `depotcache` under Steam and `%LocalAppData%\Steam`.
+
+### Clear login history
+
+Deletes `loginusers.vdf`, `config.vdf`, `ssfn*` files, and registry values:
+
+- `AutoLoginUser`
+- `LastGameNameUsed`
+- `PseudoUUID`
+- `RememberPassword`
+
+Steam recreates these on next launch. You will need to log into accounts again — use **Add New** in the switcher to keep accounts manageable.
+
+---
+
+## Files reference
+
+| Item | Path |
+|------|------|
+| Account list | `{Steam}\config\loginusers.vdf` |
+| Persona / friends UI | `{Steam}\userdata\{id}\config\localconfig.vdf` |
+| Auto login user | `HKCU\Software\Valve\Steam\AutoLoginUser` |
+| Switcher cache | `{UserData}\LoginCache\Steam\` |
+| VAC cache | `{UserData}\LoginCache\Steam\VACCache\` |
+
+Replace `{Steam}` with your install path (Settings → pick Steam folder).
