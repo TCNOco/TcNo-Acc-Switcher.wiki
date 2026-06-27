@@ -42,7 +42,7 @@ Placeholders: `<platform>` = platform name, `<account>` = account id.
 
 **Fix:** Swap to any account once. Configure per-platform tray count in platform Settings.
 
-**Note:** There is no separate tray app — tray is built into `TcNo-Acc-Switcher.exe`.
+**Note:** There is no separate tray app - tray is built into `TcNo-Acc-Switcher.exe`.
 
 ---
 
@@ -79,11 +79,11 @@ ForceNonSslCdn=false
 
 ### Failed to load steam/config/loginusers.vdf
 
-**Fix:** See [FAQ — loginusers.vdf](FAQ---More-Info#failed-to-load-loginusersvdf).
+**Fix:** See [FAQ - loginusers.vdf](FAQ---More-Info#failed-to-load-loginusersvdf).
 
 ### Could not swap. User ID is missing.
 
-**Cause:** SteamID not in `loginusers.vdf` — account never logged in on this PC.
+**Cause:** SteamID not in `loginusers.vdf` - account never logged in on this PC.
 
 **Fix:** **Add New** → sign in with Remember Password.
 
@@ -94,18 +94,6 @@ ForceNonSslCdn=false
 **Cause:** Saved while Discord was force-killed, or logout was used in Discord.
 
 **Fix:** Quit Discord from tray → **Save Current** again. See [Platform Discord](Platform-Discord).
-
----
-
-# Removed error topics
-
-### CEF issues
-
-CEF builds are discontinued. Install WebView2 instead. [Removed features](Removed-Features)
-
-### Paths under `Documents\TcNo Account Switcher`
-
-Default user data is `%AppData%\TcNo Account Switcher` (or portable folder next to exe). Update old guides accordingly.
 
 ---
 

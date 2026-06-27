@@ -1,6 +1,6 @@
-# TcNo Account Switcher — Supported Platforms
+# TcNo Account Switcher - Supported Platforms
 
-The switcher supports **24 platform entries** defined in [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json). New platforms can be added by editing that file — see [Help code a platform](Help-code-a-platform) and [Templated platform guide](Templated-platform-guide).
+The switcher supports **24 platform entries** defined in [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json). New platforms can be added by editing that file - see [Help code a platform](Help-code-a-platform) and [Templated platform guide](Templated-platform-guide).
 
 The names below follow the platform catalog in `Platforms.json`. Some user-facing names use familiar punctuation, for example Battle.net, while the catalog key is `BattleNet`.
 
@@ -74,9 +74,3 @@ To reset to defaults: delete `Platforms.json` and restart the app, or use the in
 YouTube playlist: [TcNo Account Switcher guides](https://www.youtube.com/playlist?list=PLsSFD61FiOVmAwChPSrIFkjDLoLsyqcU6)
 
 Individual platform videos are linked from the [README](https://github.com/TCNOco/TcNo-Acc-Switcher#list-of-all-platforms-click-for-video-guides).
-
----
-
-## Removed platforms
-
-Genshin Impact and Honkai: Star Rail were in older releases but are **not** in the current catalog. See [Removed features](Removed-Features).

@@ -1,4 +1,4 @@
-# FAQ — Index
+# FAQ - Index
 
 Search this page before opening an issue.
 
@@ -10,7 +10,6 @@ Search this page before opening an issue.
 - **Blue window on launch?** [Fix](FAQ---More-Info#the-tcno-account-switcher-is-blue-on-launch-cant-interact)
 - **Reset / wipe app data?** [Info](FAQ---More-Info#how-do-i-completely-resetwipeclear-cache-for-the-switcher)
 - **Clean reinstall?** [Guide](FAQ---More-Info#how-do-i-clean-reinstall-the-tcno-account-switcher)
-- **What changed from old versions?** [Removed features](Removed-Features)
 
 ## Platforms
 
@@ -25,6 +24,6 @@ Search this page before opening an issue.
 
 ## Help the project
 
-- **Report bugs** — [GitHub Issues](https://github.com/TCNOco/TcNo-Acc-Switcher/issues) or Discord `#bug-report`
-- **Add platforms** — [Help code a platform](Help-code-a-platform)
-- **Translate** — [Crowdin](https://crowdin.com/project/tcno-account-switcher)
+- **Report bugs** - [GitHub Issues](https://github.com/TCNOco/TcNo-Acc-Switcher/issues) or Discord `#bug-report`
+- **Add platforms** - [Help code a platform](Help-code-a-platform)
+- **Translate** - [Crowdin](https://crowdin.com/project/tcno-account-switcher)

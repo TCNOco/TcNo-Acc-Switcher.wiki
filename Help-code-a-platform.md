@@ -1,6 +1,6 @@
 # Help code a platform
 
-You can help even without writing Go — finding which files and registry keys change between logins is the hard part. Since version 5.0, that research maps directly into **`Platforms.json`**.
+You can help even without writing Go - finding which files and registry keys change between logins is the hard part. Since version 5.0, that research maps directly into **`Platforms.json`**.
 
 **Video walkthrough:**
 
@@ -14,7 +14,7 @@ You can help even without writing Go — finding which files and registry keys c
 
 ## What is required?
 
-Account switchers swap **saved login state** — files, folders, and registry values a platform writes after you sign in with "remember me" enabled. Your job is to find which paths differ between Account A and Account B.
+Account switchers swap **saved login state** - files, folders, and registry values a platform writes after you sign in with "remember me" enabled. Your job is to find which paths differ between Account A and Account B.
 
 ---
 
@@ -84,7 +84,7 @@ Search changed files for:
 
 Tools: [Notepad++](https://notepad-plus-plus.org/), [HxD](https://mh-nexus.de/en/hxd/) for binary.
 
-Document the file path and regex if needed — maps to `UniqueIdFile` + `UniqueIdRegex` in JSON.
+Document the file path and regex if needed - maps to `UniqueIdFile` + `UniqueIdRegex` in JSON.
 
 ---
 
@@ -92,7 +92,7 @@ Document the file path and regex if needed — maps to `UniqueIdFile` + `UniqueI
 
 Platforms change layouts in updates (e.g. Ubisoft `user.dat` → `users.dat`).
 
-1. Check `{UserData}/Platforms.json` for the platform — do listed paths still exist?
+1. Check `{UserData}/Platforms.json` for the platform - do listed paths still exist?
 2. Re-run Procmon / WinMerge on login.
 3. Open a [GitHub issue](https://github.com/TCNOco/TcNo-Acc-Switcher/issues/new) with:
    - Clear title (`Epic Games: GameUserSettings.ini moved`)
@@ -107,7 +107,7 @@ Platforms change layouts in updates (e.g. Ubisoft `user.dat` → `users.dat`).
 1. Copy a similar platform in [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json).
 2. Edit names, paths, `ExesToEnd`, `LoginFiles`, unique id method.
 3. Read [Templated platform guide](Templated-platform-guide) for key syntax.
-4. Add SVG icon — see below.
+4. Add SVG icon - see below.
 5. Open a pull request.
 
 Test locally with `Platforms.custom.json` before submitting.
@@ -143,6 +143,6 @@ Only add Go code when JSON expressions cannot express the resolver.
 
 ## Submitting research only
 
-No PR? Open an issue with file/registry lists — contributors can convert them to JSON.
+No PR? Open an issue with file/registry lists - contributors can convert them to JSON.
 
-Thank you for helping — platform research is the slowest part of maintenance.
+Thank you for helping - platform research is the slowest part of maintenance.

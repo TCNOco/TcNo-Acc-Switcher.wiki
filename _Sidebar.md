@@ -1,6 +1,5 @@
 **Information**
 - [Home](Home)
-- [Removed features](Removed-Features)
 - [Bugs & Suggestions](Bugs-&-Suggestions)
 - [Building from source](Building-from-source-code)
 - [Help code a platform](Help-code-a-platform)

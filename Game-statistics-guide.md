@@ -20,8 +20,8 @@ Definitions live in **`GameStats.json`** (embedded + `{UserData}/GameStats.custo
 }
 ```
 
-- **StatsDefinitions** — one object per game
-- **PlatformCompatibilities** — which games appear on which platform's accounts
+- **StatsDefinitions** - one object per game
+- **PlatformCompatibilities** - which games appear on which platform's accounts
 
 ---
 
@@ -50,8 +50,8 @@ Each variable:
 }
 ```
 
-- **`Autofill`** — `%ACCOUNTID%` fills from the account's unique id; supports transform pipelines (`%ACCOUNTUSERNAME%|ReplaceLast('_','-')` for BattleTags).
-- **`Display`** — label in the configuration modal.
+- **`Autofill`** - `%ACCOUNTID%` fills from the account's unique id; supports transform pipelines (`%ACCOUNTUSERNAME%|ReplaceLast('_','-')` for BattleTags).
+- **`Display`** - label in the configuration modal.
 
 ### `Collect` object
 
@@ -122,7 +122,7 @@ Add or override games in:
 {UserData}/GameStats.custom.json
 ```
 
-Same schema as `StatsDefinitions` entries. Merged at runtime — useful for private stats or testing.
+Same schema as `StatsDefinitions` entries. Merged at runtime - useful for private stats or testing.
 
 ---
 
@@ -142,14 +142,3 @@ See disclaimer in [Home](Home) and `_Footer`.
 | `internal/basic/game_stats_live.go` | Live refresh while game runs |
 | `internal/basic/var_transforms.go` | `%ACCOUNTID%`, BattleTag transforms |
 | `embed_gamestats.go` | Embed default JSON |
-
----
-
-## Removed / changed vs old wiki
-
-- XPath-only design — **JSON `Source` added** for APIs
-- `Vars` values were plain strings — now objects with `Display`, `Autofill`, `Placeholder`
-- Attribution block added for provider branding
-- Live refresh tied to `ProcessName` + `GameRunningTTL`
-
-Old C# `HtmlAgilityPack` references in build docs are obsolete.

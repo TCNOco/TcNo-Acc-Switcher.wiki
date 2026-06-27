@@ -12,8 +12,8 @@ TcNo-Acc-Switcher.exe --help
 
 | Action | Example |
 |--------|---------|
-| Steam swap | `TcNo-Acc-Switcher.exe +s:76561198064588130` |
-| Steam swap + persona | `TcNo-Acc-Switcher.exe +s:76561198064588130:3` |
+| Steam swap | `TcNo-Acc-Switcher.exe +s:76561197960287930` |
+| Steam swap + persona | `TcNo-Acc-Switcher.exe +s:76561197960287930:3` |
 | Other platform swap | `TcNo-Acc-Switcher.exe +b:email@example.com` |
 | Open GUI to platform | `TcNo-Acc-Switcher.exe Steam` or `--page=Steam` |
 | Logout / add new | `TcNo-Acc-Switcher.exe logout:Steam` |
@@ -33,7 +33,7 @@ TcNo-Acc-Switcher.exe --help
 +<platformShort>:<uniqueId>[:optionalArg]
 ```
 
-- **Steam optional arg:** persona state integer (`0` Offline … `7` Invisible). Example Away: `+s:76561198064588130:3`.
+- **Steam optional arg:** persona state integer (`0` Offline … `7` Invisible). Example Away: `+s:76561197960287930:3`.
 - **Other platforms:** usually only `+<id>:<uniqueId>` unless documented in `Platforms.json`.
 
 ### Passthrough launch arguments
@@ -41,7 +41,7 @@ TcNo-Acc-Switcher.exe --help
 Arguments after the swap token that are not TcNo flags are passed to the platform executable:
 
 ```text
-TcNo-Acc-Switcher.exe +s:76561198064588130 -silent
+TcNo-Acc-Switcher.exe +s:76561197960287930 -silent
 ```
 
 ---
@@ -58,7 +58,7 @@ Used by desktop shortcuts and game tiles:
 Example shortcut target:
 
 ```text
-"C:\Program Files\TcNo Account Switcher\TcNo-Acc-Switcher.exe" +s:76561198064588130 --run-appid=730
+"C:\Program Files\TcNo Account Switcher\TcNo-Acc-Switcher.exe" +s:76561197960287930 --run-appid=730
 ```
 
 Create shortcuts from the UI: right-click account → **Create Desktop Shortcut**.
@@ -113,8 +113,8 @@ Enable in **Settings → System → Protocol handler**.
 Syntax mirrors CLI swaps:
 
 ```text
-tcno://s:76561198064588130
-tcno://s:76561198064588130:3
+tcno://s:76561197960287930
+tcno://s:76561197960287930:3
 tcno://d:123456789012345678
 ```
 

@@ -1,4 +1,4 @@
-# TcNo Account Switcher — Templated platforms
+# TcNo Account Switcher - Templated platforms
 
 Everything except **Steam's dedicated UI** uses the templated engine in `internal/basic/`, driven by [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json).
 
@@ -15,10 +15,10 @@ This includes Battle.net, Discord, Epic, Ubisoft, Riot, and all other catalog pl
 
 ## How it works
 
-1. **Detect current user** — read `UniqueIdFile` using `UniqueIdMethod` (file, registry, JSON, LevelDB, etc.).
-2. **Save account** — copy `LoginFiles` from the live system into `{UserData}/LoginCache/{Platform}/{accountId}/`.
-3. **Switch account** — close processes (`ExesToEnd`), optionally clear paths (`PathListToClear`), restore cached files, launch exe.
-4. **Add new account** — clear login paths, launch exe, user signs in, then **Save Current**.
+1. **Detect current user** - read `UniqueIdFile` using `UniqueIdMethod` (file, registry, JSON, LevelDB, etc.).
+2. **Save account** - copy `LoginFiles` from the live system into `{UserData}/LoginCache/{Platform}/{accountId}/`.
+3. **Switch account** - close processes (`ExesToEnd`), optionally clear paths (`PathListToClear`), restore cached files, launch exe.
+4. **Add new account** - clear login paths, launch exe, user signs in, then **Save Current**.
 
 No platform exe needs to be open when you start a swap.
 
@@ -28,7 +28,7 @@ No platform exe needs to be open when you start a swap.
 
 ### Signing into new accounts
 
-1. **Add New** — never the platform's sign-out button.
+1. **Add New** - never the platform's sign-out button.
 2. Platform restarts; sign in with **Remember password** / stay logged in.
 3. For most platforms: **Save Current** and enter a display name.
 4. **Auto-detected** platforms (Battle.net, some others) may skip step 3.
@@ -86,4 +86,4 @@ Steam-specific options live on the [Steam](Platform-Steam) page instead.
 
 See [Help code a platform](Help-code-a-platform) for research methods (WinMerge, Procmon, registry snapshots) and [Templated platform guide](Templated-platform-guide) for JSON keys.
 
-Icons: SVG in `frontend/public/img/platform/{Platform Name}.svg` — single path, `id="FG"`, 500×500 viewBox.
+Icons: SVG in `frontend/public/img/platform/{Platform Name}.svg` - single path, `id="FG"`, 500×500 viewBox.

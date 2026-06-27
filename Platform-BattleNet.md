@@ -1,6 +1,6 @@
-# TcNo Account Switcher — Battle.net
+# TcNo Account Switcher - Battle.net
 
-Battle.net support was originally contributed by [iR3turnZ](https://github.com/HoeblingerDaniel). In the current app it uses the **templated platform system** (`Platforms.json`) with a built-in SQLite username helper — not a separate hardcoded switcher.
+Battle.net support was originally contributed by [iR3turnZ](https://github.com/HoeblingerDaniel). In the current app it uses the **templated platform system** (`Platforms.json`) with a built-in SQLite username helper - not a separate hardcoded switcher.
 
 ### On this page
 
@@ -53,7 +53,7 @@ If it does not appear, use **Save Current** after login.
 
 ## Removing accounts
 
-Right-click → **Forget** — hides from the list and adds to ignore metadata. Does not delete your Battle.net account.
+Right-click → **Forget** - hides from the list and adds to ignore metadata. Does not delete your Battle.net account.
 
 Restore forgotten accounts from platform Settings → Tools when backups exist.
 
@@ -69,4 +69,4 @@ See the **BattleNet** block in `{UserData}/Platforms.json` for the live list. Co
 | Local data | `%AppData%\Battle.net\` |
 | Switcher cache | `{UserData}\LoginCache\BattleNet\` |
 
-CLI: `TcNo-Acc-Switcher.exe +b:<uniqueId>` — unique ID is typically the account email or internal ID from `ids.json`.
+CLI: `TcNo-Acc-Switcher.exe +b:<uniqueId>` - unique ID is typically the account email or internal ID from `ids.json`.

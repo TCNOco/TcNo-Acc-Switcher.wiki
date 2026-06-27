@@ -1,4 +1,4 @@
-# TcNo Account Switcher — Steam
+# TcNo Account Switcher - Steam
 
 The project started as a Steam account switcher. Steam still has the richest feature set and a dedicated UI (`PlatformSteam`).
 
@@ -28,7 +28,7 @@ The project started as a Steam account switcher. Steam still has the richest fea
 ### Switching accounts
 
 1. Kill Steam-related processes.
-2. Patch `loginusers.vdf` — set `mostrecent` and `RememberPassword` on the target account.
+2. Patch `loginusers.vdf` - set `mostrecent` and `RememberPassword` on the target account.
 3. Set registry `HKCU\Software\Valve\Steam\AutoLoginUser` to the account username.
 4. Apply persona state to `localconfig.vdf` if requested (Invisible, Offline, etc.).
 5. Relaunch `Steam.exe`.
@@ -44,15 +44,15 @@ Steam does not need to be open beforehand.
 
 ## Why passwords?
 
-Steam asks for a password on first login. Check **Remember password**. The switcher never stores passwords — only Steam's own remembered-login data.
+Steam asks for a password on first login. Check **Remember password**. The switcher never stores passwords - only Steam's own remembered-login data.
 
-If switching asks for a password every time, see [FAQ — Steam password](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
+If switching asks for a password every time, see [FAQ - Steam password](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
 
 ---
 
 ## Adding accounts
 
-1. Click **Add New** — do **not** use Steam's sign-out.
+1. Click **Add New** - do **not** use Steam's sign-out.
 2. Steam restarts to the login screen. Sign in with **Remember password** enabled.
 3. The account appears in the list on next refresh (usually immediate).
 
@@ -91,7 +91,7 @@ Right-click → **Forget**:
 
 **Steam → Settings → Advanced Cleaning**
 
-Destructive actions — no undo. Close Steam first (**Kill Steam process**).
+Destructive actions - no undo. Close Steam first (**Kill Steam process**).
 
 ### General cleaning
 
@@ -106,7 +106,7 @@ Deletes `loginusers.vdf`, `config.vdf`, `ssfn*` files, and registry values:
 - `PseudoUUID`
 - `RememberPassword`
 
-Steam recreates these on next launch. You will need to log into accounts again — use **Add New** in the switcher to keep accounts manageable.
+Steam recreates these on next launch. You will need to log into accounts again - use **Add New** in the switcher to keep accounts manageable.
 
 ---
 

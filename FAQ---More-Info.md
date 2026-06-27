@@ -1,6 +1,6 @@
-# FAQ — More info
+# FAQ - More info
 
-Expanded answers for [FAQ — Index](Frequently-Asked-Questions).
+Expanded answers for [FAQ - Index](Frequently-Asked-Questions).
 
 ---
 
@@ -8,7 +8,7 @@ Expanded answers for [FAQ — Index](Frequently-Asked-Questions).
 
 ## Will this program steal my accounts?
 
-No — assuming you download from [official releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases). The app swaps local login state; it does not collect passwords. Token files copied to `LoginCache` stay on your machine unless **you** share them or other malware reads them.
+No - assuming you download from [official releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases). The app swaps local login state; it does not collect passwords. Token files copied to `LoginCache` stay on your machine unless **you** share them or other malware reads them.
 
 Open source means you can audit the code or [build it yourself](Building-from-source-code).
 
@@ -39,7 +39,7 @@ WebView2 is missing or broken.
 1. Install [WebView2 Evergreen](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
 2. Or repair Edge/WebView2: Settings → Apps → Microsoft Edge → Modify → Repair.
 
-**Note:** CEF is no longer an option. See [Removed features](Removed-Features).
+**Note:** CEF is no longer an option.
 
 ## How do I completely reset / wipe / clear cache for the switcher?
 
@@ -77,7 +77,7 @@ No `_FIRST_RUN.exe` or .NET runtimes required on the new version.
 
 ## I need to enter a password every time I switch
 
-**Universal rule:** Use **Add New** in the switcher — never the platform's sign-out.
+**Universal rule:** Use **Add New** in the switcher - never the platform's sign-out.
 
 **Steam & Battle.net** auto-list accounts but still need Remember Password on each login.
 
@@ -92,7 +92,7 @@ Also check: VPNs, HWID spoofers, and disk cleaners can invalidate remembered log
 3. **Platform → Settings →** change **close method** (Combined / Close / TaskKill). Save and retry.
 4. Verify exe path in settings.
 5. Check [Common errors](Common-errors) for toast messages.
-6. Inspect `{UserData}/Platforms.json` — paths may be outdated after a launcher update.
+6. Inspect `{UserData}/Platforms.json` - paths may be outdated after a launcher update.
 
 ## How do I manually remove accounts from the TcNo Account Switcher?
 
@@ -103,7 +103,7 @@ Also check: VPNs, HWID spoofers, and disk cleaners can invalidate remembered log
 
 Steam: use **Forget** (edits `loginusers.vdf`) or edit VDF manually.
 
-This does not log you out on the service — only removes switcher entries.
+This does not log you out on the service - only removes switcher entries.
 
 ---
 
@@ -111,7 +111,7 @@ This does not log you out on the service — only removes switcher entries.
 
 ## Failed to load loginusers.vdf
 
-1. **Steam → Settings** — confirm install path (**Pick Steam Folder**).
+1. **Steam → Settings** - confirm install path (**Pick Steam Folder**).
 2. Inspect `{Steam}\config\loginusers.vdf` for corruption (stray quotes, broken syntax).
 3. Try restoring from `loginusers.vdf_last` in the same folder.
 4. Last resort: delete VDF and re-login via **Add New** for each account.
@@ -121,7 +121,7 @@ Example valid structure:
 ```
 "users"
 {
-  "76561198064588130"
+  "76561197960287930"
   {
     "AccountName"    "login_username"
     "PersonaName"    "DisplayName"
@@ -132,7 +132,7 @@ Example valid structure:
 }
 ```
 
-## I need to enter a password every time I switch — Steam
+## I need to enter a password every time I switch - Steam
 
 Same as general password advice, plus:
 
@@ -141,15 +141,3 @@ Same as general password advice, plus:
 - Clear login data only via [Advanced Cleaning](Platform-Steam#advanced-cleaning) if you intend to re-auth everything.
 
 See [Steam's interfering programs list](https://help.steampowered.com/en/faqs/view/1F39-DCB4-FF28-5748).
-
----
-
-# Obsolete FAQ topics
-
-These applied to old .NET builds only — see [Removed features](Removed-Features):
-
-- CEF vs WebView switching (`WindowSettings.json`, `ActiveBrowser`)
-- .NET 8 / ASP.NET runtime installation
-- `_FIRST_RUN.exe`
-- Separate Tray executable
-- `userdata_path.txt`

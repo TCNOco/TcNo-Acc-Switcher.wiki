@@ -13,7 +13,7 @@ Super-fast, open-source account switching for Steam, Battle.net, Epic Games, Dis
 
 - **Your passwords are never collected.** The switcher swaps local files and registry values; platforms handle authentication.
 - **No account information is sent from this application** unless you opt in to anonymous statistics or crash reporting. Everything else stays on your PC.
-- **Your account information is safe** — see [Your account is safe](#your-account-is-safe) and the [Privacy Policy](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/PRIVACY.md).
+- **Your account information is safe** - see [Your account is safe](#your-account-is-safe) and the [Privacy Policy](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/PRIVACY.md).
 - This application is open source. You can [build it yourself](Building-from-source-code) if you do not trust official [Releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases).
 - You can switch accounts whether the target platform is running or closed. Closing, swapping, and restarting is automated.
 
@@ -21,8 +21,8 @@ Super-fast, open-source account switching for Steam, Battle.net, Epic Games, Dis
 
 `LoginCache` stores per-platform account data:
 
-- **Swapped files** — copies of login tokens, configs, and registry exports that get restored when you switch to an account.
-- **Account metadata** — `ids.json` (names, tags, last-used times) and `order.json` (drag-and-drop order).
+- **Swapped files** - copies of login tokens, configs, and registry exports that get restored when you switch to an account.
+- **Account metadata** - `ids.json` (names, tags, last-used times) and `order.json` (drag-and-drop order).
 
 Path: `{UserData}/LoginCache/{PlatformName}/{accountId}/`
 
@@ -30,7 +30,7 @@ All user-customisable data lives in the **user data folder** (default: `%AppData
 
 ### Your account is safe
 
-The program swaps files, registry keys, or individual values inside files — the same data your platforms already use to remember logins. Token-based platforms need those token files swapped; copies stay in your `LoginCache` and are never uploaded. See [FAQ — Will this steal my accounts?](FAQ---More-Info#will-this-program-steal-my-accounts).
+The program swaps files, registry keys, or individual values inside files - the same data your platforms already use to remember logins. Token-based platforms need those token files swapped; copies stay in your `LoginCache` and are never uploaded. See [FAQ - Will this steal my accounts?](FAQ---More-Info#will-this-program-steal-my-accounts).
 
 ---
 
@@ -40,7 +40,7 @@ The program swaps files, registry keys, or individual values inside files — th
 
 The app is a **native Go binary** with an embedded UI. Unlike older versions, you do **not** need .NET or `_FIRST_RUN.exe`.
 
-- **WebView2 Runtime** — required on Windows if not already installed. [Download Evergreen WebView2](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+- **WebView2 Runtime** - required on Windows if not already installed. [Download Evergreen WebView2](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
 
 Linux and macOS builds exist for development; **account switching targets Windows game clients** (paths and registry in `Platforms.json` are Windows-oriented).
 
@@ -83,12 +83,12 @@ Platforms fall into two groups:
 **For every platform: use Add New instead of signing out in the launcher.** Signing out de-authenticates the PC and breaks switching.
 
 **Steam:** [Platform Steam](Platform-Steam#adding-accounts)<br>
-**Other platforms:** [Platform — Everything else](Platform-Everything-else)<br>
+**Other platforms:** [Platform - Everything else](Platform-Everything-else)<br>
 **Finding files for new platforms:** [Help code a platform](Help-code-a-platform)
 
 ### Removing accounts
 
-Right-click → **Forget** removes an account from the switcher list only — not from the real service.
+Right-click → **Forget** removes an account from the switcher list only - not from the real service.
 
 - **Steam** also removes the entry from `loginusers.vdf` (affects Big Picture until you sign in again).
 - Forgotten accounts can be restored from platform **Settings → Tools** when backups exist.
@@ -112,8 +112,6 @@ Right-click → **Forget** removes an account from the switcher list only — no
 | Discord Rich Presence | Settings → System (optional) |
 | Localization | Settings → Language; [Crowdin](https://crowdin.com/project/tcno-account-switcher) |
 
-See [Removed & changed features](Removed-Features) for things that existed in older .NET versions but not today.
-
 ---
 
 ## Advanced usage
@@ -133,8 +131,8 @@ TcNo-Acc-Switcher.exe --help
 Examples:
 
 ```text
-TcNo-Acc-Switcher.exe +s:76561198064588130
-TcNo-Acc-Switcher.exe +s:76561198064588130:3
+TcNo-Acc-Switcher.exe +s:76561197960287930
+TcNo-Acc-Switcher.exe +s:76561197960287930:3
 TcNo-Acc-Switcher.exe battlenet
 TcNo-Acc-Switcher.exe --list-accounts=Steam --json
 TcNo-Acc-Switcher.exe -tray
@@ -146,7 +144,7 @@ Enable **Exit to tray** and optionally **Start with Windows (tray)** in Settings
 
 ### Protocol
 
-Register `tcno://` in Settings, then use e.g. `tcno://s:76561198064588130` from Run or browser links. Details: [CLI & Protocol](CLI-&-Protocol).
+Register `tcno://` in Settings, then use e.g. `tcno://s:76561197960287930` from Run or browser links. Details: [CLI & Protocol](CLI-&-Protocol).
 
 ---
 

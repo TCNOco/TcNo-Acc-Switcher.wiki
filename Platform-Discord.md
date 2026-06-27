@@ -1,11 +1,11 @@
-# TcNo Account Switcher — Discord
+# TcNo Account Switcher - Discord
 
 Discord, **Discord Canary**, and **Discord PTB** are separate entries in `Platforms.json` with nearly identical file layouts.
 
 ### On this page
 
 - [How it works](#how-it-works)
-- [Adding accounts](#adding-accounts) — **read this**
+- [Adding accounts](#adding-accounts) - **read this**
 - [Switching accounts](#switching-accounts)
 - [Removing accounts](#removing-accounts)
 
@@ -17,7 +17,7 @@ Discord stores session data under `%AppData%\discord` (or `DiscordCanary` / `Dis
 
 ### Swapped data (see `Platforms.json` for full list)
 
-- `Local Storage\leveldb\` — includes multi-account store (used for user ID / avatar vars)
+- `Local Storage\leveldb\` - includes multi-account store (used for user ID / avatar vars)
 - `Session Storage`, `blob_storage`, `Network`, cache folders, `settings.json`, etc.
 
 ### Unique user ID
@@ -26,7 +26,7 @@ Discord stores session data under `%AppData%\discord` (or `DiscordCanary` / `Dis
 
 ### Profile picture & username
 
-`Extras.variables` in `Platforms.json` resolve username and avatar URL from LevelDB automatically — no manual console JS paste required in the current app.
+`Extras.variables` in `Platforms.json` resolve username and avatar URL from LevelDB automatically - no manual console JS paste required in the current app.
 
 ### Switching
 
@@ -38,14 +38,14 @@ Discord stores session data under `%AppData%\discord` (or `DiscordCanary` / `Dis
 
 ## Adding accounts
 
-Discord only persists some data on **normal quit** — not force-kill.
+Discord only persists some data on **normal quit** - not force-kill.
 
 1. Log into the account in Discord.
-2. **Quit Discord properly** — tray icon → Quit Discord (not Task Manager).
+2. **Quit Discord properly** - tray icon → Quit Discord (not Task Manager).
 3. In the switcher: **Save Current** and name the account (or accept auto-detected name/avatar).
 4. To add another account: **Add New** → sign in in Discord → quit normally → **Save Current**.
 
-**Never use Discord's log out** if you want switching to keep working — that invalidates tokens.
+**Never use Discord's log out** if you want switching to keep working - that invalidates tokens.
 
 ---
 

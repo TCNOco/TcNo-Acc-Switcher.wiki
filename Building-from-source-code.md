@@ -23,9 +23,9 @@ The app embeds `frontend/dist` and ships as a single executable (plus installer 
 
 - [Go](https://go.dev/dl/) (match `go.mod`; currently 1.26.4)
 - [Node.js](https://nodejs.org/) LTS
-- [pnpm](https://pnpm.io/) — `corepack enable` or `npm i -g pnpm`
-- [Task](https://taskfile.dev/installation/) — `go install github.com/go-task/task/v3/cmd/task@latest`
-- Wails v3 CLI — `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
+- [pnpm](https://pnpm.io/) - `corepack enable` or `npm i -g pnpm`
+- [Task](https://taskfile.dev/installation/) - `go install github.com/go-task/task/v3/cmd/task@latest`
+- Wails v3 CLI - `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 
 ### Windows (native build)
 
@@ -35,7 +35,7 @@ The app embeds `frontend/dist` and ships as a single executable (plus installer 
 ### Cross-compile Windows from Linux/macOS
 
 ```bash
-task setup:docker    # once — Docker image for CGO cross-builds
+task setup:docker    # once - Docker image for CGO cross-builds
 task windows:build
 ```
 
@@ -101,11 +101,11 @@ build/                  Per-OS Wails build config, NSIS, nfpm, etc.
 
 At build time, Go embeds:
 
-- `frontend/dist` — compiled UI
-- `Platforms.json` — copied/merged into user data on first run
-- `GameStats.json` — game stat templates
-- `build/appicon.png` — tray icon
-- `updater-key.pub` — update signature verification
+- `frontend/dist` - compiled UI
+- `Platforms.json` - copied/merged into user data on first run
+- `GameStats.json` - game stat templates
+- `build/appicon.png` - tray icon
+- `updater-key.pub` - update signature verification
 
 Edit `Platforms.json` or `GameStats.json` in the repo root, rebuild, or test live via `{UserData}/Platforms.custom.json` without rebuilding.
 
@@ -125,19 +125,6 @@ The frontend type check is separate:
 ```bash
 cd frontend && pnpm run check
 ```
-
----
-
-## Obsolete instructions
-
-Previous wiki versions described:
-
-- Visual Studio multi-project solutions (`TcNo-Acc-Switcher-Client`, `Server`, `Tray`, `Updater`)
-- NuGet packages (Gameloop.Vdf, Magick.NET, Newtonsoft.Json, WebView2 NuGet, etc.)
-- `_FIRST_RUN.exe` and C++ wrapper builds
-- .NET 3.0 / 4.8 / 8.0 publish profiles
-
-**None of that applies to the current codebase.** If you see those references in old issues or videos, use this page instead.
 
 ---
 

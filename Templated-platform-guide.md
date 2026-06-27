@@ -94,12 +94,12 @@ Each platform needs a stable id for the logged-in user.
 
 ### Methods (Go implementation)
 
-- **CREATE_ID_FILE** — writes `TcNoAccSwitcher-ID.instance` on first save
-- **REGKEY** — read/write registry string
-- **LEVELDB** — read key from Chromium LevelDB (Windows snapshot copy)
-- **BUILTIN** — platform-specific Go resolver (Rockstar, EA, GeForce NOW)
-- **STEAM** — delegated to Steam service (not for generic platforms)
-- **JSON_SELECT / JSON_SELECT_FIRST / JSON_SELECT_LAST** — parse JSON config files
+- **CREATE_ID_FILE** - writes `TcNoAccSwitcher-ID.instance` on first save
+- **REGKEY** - read/write registry string
+- **LEVELDB** - read key from Chromium LevelDB (Windows snapshot copy)
+- **BUILTIN** - platform-specific Go resolver (Rockstar, EA, GeForce NOW)
+- **STEAM** - delegated to Steam service (not for generic platforms)
+- **JSON_SELECT / JSON_SELECT_FIRST / JSON_SELECT_LAST** - parse JSON config files
 
 ---
 
@@ -167,12 +167,6 @@ Parsed in `internal/basic` account name handling. Used when automatic profile pi
 2. Adjust paths using [Help code a platform](Help-code-a-platform) research.
 3. Test locally via `Platforms.custom.json` or by editing user data copy.
 4. Submit a PR with JSON + SVG icon.
-
----
-
-## Future: plugin DLLs
-
-A plugin folder for `.dll` hooks was planned but **is not implemented**. See [Removed features](Removed-Features).
 
 ---
 
