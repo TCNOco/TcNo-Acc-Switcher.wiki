@@ -18,7 +18,7 @@ Steam has a dedicated switcher and UI. Every other catalog entry uses the shared
 | Riot Games | `r` | |
 | Origin | `o` | Legacy EA launcher |
 | EA Desktop | `ea` | Current EA launcher |
-| GeForce Now | `gn` | Built-in account resolver |
+| GeForce Now | `gn` |  |
 | Ubisoft | `u` | |
 | Meta Horizon Link | `mhl` | |
 | Oculus | `oc` | |
@@ -26,12 +26,12 @@ Steam has a dedicated switcher and UI. Every other catalog entry uses the shared
 | PS Remote Play | `psr` | |
 | Albion Online | `ao` | |
 | Roblox | `rb` | |
-| Rockstar | `rs` | Built-in email resolver |
-| Battle.net | `b` | Catalog key: `BattleNet` |
+| Rockstar | `rs` |  |
+| Battle.net | `b` |  |
 | Arena Breakout: Infinite | `abi` | |
 | Delta Force | `dfho` | |
 | Jagex | `jagex` | OSRS / RuneScape |
-| Steam | `s` | Dedicated switcher |
+| Steam | `s` |  |
 
 Full identifier arrays are listed in [CLI & Protocol](CLI-&-Protocol#platform-identifiers) and in each platform block in `Platforms.json`.
 
