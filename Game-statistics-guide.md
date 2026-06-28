@@ -1,17 +1,19 @@
-# Game statistics guide (`GameStats.json`)
+# Game statistics guide
 
-Game stats show badges under accounts (rank, level, etc.) by fetching public data from websites or APIs.
+Game statistics show account badges such as rank or level. Definitions come from `GameStats.json`, with optional overrides in `{UserData}/GameStats.custom.json`.
 
-Definitions live in **`GameStats.json`** (embedded + `{UserData}/GameStats.custom.json` overlay).
+Current built-in definitions:
 
----
+- Apex Legends
+- Counter-Strike 2
+- Overwatch
 
-## Layout
+## File layout
 
 ```json
 {
   "StatsDefinitions": {
-    "Counter-Strike 2": { ... }
+    "Counter-Strike 2": { }
   },
   "PlatformCompatibilities": {
     "Steam": [ "Counter-Strike 2", "Apex Legends" ],
@@ -20,27 +22,24 @@ Definitions live in **`GameStats.json`** (embedded + `{UserData}/GameStats.custo
 }
 ```
 
-- **StatsDefinitions** - one object per game
-- **PlatformCompatibilities** - which games appear on which platform's accounts
-
----
+`StatsDefinitions` describes each game. `PlatformCompatibilities` decides which games appear on each platform's accounts.
 
 ## Per-game keys
 
-| Key | Description |
-|-----|-------------|
+| Key | Use |
+|-----|-----|
 | `UniqueId` | Short internal id |
-| `Indicator` | Superscript label before stats (e.g. `APEX`) |
-| `ProcessName` | If set, refresh stats while this exe is running |
-| `Url` | Request URL; `{VarName}` placeholders from `Vars` |
+| `Indicator` | Small label before stats |
+| `ProcessName` | Refresh while this process is running |
+| `Url` | Request URL with `{VarName}` placeholders |
 | `RequestCookies` | Optional cookie header |
 | `Attribution` | Provider image/link shown in UI |
-| `Vars` | User-prompted or autofilled variables |
-| `Collect` | Named stat blocks |
+| `Vars` | User-entered or autofilled variables |
+| `Collect` | Stats to fetch and display |
 
-### `Vars` object
+## Vars
 
-Each variable:
+Example:
 
 ```json
 "SteamId": {
@@ -50,31 +49,26 @@ Each variable:
 }
 ```
 
-- **`Autofill`** - `%ACCOUNTID%` fills from the account's unique id; supports transform pipelines (`%ACCOUNTUSERNAME%|ReplaceLast('_','-')` for BattleTags).
-- **`Display`** - label in the configuration modal.
+- `Autofill` can use account data such as `%ACCOUNTID%`.
+- Transform pipelines are supported, for example `%ACCOUNTUSERNAME%|ReplaceLast('_','-')`.
+- `Display` is the label shown in the configuration modal.
 
-### `Collect` object
+## Collect entries
 
-Each stat:
-
-| Key | Description |
-|-----|-------------|
+| Key | Use |
+|-----|-----|
 | `Source` | `json` or `html` |
-| `Path` | JSON path (`gjson`) or XPath (`htmlquery`) |
-| `Reducer` | Optional post-processing (`firstMatchInArray`, etc.) |
-| `DisplayAs` | HTML template; `%x%` = value, `%x_fmt%` = formatted |
-| `DisplayFormat` | e.g. `commaNumber` |
-| `DisplayPlaceholders` | Dynamic colors from numeric ranges |
+| `Path` | `gjson` path or XPath |
+| `Reducer` | Optional post-processing |
+| `DisplayAs` | HTML template, where `%x%` is the raw value |
+| `DisplayFormat` | Format such as `commaNumber` |
+| `DisplayPlaceholders` | Colors or text from value ranges |
 | `ImageFromPath` / `ImageCacheDir` | Download and cache stat images |
-| `NoDisplayIf` | Hide when value matches |
-| `ToggleText` | Label in per-account stat toggles |
-| `GameRunningTTL` | Refresh interval while game process active |
+| `NoDisplayIf` | Hide a stat when the value matches |
+| `ToggleText` | Label in account stat toggles |
+| `GameRunningTTL` | Refresh interval while the game is running |
 
----
-
-## JSON vs HTML collection
-
-### JSON (preferred)
+## JSON source
 
 ```json
 "LVL": {
@@ -85,9 +79,9 @@ Each stat:
 }
 ```
 
-Used by Apex Legends (proxy API) and Counter-Strike 2 (Leetify API).
+Used by Apex Legends and Counter-Strike 2 definitions.
 
-### HTML
+## HTML source
 
 ```json
 "SR": {
@@ -98,47 +92,37 @@ Used by Apex Legends (proxy API) and Counter-Strike 2 (Leetify API).
 }
 ```
 
-Used when no stable API exists (e.g. Overwatch career pages).
-
----
+Used when there is no stable JSON API.
 
 ## User workflow
 
-1. Open a compatible platform (e.g. Steam).
+1. Open a compatible platform account page.
 2. Click the stats icon on an account row.
-3. Fill required vars (or accept autofill).
-4. Toggle which stats display.
-5. Stats refresh on timer or while game process runs.
+3. Fill required variables or accept autofill.
+4. Choose which stats to show.
+5. Let stats refresh on timer or while the game process runs.
 
-Disable categories globally in platform Settings.
-
----
+Stats categories can be disabled in platform Settings.
 
 ## Custom definitions
 
-Add or override games in:
+Create:
 
-```
+```text
 {UserData}/GameStats.custom.json
 ```
 
-Same schema as `StatsDefinitions` entries. Merged at runtime - useful for private stats or testing.
-
----
+Use the same shape as `GameStats.json`. Custom definitions merge at runtime.
 
 ## Responsible use
 
-Scraping/API use can burden third-party services. Built-in definitions use permitted endpoints or proxies where possible. Before submitting new public scrapers, contact maintainers so hosts can be notified.
-
-See disclaimer in [Home](Home) and `_Footer`.
-
----
+Stats can call third-party websites or APIs. Before submitting new public scrapers, contact maintainers so request volume and attribution can be checked.
 
 ## Code references
 
 | File | Role |
 |------|------|
 | `internal/basic/game_stats.go` | Fetch, parse, cache |
-| `internal/basic/game_stats_live.go` | Live refresh while game runs |
-| `internal/basic/var_transforms.go` | `%ACCOUNTID%`, BattleTag transforms |
+| `internal/basic/game_stats_live.go` | Refresh while a game runs |
+| `internal/basic/var_transforms.go` | Autofill and transforms |
 | `embed_gamestats.go` | Embed default JSON |

@@ -1,89 +1,76 @@
-# TcNo Account Switcher - Templated platforms
+# Templated platforms
 
-Everything except **Steam's dedicated UI** uses the templated engine in `internal/basic/`, driven by [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json).
+Every platform except Steam uses the templated engine in `internal/basic/`, driven by `Platforms.json`.
 
-This includes Battle.net, Discord, Epic, Ubisoft, Riot, and all other catalog platforms.
+This includes Battle.net, Discord, Epic Games, Ubisoft, Riot Games, EA Desktop, Origin, GOG Galaxy, Rockstar, Roblox, and the other entries listed in [Platform info](Platform-info).
 
-### On this page
+## How switching works
 
-- [How it works](#how-it-works)
-- [Managing accounts](#managing-accounts)
-- [Where to read file lists](#where-to-read-file-lists)
-- [Per-platform settings](#per-platform-settings)
+1. Detect the current user through `UniqueIdFile` and `UniqueIdMethod`.
+2. Save account data by copying `LoginFiles` into `{UserData}/LoginCache/{Platform}/{accountId}/`.
+3. Switch accounts by closing `ExesToEnd`, clearing `PathListToClear` when needed, restoring cached files, and launching the exe.
+4. Add a new account by clearing login paths, launching the platform, then saving the new login.
 
----
+The platform executable does not need to be open before a swap.
 
-## How it works
+## Add accounts
 
-1. **Detect current user** - read `UniqueIdFile` using `UniqueIdMethod` (file, registry, JSON, LevelDB, etc.).
-2. **Save account** - copy `LoginFiles` from the live system into `{UserData}/LoginCache/{Platform}/{accountId}/`.
-3. **Switch account** - close processes (`ExesToEnd`), optionally clear paths (`PathListToClear`), restore cached files, launch exe.
-4. **Add new account** - clear login paths, launch exe, user signs in, then **Save Current**.
+1. Click **Add New** in the switcher.
+2. Sign in through the platform with stay-signed-in or remember-login enabled.
+3. Quit the platform cleanly if it stores data on exit.
+4. Click **Save Current** and enter a display name.
 
-No platform exe needs to be open when you start a swap.
+Auto-detected platforms, such as Battle.net, may appear without manual save.
 
----
+Do not use the platform's sign-out button when setting up switcher accounts.
 
-## Managing accounts
+## Remove accounts
 
-### Signing into new accounts
+Right-click an account and choose **Forget**.
 
-1. **Add New** - never the platform's sign-out button.
-2. Platform restarts; sign in with **Remember password** / stay logged in.
-3. For most platforms: **Save Current** and enter a display name.
-4. **Auto-detected** platforms (Battle.net, some others) may skip step 3.
+This removes switcher cache for that account. The real service account is unchanged.
 
-### Removing accounts
+## File lists
 
-Right-click → **Forget**. Cached files under `LoginCache` for that account are removed. Your real account is untouched.
+Open:
 
----
-
-## Where to read file lists
-
-**Do not rely on old per-platform wiki file lists.** Open:
-
-```
+```text
 %AppData%\TcNo Account Switcher\Platforms.json
 ```
 
-(or your custom user data path). Each platform object lists every file, registry key, JSON key, and process.
+If your user data folder changed, open that folder instead. Each platform block lists files, registry values, JSON keys, LevelDB keys, processes, and settings.
 
-To contribute fixes: edit the repo-root `Platforms.json` and open a PR, or use `Platforms.custom.json` locally.
-
-Schema reference: [Templated platform guide](Templated-platform-guide).
-
----
+Use `Platforms.custom.json` for local fixes. Open a PR against the repo-root `Platforms.json` for public fixes.
 
 ## Per-platform settings
 
-Open **{Platform} → Settings**:
+Open **{Platform} -> Settings**.
 
 | Section | Options |
 |---------|---------|
-| **General** | Run as admin, auto-start after swap, forget enabled, tray MRU count, launch arguments |
-| **Process** | Close method (Combined / Close / TaskKill), start method |
-| **Tools** | Pick exe folder, reset platform, clear cache, backup / restore |
-| **Shortcuts** | Scan folders, pin game shortcuts to action bar |
+| General | Run as admin, launch after swap, forget behavior, tray recent-account count, launch args |
+| Process | Close method and start method |
+| Tools | Pick exe folder, reset platform, clear cache, backup/restore |
+| Shortcuts | Scan folders and pin game shortcuts |
 
-Steam-specific options live on the [Steam](Platform-Steam) page instead.
+Steam settings are covered in [Platform Steam](Platform-Steam).
 
----
-
-## Platforms that need extra care
+## Platforms that need care
 
 | Platform | Note |
 |----------|------|
-| Discord | Quit normally before Save; see [Platform Discord](Platform-Discord) |
-| Epic Games | May need cache clears; see `Extras.CachePaths` in JSON |
-| GOG Galaxy | `ExitBeforeInteract`; many webcache files |
-| Rockstar | Built-in email resolver (`BUILTIN` unique id) |
+| Discord | Quit normally before saving |
+| Epic Games | Cache clears may be needed after launcher errors |
+| GOG Galaxy | Uses `ExitBeforeInteract` and webcache files |
+| Rockstar | Uses a built-in email resolver |
 | EA Desktop / Origin | Save after each new login |
 
----
+## Add or fix a platform
 
-## Adding a new platform
+Research paths with [Help code a platform](Help-code-a-platform), then map them with [Templated platform guide](Templated-platform-guide).
 
-See [Help code a platform](Help-code-a-platform) for research methods (WinMerge, Procmon, registry snapshots) and [Templated platform guide](Templated-platform-guide) for JSON keys.
+Icons live at:
 
-Icons: SVG in `frontend/public/img/platform/{Platform Name}.svg` - single path, `id="FG"`, 500×500 viewBox.
+```text
+frontend/public/img/platform/{Platform Name}.svg
+```

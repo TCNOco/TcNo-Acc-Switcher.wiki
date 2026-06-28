@@ -1,101 +1,75 @@
-# TcNo Account Switcher - Steam
+# Steam
 
-The project started as a Steam account switcher. Steam still has the richest feature set and a dedicated UI (`PlatformSteam`).
+Steam has the most custom code in TcNo Account Switcher. It uses `internal/steam/` and the `PlatformSteam` UI instead of the templated engine.
 
-**Legacy Steam-only builds:** [Platform Steam Legacy](Platform-Steam-Legacy) (historical).
+Historical Steam-only builds are covered on [Platform Steam Legacy](Platform-Steam-Legacy).
 
-### On this page
-
-- [How it works](#how-it-works)
-- [Why passwords?](#why-passwords)
-- [Adding accounts](#adding-accounts)
-- [Removing accounts](#removing-accounts)
-- [Extra features](#extra-features)
-- [Advanced cleaning](#advanced-cleaning)
-
----
-
-## How it works
-
-### Collecting info (local only)
+## Local data
 
 | Data | Source |
 |------|--------|
 | Account list | `{Steam}\config\loginusers.vdf` |
-| Avatars, VAC, limited status | Steam Web API / community XML (optional; disable with offline mode) |
-| Mini profile decorations | Steam community pages (optional) |
+| Auto-login username | `HKCU\Software\Valve\Steam\AutoLoginUser` |
+| Persona state | `{Steam}\userdata\{id}\config\localconfig.vdf` |
+| Avatars and profile flags | Steam Web API / community pages, unless offline mode is enabled |
 
-### Switching accounts
+## Switching
 
-1. Kill Steam-related processes.
-2. Patch `loginusers.vdf` - set `mostrecent` and `RememberPassword` on the target account.
-3. Set registry `HKCU\Software\Valve\Steam\AutoLoginUser` to the account username.
-4. Apply persona state to `localconfig.vdf` if requested (Invisible, Offline, etc.).
+1. Close Steam-related processes.
+2. Edit `loginusers.vdf` so the target account is most recent and remembers its password.
+3. Set `AutoLoginUser` in the registry.
+4. Apply persona state if requested.
 5. Relaunch `Steam.exe`.
 
-Steam does not need to be open beforehand.
+Steam does not need to be open before a swap.
 
-### Visual indicators
+## Password prompts
 
-- **Red border** on avatar: VAC banned, game banned, or limited account.
-- **SteamID**, **last login**, **VAC info**, and **mini profile** elements are toggled in Steam → Settings.
+Steam asks for a password the first time an account logs in on a PC. Enable **Remember password**.
 
----
+The switcher does not store Steam passwords. It uses Steam's own remembered-login data.
 
-## Why passwords?
+If Steam asks every time, see [FAQ details](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
 
-Steam asks for a password on first login. Check **Remember password**. The switcher never stores passwords - only Steam's own remembered-login data.
+## Add accounts
 
-If switching asks for a password every time, see [FAQ - Steam password](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
+1. Click **Add New** in the switcher.
+2. Sign in through Steam with **Remember password** enabled.
+3. Return to the switcher. The account should appear after refresh.
 
----
+Do not use Steam's sign-out button for account setup.
 
-## Adding accounts
+## Remove accounts
 
-1. Click **Add New** - do **not** use Steam's sign-out.
-2. Steam restarts to the login screen. Sign in with **Remember password** enabled.
-3. The account appears in the list on next refresh (usually immediate).
+Right-click an account and choose **Forget**.
 
-Repeat for each account you want on the list.
+This removes the entry from the switcher and `loginusers.vdf`. It can affect Big Picture until you sign in again.
 
----
+Use **Steam -> Settings -> Tools** to restore from backup when available.
 
-## Removing accounts
+## Features
 
-Right-click → **Forget**:
-
-- Removes from the switcher UI.
-- Removes from `loginusers.vdf` (may affect Big Picture until you sign in again).
-
-**Restore:** Steam → Settings → Tools → restore from backup if you forgot the wrong account.
-
----
-
-## Extra features
-
-| Feature | How |
-|---------|-----|
-| Persona (Invisible, Offline, Away, …) | Right-click account, or CLI `+s:steamId:state` |
-| Copy SteamID / profile link | Right-click account |
-| Desktop shortcut | Right-click → Create Desktop Shortcut |
+| Feature | Where |
+|---------|-------|
+| Persona state | Right-click account or CLI `+s:steamId:state` |
+| Copy SteamID/profile link | Right-click account |
+| Desktop shortcut | Right-click account -> Create Desktop Shortcut |
 | Launch game after swap | Shortcut with `--run-appid=` |
-| Game shortcuts bar | Pin shortcuts from scanned Start Menu / library |
-| Per-game settings backup | Back up / restore game configs from Settings |
-| Account notes & tags | Right-click / action bar |
-| `-silent` / `-vgui` launch | Platform settings launch arguments |
-| Tray quick-switch | Recent Steam accounts in tray menu |
-
----
+| Game shortcuts bar | Scanned and pinned shortcuts |
+| Per-game settings backup | Steam settings |
+| Account notes and tags | Account actions |
+| `-silent` / `-vgui` launch args | Steam platform settings |
+| Tray quick-switch | Tray menu |
 
 ## Advanced cleaning
 
-**Steam → Settings → Advanced Cleaning**
+Open **Steam -> Settings -> Advanced Cleaning**.
 
-Destructive actions - no undo. Close Steam first (**Kill Steam process**).
+These actions are destructive. Close Steam first.
 
 ### General cleaning
 
-Deletes logs, dumps, `htmlcache`, overlay logs, `appcache`, `httpcache`, `depotcache` under Steam and `%LocalAppData%\Steam`.
+Deletes Steam logs, dumps, `htmlcache`, overlay logs, `appcache`, `httpcache`, and `depotcache` under Steam and `%LocalAppData%\Steam`.
 
 ### Clear login history
 
@@ -106,18 +80,16 @@ Deletes `loginusers.vdf`, `config.vdf`, `ssfn*` files, and registry values:
 - `PseudoUUID`
 - `RememberPassword`
 
-Steam recreates these on next launch. You will need to log into accounts again - use **Add New** in the switcher to keep accounts manageable.
+Steam recreates these on next launch. You will need to add accounts again.
 
----
-
-## Files reference
+## File reference
 
 | Item | Path |
 |------|------|
 | Account list | `{Steam}\config\loginusers.vdf` |
-| Persona / friends UI | `{Steam}\userdata\{id}\config\localconfig.vdf` |
-| Auto login user | `HKCU\Software\Valve\Steam\AutoLoginUser` |
+| Persona state | `{Steam}\userdata\{id}\config\localconfig.vdf` |
+| Auto-login user | `HKCU\Software\Valve\Steam\AutoLoginUser` |
 | Switcher cache | `{UserData}\LoginCache\Steam\` |
 | VAC cache | `{UserData}\LoginCache\Steam\VACCache\` |
 
-Replace `{Steam}` with your install path (Settings → pick Steam folder).
+Set `{Steam}` in Steam settings with **Pick Steam Folder**.

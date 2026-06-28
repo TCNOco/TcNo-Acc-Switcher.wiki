@@ -1,84 +1,57 @@
-# TcNo Account Switcher - Discord
+# Discord
 
-Discord, **Discord Canary**, and **Discord PTB** are separate entries in `Platforms.json` with nearly identical file layouts.
+Discord, Discord Canary, and Discord PTB are separate entries in `Platforms.json`. They use the same templated switch flow with different AppData folders.
 
-### On this page
+## Local data
 
-- [How it works](#how-it-works)
-- [Adding accounts](#adding-accounts) - **read this**
-- [Switching accounts](#switching-accounts)
-- [Removing accounts](#removing-accounts)
+| Variant | Folder |
+|---------|--------|
+| Discord | `%AppData%\discord` |
+| Discord Canary | `%AppData%\discordcanary` |
+| Discord PTB | `%AppData%\discordptb` |
 
----
+Important data includes:
 
-## How it works
+- `Local Storage\leveldb\`
+- `Session Storage`
+- `blob_storage`
+- `Network`
+- cache folders
+- `settings.json`
 
-Discord stores session data under `%AppData%\discord` (or `DiscordCanary` / `DiscordPTB`).
+The full list is in `{UserData}/Platforms.json`.
 
-### Swapped data (see `Platforms.json` for full list)
+## Account id, username, and avatar
 
-- `Local Storage\leveldb\` - includes multi-account store (used for user ID / avatar vars)
-- `Session Storage`, `blob_storage`, `Network`, cache folders, `settings.json`, etc.
+`UniqueIdMethod: LEVELDB` reads the active user id from LevelDB. `Extras.variables` also resolve username and avatar URL from LevelDB. The current app does not need manual console JavaScript for this.
 
-### Unique user ID
+## Add accounts
 
-`UniqueIdMethod: LEVELDB` reads the active user id from LevelDB (`MultiAccountStore`).
+Discord saves some session data only after a normal quit.
 
-### Profile picture & username
+1. Sign in through Discord.
+2. Quit Discord from the tray. Do not kill it in Task Manager.
+3. In the switcher, click **Save Current** and name the account.
+4. For another account, use **Add New**, sign in, quit Discord normally, then **Save Current**.
 
-`Extras.variables` in `Platforms.json` resolve username and avatar URL from LevelDB automatically - no manual console JS paste required in the current app.
+Do not use Discord's logout button. It invalidates tokens.
 
-### Switching
+## Switching
 
-1. Close Discord (`ExitBeforeInteract` / Electron close method).
-2. Replace AppData files with the cached copy for the target account.
-3. Launch via `%LocalAppData%\Discord\Update.exe --processStart Discord.exe` (paths vary per variant).
+Double-click an account or click **Login**. The app closes Discord, swaps AppData files, and launches the matching Discord variant through `Update.exe --processStart`.
 
----
+If a swap opens the wrong account, re-save after a clean Discord quit.
 
-## Adding accounts
+## Remove accounts
 
-Discord only persists some data on **normal quit** - not force-kill.
+Right-click an account and choose **Forget**.
 
-1. Log into the account in Discord.
-2. **Quit Discord properly** - tray icon → Quit Discord (not Task Manager).
-3. In the switcher: **Save Current** and name the account (or accept auto-detected name/avatar).
-4. To add another account: **Add New** → sign in in Discord → quit normally → **Save Current**.
+This removes the cached switcher entry. It does not affect the Discord account.
 
-**Never use Discord's log out** if you want switching to keep working - that invalidates tokens.
-
----
-
-## Switching accounts
-
-Double-click or **Login**. The app closes Discord, swaps files, and restarts.
-
-If swap fails, ensure Discord was fully closed before the last save (`ExitBeforeSave` is enabled for Discord).
-
----
-
-## Removing accounts
-
-Right-click → **Forget** removes the cached folder and list entry. Your Discord account is unchanged.
-
----
-
-## Tips
+## Troubleshooting
 
 | Issue | Fix |
 |-------|-----|
-| Wrong avatar after switch | Re-save account after a clean Discord quit |
-| Switch does nothing | Enable different **close method** in platform Settings |
-| Multiple Discord installs | Pick the correct variant (Stable / PTB / Canary) on the home screen |
-
----
-
-## Files reference
-
-| Variant | AppData folder |
-|---------|----------------|
-| Discord | `%AppData%\discord` |
-| Canary | `%AppData%\discordcanary` |
-| PTB | `%AppData%\discordptb` |
-
-Full `LoginFiles` keys: `{UserData}/Platforms.json` → `"Discord"` (or Canary / PTB).
+| Wrong avatar after switch | Quit Discord cleanly and save again |
+| Switch does nothing | Try another close method in platform Settings |
+| Wrong Discord install | Use the Stable, PTB, or Canary platform entry that matches the account |

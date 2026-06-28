@@ -1,6 +1,10 @@
 **Information**
 - [Home](Home)
+- [FAQ](Frequently-Asked-Questions)
+- [Common errors](Common-errors)
 - [Bugs & Suggestions](Bugs-&-Suggestions)
+
+**Build and contribute**
 - [Building from source](Building-from-source-code)
 - [Help code a platform](Help-code-a-platform)
 - [Templated platform guide](Templated-platform-guide)
@@ -8,12 +12,11 @@
 
 **Platforms**
 - [Platform overview](Platform-info)
+- [Steam](Platform-Steam)
+- [Steam legacy](Platform-Steam-Legacy)
 - [Battle.net](Platform-BattleNet)
 - [Discord](Platform-Discord)
-- [Steam](Platform-Steam)
-- [Everything else](Platform-Everything-else)
+- [Templated platforms](Platform-Everything-else)
 
-**Usage**
+**Automation**
 - [CLI & Protocol](CLI-&-Protocol)
-- [Common errors](Common-errors)
-- [FAQ](Frequently-Asked-Questions)

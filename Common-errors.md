@@ -1,107 +1,92 @@
 # Common errors
 
-Toast notifications explain many failures before a crash. Use `Ctrl+F` to find your message.
+Use `Ctrl+F` to find the exact toast or error text.
 
-Placeholders: `<platform>` = platform name, `<account>` = account id.
+Placeholders:
 
----
+- `<platform>`: platform name
+- `<account>`: account id
 
-# General
+## General
 
 ### Could not change username
 
-**Cause:** Files under `{UserData}\LoginCache\<platform>` are locked or permissions deny write.
+Files under `{UserData}\LoginCache\<platform>` are locked or cannot be written.
 
-**Fix:** Close the target platform, run as admin if data is in a protected path, check antivirus locks.
+Close the target platform, check antivirus locks, and run as administrator if the data path is protected.
 
 ### Could not locate logged in user
 
-**Cause:** Required login files from `Platforms.json` are missing on disk.
+The login files listed in `Platforms.json` are missing.
 
-**Fix:** Log into the platform normally, quit cleanly, **Save Current**. Compare live paths to `{UserData}/Platforms.json`. See [Help code a platform](Help-code-a-platform) if the launcher updated.
+Log into the platform normally, quit cleanly, then use **Save Current**. Compare the live paths with `{UserData}/Platforms.json` if the launcher recently updated.
 
 ### WebView browser process has crashed
 
-**Cause:** WebView2 runtime issue.
+WebView2 is missing or damaged.
 
-**Fix:** Repair Microsoft Edge / WebView2 (Settings → Apps → Edge → Modify → Repair) or reinstall [WebView2](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+Repair Microsoft Edge/WebView2 from Windows Settings, or reinstall [WebView2 Evergreen](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
 
 ### Another instance is running; IPC forward failed
 
-**Cause:** Second launch could not pass arguments to the running app (Windows named pipe).
+A second launch could not pass arguments to the running app through the Windows named pipe.
 
-**Fix:** Close the existing instance from tray, or swap from the open window. Restart if the process is stuck.
+Close the existing instance from the tray, use the open window, or restart the stuck process.
 
----
-
-# Tray
+## Tray
 
 ### No tray users saved / empty tray menu
 
-**Cause:** No account has been swapped since install, or tray MRU was cleared.
+No account has been swapped yet, or the tray recent-account list was cleared.
 
-**Fix:** Swap to any account once. Configure per-platform tray count in platform Settings.
+Swap to an account once. Then configure the per-platform tray count in platform Settings.
 
-**Note:** There is no separate tray app - tray is built into `TcNo-Acc-Switcher.exe`.
+The tray is built into `TcNo-Acc-Switcher.exe`; there is no separate tray app.
 
----
+## Platform errors
 
-# Platform specific
+### Battle.net: BattleTag did not match naming policy
 
-## Battle.net
+Old BattleTag validation expected `Name#1234`.
 
-### BattleTag did not match naming policy
+Overwatch stats now use [Game statistics](Game-statistics-guide), with username transforms defined in `GameStats.json`.
 
-**Cause:** Legacy validation when setting BattleTag for Overwatch stats.
+### Epic Games: SU-MD-HSH failed to asynchronously deserialize a manifest
 
-**Fix:** Use format `Name#1234` (4–7 char name, `#`, digits). Overwatch stats now use [Game statistics](Game-statistics-guide) with username transforms.
-
-## Epic Games
-
-### SU-MD-HSH: Failed to asynchronously deserialize a manifest
-
-**Fix:** Per Epic support, add to `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini`:
+Per Epic support, add this to `%LocalAppData%\EpicGamesLauncher\Saved\Config\Windows\Engine.ini`:
 
 ```ini
 [Launcher]
 ForceNonSslCdn=false
 ```
 
-## Riot Games
+### Riot Games: More than one install found
 
-### More than one install found
+`%ProgramData%\Riot Games\RiotClientInstalls.json` contains stale install paths.
 
-**Cause:** Multiple paths in `%ProgramData%\Riot Games\RiotClientInstalls.json`.
+Remove entries for Riot games you no longer have installed.
 
-**Fix:** Remove stale install lines for games you uninstalled.
+### Steam: Failed to load `steam/config/loginusers.vdf`
 
-## Steam
+See [FAQ details](FAQ---More-Info#failed-to-load-loginusersvdf).
 
-### Failed to load steam/config/loginusers.vdf
+### Steam: Could not swap. User ID is missing.
 
-**Fix:** See [FAQ - loginusers.vdf](FAQ---More-Info#failed-to-load-loginusersvdf).
+The SteamID is not in `loginusers.vdf`. The account has not logged in on this PC.
 
-### Could not swap. User ID is missing.
+Use **Add New**, sign in, and enable Remember Password.
 
-**Cause:** SteamID not in `loginusers.vdf` - account never logged in on this PC.
+### Discord: Swap fails or opens the wrong account
 
-**Fix:** **Add New** → sign in with Remember Password.
+The account was saved after Discord was force-killed, or Discord's own logout button was used.
 
-## Discord
+Quit Discord from the tray, then use **Save Current** again. See [Platform Discord](Platform-Discord).
 
-### Swap fails / wrong account
+## Still stuck?
 
-**Cause:** Saved while Discord was force-killed, or logout was used in Discord.
+1. Run with `--log-level=debug` or `-v`.
+2. Note the exact toast text and platform version.
+3. Use the in-app feedback form with **Send log** enabled, or open a [GitHub issue](https://github.com/TCNOco/TcNo-Acc-Switcher/issues).
+4. Include steps to reproduce, whether the app ran as administrator, and `CrashDump.json` if one was created.
 
-**Fix:** Quit Discord from tray → **Save Current** again. See [Platform Discord](Platform-Discord).
-
----
-
-# Still stuck?
-
-1. Run with `--log-level=debug` or `-v` from CLI.
-2. Note exact toast text and platform version.
-3. Use the in-app feedback form with **Send log** enabled, or open a [GitHub issue](https://github.com/TCNOco/TcNo-Acc-Switcher/issues) with steps to reproduce.
-4. Include the action log, whether you were running as administrator, and `CrashDump.json` if one was created.
-
-Never paste raw tokens, cookies, account IDs, or private paths into a public issue.
+Do not paste raw tokens, cookies, account IDs, or private paths into a public issue.

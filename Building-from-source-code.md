@@ -1,133 +1,96 @@
-### Note: Normal users should download from [Releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases).
+# Building from source
 
-Building from source is for developers. Official signed builds come from GitHub Releases only.
-
----
+Normal users should install signed builds from [Releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases). Build from source if you are developing, auditing, or testing local changes.
 
 ## Stack
 
-| Component | Technology |
-|-----------|------------|
-| Backend | Go (match `go.mod`; currently 1.26.4) |
+| Area | Tooling |
+|------|---------|
+| Backend | Go, version from `go.mod` |
 | Desktop shell | [Wails v3](https://v3.wails.io/) |
-| Frontend | Svelte + Vite + TypeScript |
-| Task runner | [Task](https://taskfile.dev/) (`Taskfile.yml`) |
+| Frontend | Svelte, Vite, TypeScript |
+| Task runner | [Task](https://taskfile.dev/) |
 
-The app embeds `frontend/dist` and ships as a single executable (plus installer assets on Windows).
-
----
+The production build embeds `frontend/dist`, `Platforms.json`, `GameStats.json`, the app icon, and `updater-key.pub`.
 
 ## Prerequisites
 
-### All platforms (dev)
-
-- [Go](https://go.dev/dl/) (match `go.mod`; currently 1.26.4)
+- [Go](https://go.dev/dl/), matching `go.mod`
 - [Node.js](https://nodejs.org/) LTS
-- [pnpm](https://pnpm.io/) - `corepack enable` or `npm i -g pnpm`
-- [Task](https://taskfile.dev/installation/) - `go install github.com/go-task/task/v3/cmd/task@latest`
-- Wails v3 CLI - `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
+- [pnpm](https://pnpm.io/), via Corepack or `npm i -g pnpm`
+- [Task](https://taskfile.dev/installation/), via `go install github.com/go-task/task/v3/cmd/task@latest`
+- Wails v3 CLI, via `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 
-### Windows (native build)
+Windows builds also need WebView2 Runtime to run. Visual Studio Build Tools may be needed for CGO paths.
 
-- WebView2 Runtime (for running the built app)
-- Optional: Visual Studio Build Tools (if using CGO features)
+## Development
 
-### Cross-compile Windows from Linux/macOS
-
-```bash
-task setup:docker    # once - Docker image for CGO cross-builds
-task windows:build
-```
-
----
-
-## Quick start (development)
-
-From the repository root:
+From the repo root:
 
 ```bash
-# Install frontend dependencies
-cd frontend && pnpm install && cd ..
-
-# Live reload dev mode
+cd frontend
+pnpm install
+cd ..
 task dev
 ```
 
-`task dev` runs `wails3 dev` with the Vite dev server on port `9245` by default. Override `WAILS_VITE_PORT` if you need a different port.
-
----
+`task dev` runs `wails3 dev -config ./build/config.yml -port 9245`. Set `WAILS_VITE_PORT` to use another port.
 
 ## Build commands
 
-| Command | Description |
-|---------|-------------|
-| `task build` | Production build for current OS |
-| `task windows:build` | Windows `.exe` |
+| Command | What it does |
+|---------|--------------|
+| `task build` | Production build for the current OS |
+| `task windows:build` | Windows exe |
 | `task linux:build` | Linux binary |
 | `task darwin:build` | macOS binary |
-| `task package` | Platform installer/package (see `build/windows`, `build/linux`, `build/darwin`) |
-| `task test` | Go tests + frontend tests |
+| `task package` | OS package or installer |
+| `task test` | Go tests and frontend tests |
 
-Output binary: `bin/TcNo-Acc-Switcher.exe` (Windows) or `bin/TcNo-Acc-Switcher` (Unix).
+Windows output: `bin/TcNo-Acc-Switcher.exe`.
 
-### Production flags
+Unix output: `bin/TcNo-Acc-Switcher`.
 
-Release builds use `-tags production -trimpath` and embed the compiled frontend. The Windows taskfile adds `-H windowsgui` to hide the console.
+Cross-compile Windows from Linux/macOS:
 
----
-
-## Project layout (developer)
-
-```
-main.go                 Entry point, Wails app wiring
-Platforms.json          Platform catalog (embedded + user copy)
-GameStats.json          Game statistics definitions (embedded)
-internal/
-  platform/             Settings, Platforms.json, updates, user data
-  steam/                Steam-specific switcher
-  basic/                Templated platform switcher
-  cli/                  Command-line parsing
-  shortcuts/            Game/platform shortcut scanning
-  tray/                 System tray
-frontend/
-  src/pages/            Svelte UI pages
-  src/styles/themes/    Built-in themes
-build/                  Per-OS Wails build config, NSIS, nfpm, etc.
+```bash
+task setup:docker
+task windows:build
 ```
 
----
+## Project layout
 
-## Embedded data files
+```text
+main.go                 Wails app setup
+Platforms.json          Platform catalog
+GameStats.json          Game-stat definitions
+internal/platform/      Settings, catalog updates, user data
+internal/steam/         Steam switcher
+internal/basic/         Templated platform switcher
+internal/cli/           CLI and protocol parsing
+internal/shortcuts/     Shortcut scanning
+internal/tray/          System tray
+frontend/src/pages/     Svelte pages
+frontend/src/styles/    Themes and shared styles
+build/                  Wails, NSIS, nfpm, and OS build config
+```
 
-At build time, Go embeds:
-
-- `frontend/dist` - compiled UI
-- `Platforms.json` - copied/merged into user data on first run
-- `GameStats.json` - game stat templates
-- `build/appicon.png` - tray icon
-- `updater-key.pub` - update signature verification
-
-Edit `Platforms.json` or `GameStats.json` in the repo root, rebuild, or test live via `{UserData}/Platforms.custom.json` without rebuilding.
-
----
-
-## Tests
+## Test commands
 
 ```bash
 task test
-# or separately:
 go test -race -count=1 ./internal/... ./cmd/...
 cd frontend && pnpm run test
-```
-
-The frontend type check is separate:
-
-```bash
 cd frontend && pnpm run check
 ```
 
----
+## Local platform and stat edits
 
-## Code signing (releases)
+Edit the repo files and rebuild, or test without rebuilding through user data overlays:
 
-Official Windows builds are signed via [SignPath](https://signpath.io/) (see README). Local dev builds are unsigned.
+- `{UserData}/Platforms.custom.json`
+- `{UserData}/GameStats.custom.json`
+
+## Release signing
+
+Official Windows releases are signed through [SignPath](https://signpath.io/). Local builds are unsigned unless you configure your own signing flow.
