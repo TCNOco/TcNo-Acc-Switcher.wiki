@@ -33,9 +33,15 @@ Current built-in definitions:
 | `ProcessName` | Refresh while this process is running |
 | `Url` | Request URL with `{VarName}` placeholders |
 | `RequestCookies` | Optional cookie header |
-| `Attribution` | Provider image/link shown in UI |
+| `Attribution` | Provider image/link shown in UI (`"Hidden": true` credits nothing) |
 | `Vars` | User-entered or autofilled variables |
 | `Collect` | Stats to fetch and display |
+
+`Attribution` marked `"Hidden": true` is left out of the credits list entirely — for a
+first-party source that needs no crediting, such as ranks read from Steam itself. Keep
+the block rather than deleting it: a variant with no `Attribution` inherits the previous
+one's logo. Fallbacks inherit `Hidden` like any other key, so one that does want
+crediting states `"Hidden": false`.
 
 ## Vars
 
@@ -66,7 +72,18 @@ Example:
 | `ImageFromPath` / `ImageCacheDir` | Download and cache stat images |
 | `NoDisplayIf` | Hide a stat when the value matches |
 | `ToggleText` | Label in account stat toggles |
+| `Tooltip` | Hover text on the stat in the account list |
 | `GameRunningTTL` | Refresh interval while the game is running |
+
+`Tooltip` takes plain text, or `i18n:<Key>` to translate it into the language the
+app is running in. An unknown key shows the key itself, so a typo is visible:
+
+```json
+"CompRank": {
+  "ToggleText": "Competitive Rank",
+  "Tooltip": "i18n:Tooltip_Cs2CompetitiveRank"
+}
+```
 
 ## JSON source
 
