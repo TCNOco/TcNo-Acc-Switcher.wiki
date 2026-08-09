@@ -2,6 +2,8 @@
 
 Game statistics show account badges such as rank or level. Definitions come from `GameStats.json`, with optional overrides in `{UserData}/GameStats.custom.json`.
 
+This page covers the file format. For which provider each statistic actually comes from, what is sent to it, and how to turn it off, see [Game statistics sources](Game-statistics-sources).
+
 Current built-in definitions:
 
 - Apex Legends

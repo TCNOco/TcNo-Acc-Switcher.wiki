@@ -2,6 +2,7 @@
 - [Home](Home)
 - [FAQ](Frequently-Asked-Questions)
 - [Common errors](Common-errors)
+- [Game statistics sources](Game-statistics-sources)
 - [Bugs & Suggestions](Bugs-&-Suggestions)
 
 **Build and contribute**
@@ -13,6 +14,7 @@
 **Platforms**
 - [Platform overview](Platform-info)
 - [Steam](Platform-Steam)
+- [Steam Guard](Steam-Guard)
 - [Steam legacy](Platform-Steam-Legacy)
 - [Battle.net](Platform-BattleNet)
 - [Discord](Platform-Discord)

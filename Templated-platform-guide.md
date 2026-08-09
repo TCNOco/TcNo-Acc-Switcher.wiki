@@ -100,6 +100,7 @@ Supported methods:
 
 | Key | Use |
 |-----|-----|
+| `DisabledByDefault` | Keep the platform off the home screen on first run, even when it is installed. Users still add it from Manage platforms |
 | `ExitBeforeInteract` | Close platform before reading account data |
 | `ExitBeforeSave` | Close platform before writing cache |
 | `RegDeleteOnClear` | Delete registry values instead of clearing |

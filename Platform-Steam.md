@@ -27,7 +27,9 @@ Steam does not need to be open before a swap.
 
 Steam asks for a password the first time an account logs in on a PC. Enable **Remember password**.
 
-The switcher does not store Steam passwords. It uses Steam's own remembered-login data.
+Switching itself never asks for a Steam password. It reuses Steam's own remembered-login data.
+
+The only place the switcher takes a Steam password is the optional [Steam Guard](Steam-Guard) window, where Steam's sign-in requires one. It is encrypted for Steam, sent to Steam, and not written to disk; the session token Steam returns is what gets stored, in an encrypted vault.
 
 If Steam asks every time, see [FAQ details](FAQ---More-Info#i-need-to-enter-a-password-every-time-i-switch---steam).
 
@@ -47,6 +49,16 @@ This removes the entry from the switcher and `loginusers.vdf`. It can affect Big
 
 Use **Steam -> Settings -> Tools** to restore from backup when available.
 
+Accounts stored in the Steam Guard vault are removed separately. See [Steam Guard](Steam-Guard#login-only-and-full-authenticator).
+
+## Steam Guard
+
+Optional. Stores Steam mobile authenticator secrets and Steam sign-in sessions in an encrypted folder, so the app can show codes, approve confirmations, and read account-private data such as CS2 cooldowns and ranks.
+
+Open it with the shield button in the bottom bar, or right-click an account and choose **Steam Guard**. Settings live under **Steam -> Settings -> Steam Guard**.
+
+Full details, including what is stored and what happens if you forget the vault password: [Steam Guard](Steam-Guard).
+
 ## Features
 
 | Feature | Where |
@@ -58,6 +70,8 @@ Use **Steam -> Settings -> Tools** to restore from backup when available.
 | Game shortcuts bar | Scanned and pinned shortcuts |
 | Per-game settings backup | Steam settings |
 | Account notes and tags | Account actions |
+| Steam Guard codes and confirmations | Shield button on the Steam page, [Steam Guard](Steam-Guard) |
+| CS2 cooldown, rank and Prime | Steam settings -> Steam Guard/Auth, [Game statistics sources](Game-statistics-sources) |
 | `-silent` / `-vgui` launch args | Steam platform settings |
 | Tray quick-switch | Tray menu |
 
@@ -91,5 +105,8 @@ Steam recreates these on next launch. You will need to add accounts again.
 | Auto-login user | `HKCU\Software\Valve\Steam\AutoLoginUser` |
 | Switcher cache | `{UserData}\LoginCache\Steam\` |
 | VAC cache | `{UserData}\LoginCache\Steam\VACCache\` |
+| CS2 cooldowns | `{UserData}\LoginCache\Steam\CS2Cooldowns.json` |
+| CS2 ranks and Prime | `{UserData}\LoginCache\Steam\CS2Ranks.json` |
+| Steam Guard vault | `{UserData}\SteamGuard\` |
 
 Set `{Steam}` in Steam settings with **Pick Steam Folder**.

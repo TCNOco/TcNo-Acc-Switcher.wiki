@@ -6,7 +6,8 @@ TcNo Account Switcher swaps local login state for Steam, Battle.net, Epic Games,
 
 ## Safety
 
-- The app does not collect passwords. It moves files, registry values, and local token data that your launchers already use.
+- Account switching moves files, registry values, and local token data that your launchers already use. No password is involved.
+- The optional [Steam Guard](Steam-Guard) feature does take a Steam password, because Steam's sign-in needs one. It is encrypted with a key from Steam, sent to Steam, and never written to disk. What is stored is the session Steam issues in return, in an encrypted vault.
 - Account cache files stay in your user data folder unless you share them or other software reads them.
 - Optional statistics, crash reports, platform catalog updates, and Discord Rich Presence make network requests only when enabled or required for that feature.
 - The project is open source. You can [build it yourself](Building-from-source-code) instead of using [Releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases).
@@ -69,6 +70,7 @@ Use **Add New** instead of the launcher's sign-out button. Signing out often inv
 Guides:
 
 - [Steam](Platform-Steam)
+- [Steam Guard](Steam-Guard)
 - [Discord](Platform-Discord)
 - [Battle.net](Platform-BattleNet)
 - [Templated platforms](Platform-Everything-else)
@@ -90,10 +92,11 @@ Forgotten accounts can be restored from platform **Settings -> Tools** when back
 | Tray quick-switch | Settings -> System |
 | Desktop shortcuts | Right-click account -> Create shortcut |
 | Protocol links | [CLI & Protocol](CLI-&-Protocol) |
-| Game statistics | Account row stats icon, [Game statistics guide](Game-statistics-guide) |
+| Game statistics | Account row stats icon, [Game statistics sources](Game-statistics-sources) |
 | Tags and account search | Account pages, home search |
 | Command palette | `Ctrl+K` or `Ctrl+P`, based on settings |
 | Steam advanced cleaning | Steam -> Settings -> Advanced Cleaning |
+| Steam Guard codes and confirmations | Shield button on the Steam page, [Steam Guard](Steam-Guard) |
 | Steam persona state | Right-click Steam account or CLI `+s:id:state` |
 | Platform visibility | Home -> Manage Platforms |
 | Custom platform catalog | `{UserData}/Platforms.custom.json` |
@@ -128,6 +131,7 @@ See [CLI & Protocol](CLI-&-Protocol).
   TcNo-Acc-Switcher.settings.json
   Settings/
   LoginCache/{Platform}/
+  SteamGuard/
   wwwroot/
   WebViewCache/
   Platforms.json

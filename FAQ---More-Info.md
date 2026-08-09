@@ -6,7 +6,9 @@ Longer answers for the [FAQ](Frequently-Asked-Questions).
 
 ### Will this program steal my accounts?
 
-No, if you download from [official releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases) or build the source yourself. The app swaps local login state. It does not collect passwords.
+No, if you download from [official releases](https://github.com/TCNOco/TcNo-Acc-Switcher/releases) or build the source yourself.
+
+Account switching swaps local login state and asks for no password at all. One optional feature, [Steam Guard](Steam-Guard), does take your Steam password, because signing in to Steam needs one. That password is encrypted with a key fetched from Steam, sent to Steam, and never written to disk. What gets stored is the session Steam issues in return, encrypted under a separate Steam Guard password you set.
 
 Token files copied to `LoginCache` stay on your machine unless you share them or malware reads them. See the [Privacy Policy](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/PRIVACY.md).
 
@@ -127,6 +129,14 @@ Valid shape:
   }
 }
 ```
+
+### I forgot my Steam Guard vault password
+
+There is no reset. The app holds no copy of the key.
+
+If you enrolled a backup key, keyfile or security key, unlock with that and set a new password under **Steam -> Settings -> Steam Guard -> Manage**. If you have a backup folder made while you still knew the password, restore it. Otherwise the records in that vault stay encrypted.
+
+Your Steam accounts are separate from the vault. Steam's own recovery code, shown once during setup, is what removes an authenticator; account recovery beyond that is [Steam Support](https://help.steampowered.com/)'s process. See [Steam Guard](Steam-Guard#if-you-forget-the-steam-guard-password).
 
 ### I need to enter a password every time I switch - Steam
 
