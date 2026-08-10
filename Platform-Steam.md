@@ -64,7 +64,7 @@ Full details, including what is stored and what happens if you forget the vault 
 | Feature | Where |
 |---------|-------|
 | Persona state | Right-click account or CLI `+s:steamId:state` |
-| Copy SteamID/profile link | Right-click account |
+| Copy SteamID, Steam/CS2 friend code, profile link | Right-click account -> Copy |
 | Desktop shortcut | Right-click account -> Create Desktop Shortcut |
 | Launch game after swap | Shortcut with `--run-appid=` |
 | Game shortcuts bar | Scanned and pinned shortcuts |
