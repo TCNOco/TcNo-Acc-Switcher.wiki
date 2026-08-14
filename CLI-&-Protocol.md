@@ -133,6 +133,41 @@ Use links from Win+R, browsers, scripts, or other launchers.
 
 Check [`Platforms.json`](https://github.com/TCNOco/TcNo-Acc-Switcher/blob/master/Platforms.json) for the current list.
 
+## Environment variables
+
+These are read once, at startup. They exist for cases where a command-line flag is awkward or does not exist — most usefully `wails3 dev`, which runs the app through a task and cannot forward arguments to it.
+
+| Variable | Effect |
+|----------|--------|
+| `TCNO_ALLOW_STEAMGUARD_CAPTURE` | Lets Steam Guard windows be screenshotted and recorded. Same as `--allow-steamguard-capture`. |
+| `TCNO_STEAMGUARD_CONFIRMATION_DUMP` | Writes the full payload of each confirmation you open to `{UserData}\SteamGuard\diagnostics\`. No flag equivalent. |
+
+A variable counts as set when it holds anything other than an empty string, `0`, or `false` (any case). `1` is the conventional value:
+
+```powershell
+$env:TCNO_ALLOW_STEAMGUARD_CAPTURE=1; .\TcNo-Acc-Switcher.exe
+```
+
+```text
+set TCNO_ALLOW_STEAMGUARD_CAPTURE=1 && TcNo-Acc-Switcher.exe
+```
+
+Both switches are process-wide and decided before any window exists, so nothing in the app can turn them on or off later, and neither is a setting in the UI.
+
+### `TCNO_ALLOW_STEAMGUARD_CAPTURE`
+
+Steam Guard windows are hidden from screen capture, which also blocks deliberate capture — so screenshots and screen recordings of the feature itself come out blank. Setting this lifts the exclusion for that run, and the log records that the protection is off. It covers the confirmations window and the main window while it is showing a code or another sensitive view.
+
+It does **not** touch **Settings -> Privacy -> Always hide this app from screenshots**, which is a separate, user-controlled setting covering the ordinary windows.
+
+### `TCNO_STEAMGUARD_CONFIRMATION_DUMP`
+
+Off unless you set it, because the payloads describe live trades: item names, counterparties and the summary Steam rendered. Each confirmation you open writes one timestamped `.json` file, `0600`, under `{UserData}\SteamGuard\diagnostics\`. The confirmation's id and nonce are deliberately left out — together they are the decision keys, and anyone holding them alongside a session could accept the trade.
+
+Set it when reporting a confirmation that renders wrongly, and read the file before attaching it anywhere.
+
+Development and test variables are listed in [Building from source](Building-from-source-code#environment-variables).
+
 ## User-data move
 
 When the app moves user data from Settings, it may restart with:

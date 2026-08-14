@@ -154,7 +154,9 @@ Treat these as you would `LoginCache` generally: they say which accounts you hav
 
 ## Screen capture
 
-Steam Guard windows are excluded from screen capture, so a code or a trade does not land in a recording, a screen share or a remote-desktop session. Run the app with `--allow-steamguard-capture` to lift it for that run; the log records that the protection is off.
+Steam Guard windows are excluded from screen capture, so a code or a trade does not land in a recording, a screen share or a remote-desktop session. Run the app with `--allow-steamguard-capture`, or set `TCNO_ALLOW_STEAMGUARD_CAPTURE=1`, to lift it for that run; the log records that the protection is off. See [Environment variables](CLI-&-Protocol#environment-variables).
+
+This is separate from **Settings -> Privacy**, where you can hide the rest of the app's windows from capture, and from streamer mode, which censors names and avatars on screen.
 
 ## See also
 
