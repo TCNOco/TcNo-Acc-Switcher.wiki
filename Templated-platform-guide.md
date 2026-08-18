@@ -120,9 +120,63 @@ Supported methods:
 | `SearchStartMenuForIcon` | Resolves icon from Start Menu |
 | `ClosingMethod` | `Combined`, `Close`, or `TaskKill` |
 | `ForceClosingMethod` | Skips fallback close logic |
+| `QuitArgs` | Arguments that ask the launcher to shut itself down, e.g. `-shutdown`. See [Closing a launcher that ignores WM_CLOSE](#closing-a-launcher-that-ignores-wm_close) |
 | `ProfilePicPath` / `ProfilePicFromFile` / `ProfilePicRegex` | Resolves avatars |
 | `BuiltInUsernameFile` / `BuiltInProfileImageFile` / `BuiltInUserId` | Template-based user fields |
 | `variables` | Named resolvers for templates |
+
+## Closing a launcher that ignores WM_CLOSE
+
+By default a swap asks the launcher to close by sending its windows `WM_CLOSE`, waits up to five
+seconds, then force-kills whatever is left.
+
+Plenty of launchers never exit on `WM_CLOSE`. A launcher that minimises to the tray when you click
+the X treats the message as "hide", not "quit" — so the wait can only ever run out, and every swap
+pays those five seconds before force-killing anyway. Steam and the Epic Games Launcher both behave
+this way.
+
+You have two ways to fix that in the descriptor.
+
+### `Extras.QuitArgs` — ask the launcher to quit itself
+
+If the launcher has a command-line switch that shuts it down, name it:
+
+```json
+"Extras": {
+  "QuitArgs": "-shutdown"
+}
+```
+
+The arguments are passed to the same executable the descriptor already launches, so you cannot point
+this at some other program. The swap runs it once, then waits for the processes in `ExesToEnd` to
+exit, and returns the moment the last one does.
+
+This is the better option where it exists: the launcher shuts down in its own time and writes its
+config out properly, instead of being killed part-way through. Steam uses `-shutdown` and closes in
+roughly 1.5 seconds instead of 6.5.
+
+### `Extras.ClosingMethod: "TaskKill"` — skip straight to the kill
+
+If the launcher has no such switch, there is nothing to wait for. `TaskKill` force-closes it
+immediately, reaching the same end state as the five-second wait without the wait. Epic Games uses
+this.
+
+### Which one do I need?
+
+Close the launcher by clicking the X on its window, then check whether the process is still running
+in Task Manager.
+
+| What happens | What to set |
+|--------------|-------------|
+| Process exits | Nothing — the default already works |
+| It sits in the tray, and the launcher has a documented shutdown switch | `QuitArgs` |
+| It sits in the tray with no shutdown switch | `ClosingMethod: "TaskKill"` |
+
+Helpers with no window of their own — background services and the like — need neither. The swap
+detects that there is nothing to send `WM_CLOSE` to and does not wait on them.
+
+Neither key overrides a closing method the user has already chosen in platform settings, unless you
+also set `ForceClosingMethod`.
 
 ## Environment variables
 
