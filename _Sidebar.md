@@ -7,6 +7,7 @@
 
 **Build and contribute**
 - [Building from source](Building-from-source-code)
+- [Building on Linux](Building-on-Linux)
 - [Help code a platform](Help-code-a-platform)
 - [Templated platform guide](Templated-platform-guide)
 - [Game statistics guide](Game-statistics-guide)

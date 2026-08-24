@@ -58,6 +58,8 @@ task setup:docker
 task windows:build
 ```
 
+Linux and macOS need CGO and their own toolchains: [Building on Linux](Building-on-Linux) covers building, installing, running and debugging there, and cross-compiling both targets from Windows.
+
 ## Project layout
 
 ```text
