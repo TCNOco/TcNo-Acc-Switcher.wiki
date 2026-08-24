@@ -9,7 +9,7 @@ Normal users should install signed builds from [Releases](https://github.com/TCN
 | Backend | Go, version from `go.mod` |
 | Desktop shell | [Wails v3](https://v3.wails.io/) |
 | Frontend | Svelte, Vite, TypeScript |
-| Task runner | [Task](https://taskfile.dev/) |
+| Task runner | [Task](https://taskfile.dev/), bundled inside the Wails CLI |
 
 The production build embeds `frontend/dist`, `Platforms.json`, `GameStats.json`, the app icon, and `updater-key.pub`.
 
@@ -18,10 +18,16 @@ The production build embeds `frontend/dist`, `Platforms.json`, `GameStats.json`,
 - [Go](https://go.dev/dl/), matching `go.mod`
 - [Node.js](https://nodejs.org/) LTS
 - [pnpm](https://pnpm.io/), via Corepack or `npm i -g pnpm`
-- [Task](https://taskfile.dev/installation/), via `go install github.com/go-task/task/v3/cmd/task@latest`
 - Wails v3 CLI, via `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
+- Optionally [Task](https://taskfile.dev/installation/), via `go install github.com/go-task/task/v3/cmd/task@latest`
 
 Windows builds also need WebView2 Runtime to run. Visual Studio Build Tools may be needed for CGO paths.
+
+## Running project tasks
+
+Every build command on this wiki is a Task target, and the Wails CLI has Task built in, so `wails3 task <name>` always works once `wails3` is installed. That is why the commands are written that way.
+
+Installing Task separately is optional and only lets you drop the prefix - `task dev` and `wails3 task dev` run the same thing. `wails3 task --list` prints every target the project defines.
 
 ## Development
 
@@ -31,21 +37,21 @@ From the repo root:
 cd frontend
 pnpm install
 cd ..
-task dev
+wails3 task dev
 ```
 
-`task dev` runs `wails3 dev -config ./build/config.yml -port 9245`. Set `WAILS_VITE_PORT` to use another port.
+`wails3 task dev` runs `wails3 dev -config ./build/config.yml -port 9245`. Set `WAILS_VITE_PORT` to use another port.
 
 ## Build commands
 
 | Command | What it does |
 |---------|--------------|
-| `task build` | Production build for the current OS |
-| `task windows:build` | Windows exe |
-| `task linux:build` | Linux binary |
-| `task darwin:build` | macOS binary |
-| `task package` | OS package or installer |
-| `task test` | Go tests and frontend tests |
+| `wails3 task build` | Production build for the current OS |
+| `wails3 task windows:build` | Windows exe |
+| `wails3 task linux:build` | Linux binary |
+| `wails3 task darwin:build` | macOS binary |
+| `wails3 task package` | OS package or installer |
+| `wails3 task test` | Go tests and frontend tests |
 
 Windows output: `bin/TcNo-Acc-Switcher.exe`.
 
@@ -54,8 +60,8 @@ Unix output: `bin/TcNo-Acc-Switcher`.
 Cross-compile Windows from Linux/macOS:
 
 ```bash
-task setup:docker
-task windows:build
+wails3 task setup:docker
+wails3 task windows:build
 ```
 
 Linux and macOS need CGO and their own toolchains: [Building on Linux](Building-on-Linux) covers building, installing, running and debugging there, and cross-compiling both targets from Windows.
@@ -80,7 +86,7 @@ build/                  Wails, NSIS, nfpm, and OS build config
 ## Test commands
 
 ```bash
-task test
+wails3 task test
 go test -race -count=1 ./internal/... ./cmd/...
 cd frontend && pnpm run test
 cd frontend && pnpm run check
@@ -90,18 +96,18 @@ cd frontend && pnpm run check
 
 ### Running the app
 
-`task dev` cannot forward arguments to the app, so anything a CLI flag would do has to arrive as an environment variable instead.
+`wails3 task dev` cannot forward arguments to the app, so anything a CLI flag would do has to arrive as an environment variable instead.
 
 | Variable | Effect |
 |----------|--------|
-| `WAILS_VITE_PORT` | Vite dev-server port. `task dev` defaults to 9245. |
+| `WAILS_VITE_PORT` | Vite dev-server port. `wails3 task dev` defaults to 9245. |
 | `TCNO_ALLOW_STEAMGUARD_CAPTURE` | Lets Steam Guard windows be screenshotted and recorded, so you can capture the feature while working on it. Equivalent to `--allow-steamguard-capture`. |
 | `TCNO_STEAMGUARD_CONFIRMATION_DUMP` | Writes each opened confirmation's payload to `{UserData}\SteamGuard\diagnostics\`. |
 
 Both `TCNO_` switches count as set for any value other than empty, `0` or `false`, are read once at startup, and are described in full under [Environment variables](CLI-&-Protocol#environment-variables).
 
 ```powershell
-$env:TCNO_ALLOW_STEAMGUARD_CAPTURE=1; task dev
+$env:TCNO_ALLOW_STEAMGUARD_CAPTURE=1; wails3 task dev
 ```
 
 ### Live probes and fixtures
